@@ -1,47 +1,182 @@
-# aethermind-2026
+# TerraProof AI
 
-Our entry for **Aethermind 2026: The National Innovation Challenge**, hosted by BRAC University Computer Club (BUCC).
+**Satellite-verified farm credit evidence for Bangladesh's sharecroppers.**
 
-> Theme: AI and Software for Social Good with a Sustainable Business Model
+TerraProof helps bank and MFI loan officers check a farmer's plot from free satellite data, so tenant farmers without land deeds can get formal farm loans. When the model is unsure, the officer is asked for the cheapest extra proof instead of a guess.
 
-## Status
+> Entry for **Aethermind 2026: The National Innovation Challenge** (BRAC University Computer Club)
+> **Category:** 2.1 Agriculture (Agro / Agritech) · **UN SDG target:** 2.3 (indicator 2.3.2)
 
-| Phase | Dates (2026) | Repo contents |
+| | |
+|---|---|
+| Pitch deck | _link added at submission_ |
+| Video pitch | _link added at submission_ |
+| Live mockup | _link added at submission_ |
+| Current phase | Round 1: static frontend mockup and documentation only |
+
+---
+
+## The problem
+
+- About **43% of farmers in Bangladesh are sharecroppers** who farm land they do not own ([IFPRI, 2024](https://bangladesh.ifpri.info/2024/12/too-many-landless-6-large-farmers-command-one-fourth-of-total-land/)). Banks lend mainly against land deeds, so these farmers are left out of formal credit.
+- Instead they borrow from MFIs at around 24% a year, or take advances from traders (dadon) and moneylenders at up to 10% a month.
+- At the same time, Bangladesh Bank has set a record **Tk 60,000 crore** farm-loan target for FY2026-27, with refinance funds that cap farmer interest at 7–8% ([TBS](https://www.tbsnews.net/economy/banking/bangladesh-bank-sets-tk60000cr-farm-loan-target-fy27-1517171)). By September 2026 banks had disbursed **only 18%** of it ([The Daily Star](https://www.thedailystar.net/business/economy/news/agri-machinery-irrigation-receive-less-1-farm-credit-4325631)).
+- Banks cannot cheaply check **who actually farms a plot, how well it produces, and how risky the season is**. Field visits are slow and costly. As Pubali Bank's managing director put it, *"Banks must distinguish genuine farmers from sharecroppers and identify borrowers properly"* ([bdnews24, Oct 2026](https://bdnews24.com/business/j4j32jupsr)).
+
+## What TerraProof does
+
+1. The loan officer registers the farmer, records the landowner's confirmation, and marks the plot on a map.
+2. TerraProof builds the plot's three-year history from **Sentinel-2 (optical)** and **Sentinel-1 (radar)** satellite data.
+3. It reports **crop evidence**: whether the plot is cultivated, which seasons (Boro / Aman), transplant and harvest timing, a productivity band, and flood exposure. Each result comes with a calibrated confidence.
+4. If the evidence is uncertain (small plot, mixed pixels, clouds, radar and optical disagree), it **asks for the cheapest extra evidence** that resolves the doubt: a geotagged photo, a landowner call, or, as a last resort, a field visit.
+5. It drafts a **repayment plan with instalments after harvest**, with the reasons in plain Bangla. The officer and supervisor make the decision.
+6. While the loan is active, it **watches the plot and alerts the bank** to floods or crop stress, so the loan can be rescheduled before it goes bad.
+
+```mermaid
+flowchart TD
+    A["Farmer application + landowner confirmation"] --> B["Officer marks the plot on a map"]
+    B --> C["3-year Sentinel-1 / Sentinel-2 history of the plot"]
+    C --> D["Crop evidence: cultivated? Boro / Aman seasons, dates, productivity, flood exposure"]
+    D --> E{"Confident enough?"}
+    E -- "No" --> F["Request the cheapest extra evidence: photo, landowner call, field visit"]
+    F --> D
+    E -- "Yes" --> G["Repayment plan aligned to harvest + reasons in Bangla"]
+    G --> H["Supervisor approves or rejects"]
+    H --> I["In-season monitoring and flood alerts"]
+```
+
+TerraProof does not make credit decisions, does not establish land rights, and does not identify people from satellite images. It gives loan officers evidence and a recommendation.
+
+## System architecture (planned)
+
+Rule 5.3 of the competition does not allow backend, database or AI code before 11 December 2026, 12:00 PM. This is the planned design. It will be built from 11 to 20 December.
+
+```mermaid
+flowchart LR
+    subgraph Users
+        O["Loan officer / supervisor / portfolio manager<br/>web app in Bangla and English"]
+        F["Farmer<br/>SMS in Bangla"]
+    end
+
+    O --> FE["Frontend<br/>Next.js PWA, map and charts"]
+    FE -->|"REST + JWT"| API["Backend API<br/>FastAPI"]
+    API --> DB[("PostgreSQL + PostGIS<br/>plots, evidence, decisions, audit log")]
+    API --> Q["Job queue<br/>Redis"]
+    Q --> W["Worker<br/>satellite fetch, model inference, daily monitoring"]
+    W --> SAT["Copernicus Data Space<br/>Sentinel-1 and Sentinel-2"]
+    W --> M["Models (ONNX)<br/>season detection, calibration,<br/>evidence policy, flood detection"]
+    W --> DB
+    API --> ST["Object storage<br/>photos, cached time series"]
+    API --> SMS["SMS service<br/>(simulated in the demo)"]
+    SMS --> F
+```
+
+| Component | Role |
+|---|---|
+| Frontend (Next.js PWA) | Officer workflow: application, plot drawing, evidence page, repayment plan, portfolio map. Works on low-end phones. |
+| Backend API (FastAPI) | Accounts and roles, farmers, consent, plots, evidence requests, repayment plans, decisions, alerts |
+| Database (PostgreSQL + PostGIS) | Plot boundaries, cached satellite series, model results, audit trail |
+| Worker + queue (Redis) | Fetches satellite data, runs the models, checks active loans every day |
+| Satellite data (Copernicus) | Sentinel-2 optical indices (NDVI, EVI, LSWI) and Sentinel-1 radar (VV, VH) per plot |
+| Object storage | Evidence photos, cached series, reports |
+
+## AI components (planned)
+
+| Model | What it does | Approach |
 |---|---|---|
-| Round 1: preliminary submission | Nov 25 – Dec 5 | Static frontend mockup + documentation only |
-| Round 3: build phase | Dec 11 – Dec 20 | Full product (backend, database, AI) |
-| Demo Day | Dec 21 | Code freeze at 2:00 PM |
+| Plot time series | Clean history for each plot polygon | Sentinel-1 + Sentinel-2 aggregated over the plot, cloud masking, 10-day composites |
+| Season detection | Cultivated or fallow; Boro and Aman seasons; transplant and harvest dates | Temporal CNN on fused radar + optical series; Random Forest / LightGBM baselines |
+| Calibrated uncertainty | How far to trust each result | Temperature scaling, conformal prediction sets, error-risk model using plot size, edge pixels, cloud gaps and radar/optical disagreement |
+| Evidence policy | Which extra proof to ask for, if any | Ranks evidence types by expected reduction in error per taka of cost |
+| Productivity band | Low / medium / high yield and an income estimate | Plot greenness compared with neighbouring plots, calibrated to BBS district yields |
+| Flood and crop-stress alerts | Early warning during the loan | Sentinel-1 water detection + drop in greenness against the plot's normal curve |
+| Repayment plan | Suggested amount and instalments after harvest | Transparent scorecard with reasons; the officer decides |
+
+**Evaluation:** whole districts are held out for testing, and plots reported by the farmers we interviewed form a separate test set. We report results by plot size, plus a model card with limitations.
+
+## Data sources (planned)
+
+| Dataset | Use | Licence |
+|---|---|---|
+| [Sentinel-2 L2A](https://dataspace.copernicus.eu/) | Optical vegetation and water indices | Copernicus free and open |
+| [Sentinel-1](https://dataspace.copernicus.eu/) | Radar backscatter (cloud-free monsoon view, flood detection) | Copernicus free and open |
+| [Singha et al. 2019 paddy rice maps](https://doi.org/10.6084/m9.figshare.7873157.v1) | Training labels for rice seasons (2017) | CC BY 4.0 |
+| [bangladesh-rice-seasons](https://github.com/deluair/bangladesh-rice-seasons) | Rice-season maps for 2017, 2022 and 2023; BBS district figures (used as data only) | MIT |
+| [ESA WorldCover](https://esa-worldcover.org/en) | Cropland mask | CC BY 4.0 |
+| [BAMIS crop calendar](https://www.bamis.gov.bd/calendar) | Boro sowing and harvest windows by crop zone | Government of Bangladesh |
+| [BBS Yearbook of Agricultural Statistics](https://bbs.gov.bd/) | District rice yields | Government of Bangladesh |
+| [WFP food prices, Bangladesh](https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh) | Rice prices for income estimates | CC BY-IGO |
+| [Fields of The World](https://source.coop/ftw/global-data-2e) | Optional field boundary suggestions | Open |
+| [geoBoundaries](https://www.geoboundaries.org/) | District and upazila boundaries | CC BY 3.0 IGO |
+| Our farmer interviews | Test set of real plots (anonymised, consent taken) | Not published |
+
+## Tech stack (planned)
+
+- **Frontend:** Next.js, TypeScript, Tailwind CSS, React Leaflet, Recharts, next-intl (Bangla / English)
+- **Backend:** Python, FastAPI, SQLAlchemy, PostgreSQL + PostGIS, Redis
+- **Geospatial:** sentinelhub-py, rasterio, shapely, geopandas
+- **Machine learning:** PyTorch, LightGBM, scikit-learn, MAPIE, SHAP, ONNX Runtime
+- **Hosting:** Vercel (frontend), a container host for the API and worker, managed PostgreSQL
+
+## Business model
+
+- **Customers:** banks' agricultural lending teams (every scheduled bank has a Bangladesh Bank farm-loan target), microfinance institutions, crop insurers.
+- **Pricing (to be validated):** about Tk 150–200 per plot assessment, plus Tk 10–15 per active loan per month for monitoring.
+- **Value:** fewer field visits, faster approvals, early warning on flood-hit loans, and a new group of borrowers banks can reach.
+- **First step:** a pilot with one bank or MFI branch for the Boro 2027 season.
+
+## Impact (SDG 2.3)
+
+| Target | What we measure |
+|---|---|
+| **2.3**: income of small-scale food producers, including access to financial services (indicator 2.3.2) | Tenant farmers getting their first formal loan; interest saved compared with MFI or trader credit |
+| 1.4 / 5.a: equal access to financial services, including for women | Share of approved borrowers without land title; share of women borrowers |
+| 1.5: resilience to climate shocks | Days of warning before flood losses; loans rescheduled before default |
+
+## Repository structure
+
+```
+aethermind-2026/
+├── README.md     this file
+├── LICENSE       MIT
+├── docs/         problem, solution, data sources, planned architecture, SDG impact
+└── mockup/       Round 1 static frontend mockup (sample data only)
+```
+
+Backend, ML and full frontend folders are added during the build window (11–20 December 2026).
+
+## Timeline
+
+| Date (2026) | Milestone |
+|---|---|
+| 5 Dec | Round 1 submission: deck, video, this repository, static mockup |
+| 11–20 Dec | Build window: backend, data pipeline, models and full app, with commits every day |
+| 21 Dec | Demo Day at BRAC University (code freeze at 2:00 PM) |
 
 ## Team
 
-| Name | GitHub |
+| Name | Role | GitHub |
+|---|---|---|
+| Md Arif Shekh | Machine learning and satellite data | [@arifshekhk8](https://github.com/arifshekhk8) |
+| Md. Meherab Hossain Talukder | Backend, frontend and deployment | [@meherabmehu](https://github.com/meherabmehu) |
+
+BRAC University
+
+## AI tools, APIs and open-source tools used
+
+Rule 7.2 of the competition asks every team to list here all AI tools used to write code, create data or make audio, and all external APIs and open-source tools. This list is updated as the project grows.
+
+**AI tools**
+
+| Tool | Used for |
 |---|---|
-| Arif Shekh | [@arifshekhk8](https://github.com/arifshekhk8) |
-| Md. Meherab Hossain Talukder | [@meherabmehu](https://github.com/meherabmehu) |
+| Claude (Anthropic), through Claude Code | Research support, planning and documentation drafts |
 
-## Problem
+**External APIs and data services:** none used in code yet. The planned ones are listed under Data sources.
 
-_TBD_
+**Open-source tools:** none used in code yet. The planned stack is listed under Tech stack.
 
-## Solution
-
-_TBD_
-
-## Category & UN SDG Target
-
-_TBD_
-
-## Tech Stack
-
-_TBD_
-
-## AI Tools, APIs & Third-Party Disclosure
-
-Per competition rule 7.2, every AI tool used to write code, generate data or produce audio, and every external API and open-source tool used, is listed here.
-
-| Tool / API / Library | Purpose |
-|---|---|
-| _TBD_ | |
+Any image or video in our submission made fully by AI will be labelled as AI-generated.
 
 ## License
 
