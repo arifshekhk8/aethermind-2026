@@ -1,0 +1,86 @@
+.auth {
+  display: grid;
+  min-height: calc(100svh - 6rem);
+  justify-items: center;
+  align-items: center;
+  padding: 2rem var(--gutter);
+}
+
+.auth-stack {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 28rem);
+}
+
+.auth h1 {
+  font-size: 1.75rem;
+  font-stretch: 85%;
+  font-weight: 720;
+}
+
+.auth-intro {
+  margin-block-end: 0.875rem;
+}
+
+.auth-submit {
+  width: 100%;
+}
+
+.role-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.role-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.875rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.625rem;
+  background: #fff;
+  color: var(--haor);
+  text-align: start;
+  cursor: pointer;
+}
+
+.role-option:hover, .role-option[aria-pressed="true"] {
+  border-color: var(--boro);
+  background: #f0f6ee;
+}
+
+.role-option:disabled {
+  cursor: default;
+}
+
+.role-option small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.auth-feedback:not(:empty) {
+  margin-block-start: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--mustard-soft);
+  color: var(--haor);
+}
+
+.sms-note {
+  margin-block-start: 1rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.sms-note h3 {
+  font-size: 1rem;
+}
+
+@media (max-width: 24rem) {
+  .auth .card {
+    padding-inline: 1rem;
+  }
+}
