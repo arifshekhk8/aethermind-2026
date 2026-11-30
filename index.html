@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore TerraProof's round-one prototype for satellite-verified farm credit evidence in Bangladesh.">
+  <title>TerraProof AI | Satellite-verified farm credit evidence</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <script src="assets/js/evidence.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <p class="demo-banner on-dark"><strong>Round 1 mockup.</strong> Illustrative plot, loan and satellite data.</p>
+  <header class="site-header on-dark">
+    <div class="container">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>TerraProof</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#banks">For banks</a>
+        <a href="./signin.html">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero on-dark" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <h1 id="hero-title" lang="bn"><span>জমির দলিল নেই?</span> <span>মাঠই প্রমাণ।</span></h1>
+            <p class="hero-copy">TerraProof uses three years of satellite evidence to help a bank officer see whether a sharecropper’s field is cultivated, how productive it is, and how exposed it is to seasonal risks.</p>
+            <div class="button-group">
+              <a class="button" href="./signin.html">Sign in for lenders</a>
+              <a class="button button--outline" href="#how">How it works</a>
+            </div>
+          </div>
+          <figure class="field-map">
+            <canvas id="field-map" width="648" height="468" role="img" aria-label="Illustrative agricultural field mosaic with sample plot P-0456 outlined in yellow">Sample plot P-0456 in a field mosaic in Baniachong, Habiganj.</canvas>
+            <figcaption>
+              <span>Fields around plot P-0456, Baniachong, Habiganj</span>
+              <time id="map-date" datetime="2026-04-24">24 Apr 2026</time>
+            </figcaption>
+          </figure>
+        </div>
+
+        <section class="evidence" aria-labelledby="evidence-title">
+          <div class="evidence-heading">
+            <h2 id="evidence-title">Three years of plot P-0456, seen from orbit</h2>
+            <p id="evidence-readout">24 Apr 2026 · Flooded · NDVI 0.06 · Radar −24.0 dB</p>
+          </div>
+          <div class="chart">
+            <canvas id="evidence-chart" width="1100" height="220" role="img" aria-label="Sample NDVI and radar readings across the 2024–2026 Boro and Aman seasons, with a flash flood in April 2026" aria-describedby="chart-description">Sample evidence from January 2024 through November 2026.</canvas>
+            <label class="visually-hidden" for="evidence-date">Sample evidence date</label>
+            <input id="evidence-date" class="timeline-input" type="range" min="0" max="1064" value="844" step="1"
+              aria-valuetext="24 Apr 2026, Flooded, NDVI 0.06, radar minus 24.0 decibels"
+              aria-describedby="chart-description" disabled>
+          </div>
+          <ul class="legend" id="chart-description">
+            <li><span class="legend-key legend-key--ndvi" aria-hidden="true"></span>Greenness (NDVI), Sentinel-2</li>
+            <li><span class="legend-key legend-key--radar" aria-hidden="true"></span>Radar backscatter (VH), Sentinel-1</li>
+            <li><span class="legend-key legend-key--season" aria-hidden="true"></span>Boro and Aman seasons</li>
+            <li><span class="legend-key legend-key--flood" aria-hidden="true"></span>Flash flood</li>
+          </ul>
+          <noscript><p class="chart-note">Enable JavaScript to explore the illustrative timeline and map.</p></noscript>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section-title" id="how-title">How a loan officer uses it</h2>
+        <p class="section-lead">Verifying who farms a plot takes time and money. TerraProof helps Bangladesh’s banks and microfinance institutions gather evidence for tenant-farmer loan applications at the branch.</p>
+        <ol class="steps">
+          <li>
+            <h3>Register and confirm</h3>
+            <p>The officer registers the farmer. The landowner confirms the arrangement through an SMS link and one-time code.</p>
+          </li>
+          <li>
+            <h3>Mark the field</h3>
+            <p>The officer draws the plot on a map and records the farmer’s share of the harvest.</p>
+          </li>
+          <li>
+            <h3>Read the evidence</h3>
+            <p>Seasonal evidence shows when the plot was farmed. If a case needs more evidence, the officer can request a geotagged photo.</p>
+          </li>
+          <li>
+            <h3>Plan and watch</h3>
+            <p>The bank can time instalments after harvest and review flood or crop-stress alerts during the loan.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--benefits" id="banks" aria-labelledby="banks-title">
+      <div class="container">
+        <h2 class="section-title" id="banks-title">What a bank gets</h2>
+        <div class="benefits">
+          <article class="card">
+            <h3>Fewer field visits</h3>
+            <p>Reserve visits for cases where the evidence leaves questions that can only be answered in the field.</p>
+          </article>
+          <article class="card">
+            <h3>Repayment that fits the harvest</h3>
+            <p>Compare low, expected and high harvest scenarios using the tenant’s share of the crop.</p>
+          </article>
+          <article class="card">
+            <h3>Early warning on floods</h3>
+            <p>See which financed plots sit inside a flooded area and how much is outstanding.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="container">
+      <p>TerraProof AI · Aethermind 2026 entry · Loan decisions rest with the lender.</p>
+      <a href="./signin.html">Sign in</a>
+    </div>
+  </footer>
+</body>
+</html>
