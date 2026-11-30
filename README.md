@@ -171,10 +171,11 @@ Rule 7.2 of the competition asks every team to list here all AI tools used to wr
 | Tool | Used for |
 |---|---|
 | Claude (Anthropic), through Claude Code | Research support, planning and documentation drafts |
+| Codex (OpenAI) | Day 01 static frontend code, illustrative chart and field map, and browser checks |
 
 **External APIs and data services:** none used in code yet. The planned ones are listed under Data sources.
 
-**Open-source tools:** none used in code yet. The planned stack is listed under Tech stack.
+**Open-source assets:** Anek Bangla, served locally under the [SIL Open Font License](assets/fonts/OFL.txt). The planned stack is listed under Tech stack.
 
 Any image or video in our submission made fully by AI will be labelled as AI-generated.
 
