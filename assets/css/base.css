@@ -1,0 +1,109 @@
+@font-face {
+  font-family: "Anek Bangla";
+  src: url("../fonts/anek-bangla-bengali.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
+}
+
+@font-face {
+  font-family: "Anek Bangla";
+  src: url("../fonts/anek-bangla-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+  --haor: #0e2f33;
+  --haor-raised: #16403f;
+  --silt: #e8ede6;
+  --paper: #f8faf6;
+  --rule: #c7d1c6;
+  --muted: #4a615d;
+  --boro: #2f7a35;
+  --boro-hover: #26652b;
+  --mustard: #e3b505;
+  --mustard-soft: #fff8da;
+  --monsoon: #1f6aa5;
+  --brick: #b0392c;
+  --on-dark: #c4d3ce;
+  --on-dark-muted: #a9bdb8;
+  --dark-rule: #34575a;
+  --radius: 0.875rem;
+  --content-width: 73.75rem;
+  --gutter: clamp(1.125rem, 3vw, 1.75rem);
+  --font: "Anek Bangla", "Nirmala UI", "Bangla Sangam MN", system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--silt);
+  color: var(--haor);
+  font: 1rem / 1.5 var(--font);
+}
+
+h1, h2, h3, p, figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.24em;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--monsoon);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--mustard);
+}
+
+.container {
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.on-dark {
+  background: var(--haor);
+  color: var(--silt);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0.5rem auto auto 0.5rem;
+  padding: 0.5rem 0.75rem;
+  transform: translateY(-150%);
+  background: var(--paper);
+  color: var(--haor);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
