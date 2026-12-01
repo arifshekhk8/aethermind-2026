@@ -92,10 +92,17 @@
 .portal-map { overflow: hidden; border-radius: 0.75rem; background: var(--haor); }
 .portal-map img { display: block; width: 100%; height: auto; }
 .portal-map figcaption { padding: 0.45rem 0.7rem; color: var(--on-dark); font-size: 0.9rem; }
+.portfolio-map-key { display: flex; flex-wrap: wrap; gap: 0.35rem 0.85rem; padding: 0; list-style: none; color: var(--muted); font-size: 0.9rem; }
+.portfolio-map-key li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.portfolio-map-key span { width: 1rem; height: 0.75rem; background: var(--haor-raised); border: 2px solid var(--paper); outline: 1px solid var(--haor-raised); }
+.portfolio-map-key .flooded-outline { border-color: #e15848; }
 .evidence-visual { background: var(--haor); }
 .evidence-visual .facts { margin-block-start: 0.7rem; }
 .evidence-visual .facts dt { color: var(--on-dark-muted); }
 .evidence-visual .facts div { border-color: var(--dark-rule); }
+.evidence-visual .signal-note { color: var(--on-dark); font-size: 0.92rem; }
+.evidence-visual .evidence-jump { display: none; }
+#evidence-cases { scroll-margin-block-start: 0.75rem; }
 .record-list { padding: 0; display: grid; gap: 0.6rem; list-style: none; }
 .record-list li { padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
 .record-list strong { display: block; }
@@ -145,6 +152,10 @@
 .portal-dialog.guide { width: min(34rem, calc(100% - 2rem)); max-height: min(85svh, 42rem); }
 .portal-dialog.guide header { display: flex; align-items: start; justify-content: space-between; gap: 0.75rem; }
 .portal-dialog.guide header p { color: var(--muted); }
+.guide-position { margin-block: 0.8rem 0.35rem; color: var(--muted); font-weight: 650; }
+.guide-roles { margin-block: 0.7rem; padding-top: 0.65rem; border-top: 1px solid var(--rule); }
+.guide-roles ul { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0; margin-block: 0.55rem 0; list-style: none; }
+.guide-roles a { display: inline-flex; min-height: 2rem; align-items: center; }
 .replay-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
 .replay-stops button { padding-inline: 0.35rem; line-height: 1.25; font-size: 0.9rem; }
 .replay-stops [aria-pressed="true"] { background: var(--haor); color: var(--paper); border-color: var(--haor); }
@@ -153,6 +164,7 @@
 
 @media (max-width: 65rem) {
   .portal-grid { grid-template-columns: minmax(0, 1fr); }
+  .evidence-visual .evidence-jump { display: inline-flex; }
 }
 @media (max-width: 54rem) {
   .workspace { grid-template-columns: minmax(0, 1fr); align-content: start; }

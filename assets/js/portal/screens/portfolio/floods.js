@@ -1,5 +1,5 @@
 import { replay } from "../../data.js";
-import { actions, banner, card, facts, figure, grid, local, next, stat, stats, t, title } from "../../ui.js";
+import { actions, banner, card, facts, figure, grid, local, next, portfolioMapKey, stat, stats, t, title } from "../../ui.js";
 
 const mapView = (frame) => figure(frame.map, local(frame.date) + " · " + local(frame.phase), "portfolio");
 const exposureView = (frame) =>
@@ -15,6 +15,7 @@ export default {
     const frame = replay[replayIndex];
     return grid(card(t("April 2026 flash flood", "এপ্রিল ২০২৬-এর আকস্মিক বন্যা"),
       `<div data-replay-frame>${mapView(frame)}</div>`
+      + portfolioMapKey()
       + `<label class="replay-control"><strong>${t("Replay date", "সময়রেখার তারিখ")}</strong><input type="range" min="0" max="2" step="1" value="${replayIndex}" data-replay aria-valuetext="${local(frame.date)}"></label>
         <div class="replay-stops" role="group" aria-label="${t("Replay dates", "সময়রেখার তারিখ")}">
           ${replay.map((item, index) => `<button class="button utility" type="button" data-replay-stop="${index}" aria-pressed="${replayIndex === index}">${local(item.date)}</button>`).join("")}

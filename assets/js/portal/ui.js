@@ -6,6 +6,9 @@ export const currentLanguage = () => language;
 export const t = (en, bn) => language === "bn" ? bn : en;
 export const local = (pair) => t(...pair);
 export const title = (en, bn) => ({ en, bn });
+export const numberText = (value) => currentLanguage() === "bn" && /^[−-]?\d+(?:\.\d+)?(?:%| dB)?$/.test(String(value))
+  ? String(value).replace(/[0-9]/g, (digit) => "০১২৩৪৫৬৭৮৯"[digit])
+  : value;
 
 export function escape(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -28,12 +31,12 @@ export const status = (name) => {
   return `<span class="badge badge--${tone}">${t(en, bn)}</span>`;
 };
 export const stat = (label, value, tone = "") =>
-  `<div class="card metric ${tone}"><span>${escape(label)}</span><strong>${escape(value)}</strong></div>`;
+  `<div class="card metric ${tone}"><span>${escape(label)}</span><strong>${escape(numberText(value))}</strong></div>`;
 export const stats = (...items) => `<div class="metric-grid">${items.join("")}</div>`;
 export const grid = (primary, secondary, widePrimary = false) =>
   `<div class="portal-grid${widePrimary ? " portal-grid--primary" : ""}">${primary}${secondary}</div>`;
 export const facts = (rows) => `<dl class="facts">${rows.map(([label, value]) =>
-  `<div><dt>${escape(label)}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
+  `<div><dt>${escape(label)}</dt><dd>${numberText(value)}</dd></div>`).join("")}</dl>`;
 export const plotFacts = () => facts([
   [t("Plot", "প্লট"), person.plot],
   [t("Farmer", "কৃষক"), local(person.name)],
@@ -51,7 +54,7 @@ export function table(label, headers, rows) {
       <thead role="rowgroup"><tr role="row">${headers.map((label) => `<th scope="col" role="columnheader">${escape(label)}</th>`).join("")}</tr></thead>
       <tbody role="rowgroup">${rows.map(({ cells, category = "", current = false }) =>
         `<tr role="row" data-record data-category="${category}"${current ? ' class="current-record"' : ""}>${cells.map((cell, index) =>
-          `<td role="cell"><span class="cell-label" aria-hidden="true">${escape(headers[index])}</span><span class="cell-content">${cell}</span></td>`).join("")}</tr>`).join("")}</tbody>
+          `<td role="cell"><span class="cell-label" aria-hidden="true">${escape(headers[index])}</span><span class="cell-content">${numberText(cell)}</span></td>`).join("")}</tr>`).join("")}</tbody>
     </table></div>`;
 }
 
@@ -101,8 +104,15 @@ export function figure(scene, caption, map = "plot") {
   return `<figure class="portal-map"><img src="./assets/maps/${map}-${scene}.webp" width="648" height="468" alt="${text}"><figcaption>${escape(caption)} · ${t("AI-assisted illustration", "AI-সহায়তায় আঁকা")}</figcaption></figure>`;
 }
 
+export function portfolioMapKey() {
+  return `<ul class="portfolio-map-key" aria-label="${t("Map legend", "মানচিত্রের চিহ্ন")}">
+    <li><span aria-hidden="true"></span>${t("Financed plot", "ঋণপ্রাপ্ত প্লট")}</li>
+    <li><span class="flooded-outline" aria-hidden="true"></span>${t("Financed plot in flood area", "বন্যার এলাকায় ঋণপ্রাপ্ত প্লট")}</li>
+  </ul>`;
+}
+
 export function bars(label, rows, scale = "") {
   return `<figure class="demo-bars"><figcaption>${escape(label)}</figcaption>
     ${scale ? `<p class="bar-scale">${escape(scale)}</p>` : ""}
-    <ul>${rows.map(([name, width, value]) => `<li><span>${escape(name)}</span><span class="bar-track" aria-hidden="true"><span style="width:${width}%"></span></span><strong>${escape(value)}</strong></li>`).join("")}</ul></figure>`;
+    <ul>${rows.map(([name, width, value]) => `<li><span>${escape(name)}</span><span class="bar-track" aria-hidden="true"><span style="width:${width}%"></span></span><strong>${escape(numberText(value))}</strong></li>`).join("")}</ul></figure>`;
 }
