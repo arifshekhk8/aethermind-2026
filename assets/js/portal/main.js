@@ -49,7 +49,7 @@ function render(focusSelector = "") {
         </main>
         <footer class="portal-footer">TerraProof AI · ${t("Aethermind 2026 preliminary prototype", "এথারমাইন্ড ২০২৬ প্রাথমিক প্রোটোটাইপ")}</footer>
       </div>
-    </div><dialog id="workspace-action" class="portal-dialog" aria-labelledby="dialog-title"></dialog>${demoGuide(screen.route)}`;
+    </div><dialog id="workspace-action" class="portal-dialog" aria-labelledby="dialog-title"></dialog>${demoGuide(screen.route, groups)}`;
   if (focusSelector) app.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
 
@@ -76,13 +76,16 @@ function activateTab(list, next, focus = true) {
   if (focus) next.focus();
 }
 
+const searchText = (value) => value.trim().toLocaleLowerCase()
+  .replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit)));
+
 function filterRecords(group) {
-  const query = group.querySelector("[data-search]").value.trim().toLocaleLowerCase();
+  const query = searchText(group.querySelector("[data-search]").value);
   const status = group.querySelector("[data-filter]")?.value;
   let hasMatch = false;
   for (const row of group.querySelectorAll("[data-record]")) {
     const matchesStatus = !status || row.dataset.category === status;
-    row.hidden = !(matchesStatus && row.textContent.toLocaleLowerCase().includes(query));
+    row.hidden = !(matchesStatus && searchText(row.textContent).includes(query));
     if (!row.hidden) hasMatch = true;
   }
   group.querySelector(".empty-records").hidden = hasMatch;
@@ -111,6 +114,9 @@ function handleAction(button) {
     }
     case "guide":
       app.querySelector("#demo-guide").showModal();
+      break;
+    case "review-evidence-cases":
+      app.querySelector("#evidence-cases").focus();
       break;
     case "previous-step":
       context.step -= 1;

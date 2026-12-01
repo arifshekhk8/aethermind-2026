@@ -1,5 +1,5 @@
 import { person } from "./data.js";
-import { path, t } from "./ui.js";
+import { numberText, path, t } from "./ui.js";
 
 const steps = [
   ["farmer/status", "Farmer status", "কৃষকের আবেদন", "Start with Rahima’s SMS view.", "রহিমার SMS দিয়ে শুরু করুন।"],
@@ -12,16 +12,43 @@ const steps = [
   ["portfolio/floods", "Replay the flood", "বন্যার দৃশ্য আবার দেখুন", "Compare three fixed maps and sample balances.", "তিনটি নির্ধারিত মানচিত্র ও নমুনা বকেয়া দেখুন।"],
 ];
 
-export function demoGuide(route) {
+const relatedSteps = {
+  "officer/dashboard": "officer/application",
+  "officer/tasks": "officer/evidence",
+  "verifier/tasks": "verifier/report",
+  "supervisor/queue": "supervisor/detail",
+  "supervisor/decision": "supervisor/detail",
+  "portfolio/overview": "portfolio/floods",
+  "portfolio/exposure": "portfolio/floods",
+  "portfolio/targets": "portfolio/floods",
+  "portfolio/analytics": "portfolio/floods",
+};
+
+export function demoGuide(route, groups) {
   const heading = t("Demo guide", "ডেমোর ধাপ");
+  const current = steps.findIndex(([destination]) => destination === (relatedSteps[route] || route));
+  const isLast = current === steps.length - 1;
+  const [destination, nextEn, nextBn] = steps[isLast ? 0 : current + 1];
+  const position = current < 0
+    ? t("Sample application walkthrough", "নমুনা আবেদনের ধাপ")
+    : t(`Step ${current + 1} of ${steps.length}`, `${numberText(steps.length)} ধাপের মধ্যে ${numberText(current + 1)} নম্বর`);
+  const nextLabel = current < 0 ? t("Start with farmer status", "কৃষকের আবেদন দিয়ে শুরু করুন")
+    : isLast ? t("Back to farmer status", "কৃষকের আবেদনে ফিরুন")
+    : t(`Next: ${nextEn}`, `পরের ধাপ: ${nextBn}`);
   return `<dialog id="demo-guide" class="portal-dialog guide" aria-labelledby="demo-guide-title">
     <header>
       <div><h2 id="demo-guide-title">${heading}</h2><p>${person.application} · ${person.plot}</p></div>
       <form method="dialog"><button type="submit" class="button utility" autofocus>${t("Close", "বন্ধ করুন")}</button></form>
     </header>
+    <p class="guide-position">${position}</p>
+    <a class="button" href="${path(destination)}">${nextLabel}</a>
+    <details class="guide-roles"><summary>${t("Jump to a role", "সরাসরি একটি ওয়ার্কস্পেস খুলুন")}</summary>
+      <ul>${groups.map(({ name, screens }) =>
+        `<li><a href="${path(screens[0].route)}">${t(name.en, name.bn)}</a></li>`).join("")}</ul>
+    </details>
     <ol class="demo-guide-list">${steps.map(([destination, en, bn, description, translation], index) =>
-      `<li><a href="${path(destination)}"${route === destination ? ' aria-current="step"' : ""}>
-        <span class="guide-step" aria-hidden="true">${index + 1}.</span><span><strong>${t(en, bn)}</strong><small>${t(description, translation)}</small></span>
+      `<li><a href="${path(destination)}"${current === index ? ' aria-current="step"' : ""}>
+        <span class="guide-step" aria-hidden="true">${numberText(index + 1)}.</span><span><strong>${t(en, bn)}</strong><small>${t(description, translation)}</small></span>
       </a></li>`).join("")}</ol>
   </dialog>`;
 }
