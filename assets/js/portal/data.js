@@ -24,7 +24,20 @@ export const defaults = {
   draft: { purpose: "boro", consent: false, plot: false },
   decisionReason: "",
   staffRole: "",
+  activity: [],
 };
+
+export const photoTask = {
+  assignee: ["Nusrat Jahan", "নুসরাত জাহান"],
+  due: ["12 Dec 2026", "১২ ডিসেম্বর ২০২৬"],
+};
+
+export function taskStatus(state) {
+  if (state.visit !== "pending") return state.visit;
+  return state.evidence ? "requested" : "available";
+}
+
+export const activityKinds = ["application", "tenancy", "photo", "report", "decision", "staff"];
 
 export const decisionReasons = {
   evidence: ["Evidence and seasonal schedule reviewed", "প্রমাণ ও মৌসুমি কিস্তি পর্যালোচনা করা হয়েছে"],
@@ -42,11 +55,14 @@ export const tags = {
   requested: ["Photo requested", "ছবি চাওয়া হয়েছে", "attention"],
   verified: ["Evidence complete", "প্রমাণ সম্পূর্ণ", "ok"],
   followup: ["Follow-up needed", "আবার যাচাই প্রয়োজন", "attention"],
+  "needs-evidence": ["More evidence requested", "আরও প্রমাণ চাওয়া হয়েছে", "attention"],
+  overlap: ["Possible plot overlap", "প্লট আংশিক মিলে যেতে পারে", "attention"],
   approved: ["Approved in demo", "ডেমোতে অনুমোদিত", "ok"],
   rejected: ["Declined in demo", "ডেমোতে প্রত্যাখ্যাত", "error"],
   flooded: ["Flood alert", "বন্যা সতর্কতা", "water"],
   attention: ["Needs review", "পর্যালোচনা প্রয়োজন", "attention"],
   normal: ["Normal", "স্বাভাবিক", "ok"],
+  active: ["Active", "সক্রিয়", "ok"],
 };
 
 export const portfolio = [
