@@ -25,4 +25,4 @@ Sample selections last for the current browser tab. The site makes only same-ori
 
 ## Vercel
 
-Deploy the GitHub repository from `main` using the Other framework preset, the repository root, and the static output settings in `vercel.json`. The three HTML documents and their assets are served directly.
+Deploy from `main` using the Other framework preset and the repository root. The build command in `vercel.json` copies the three HTML documents and their assets into `dist/`. Vercel serves that directory as static files.
