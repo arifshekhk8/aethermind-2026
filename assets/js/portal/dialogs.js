@@ -22,6 +22,11 @@ const dialogs = {
     message: ["Record why sample application TP-0271 would need to be declined.", "নমুনা আবেদন TP-0271 কেন প্রত্যাখ্যান হবে তা নথিভুক্ত করুন।"],
     confirm: ["Confirm demo decline", "ডেমো প্রত্যাখ্যান নিশ্চিত করুন"],
   },
+  "needs-evidence": {
+    title: ["Send back for more evidence", "আরও প্রমাণের জন্য ফেরত দিন"],
+    message: ["Return TP-0271 for a follow-up on sample field task EV-014.", "নমুনা মাঠের কাজ EV-014 আবার দেখার জন্য TP-0271 ফেরত দিন।"],
+    confirm: ["Request follow-up", "আবার যাচাই চান"],
+  },
   "staff-role": {
     title: ["Change sample staff role", "নমুনা স্টাফ রোল বদলান"],
     message: ["Select an example role for Tanvir Hasan.", "তানভীর হাসানের জন্য একটি উদাহরণ রোল বাছুন।"],
@@ -54,6 +59,12 @@ export function recordDialog(action, data, state) {
     case "tenancy-dispute":
       state.tenancy = "declined";
       return t("Sample mismatch recorded.", "নমুনা অমিল নথিভুক্ত।");
+    case "needs-evidence":
+      state.decision = action;
+      state.decisionReason = "field";
+      state.evidence = true;
+      state.visit = "followup";
+      return t("Sample case returned for field evidence. Open EV-014 to follow up.", "নমুনা আবেদন মাঠের প্রমাণের জন্য ফেরত গেছে। আবার দেখতে EV-014 খুলুন।");
     case "approved":
     case "rejected":
       state.decision = action;

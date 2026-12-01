@@ -1,4 +1,4 @@
-import { decisionReasons, defaults, scenarios } from "./data.js";
+import { activityKinds, decisionReasons, defaults, scenarios, tags } from "./data.js";
 
 const key = "terraproof-demo-v1";
 const pick = (value, options, fallback) => options.includes(value) ? value : fallback;
@@ -11,14 +11,14 @@ export function readSession() {
   } catch {
     // A restrictive browser can still run the simulation in memory.
   }
-  return {
+  const state = {
     ...defaults,
     application: saved?.application === true,
     tenancy: pick(saved?.tenancy, ["pending", "confirmed", "declined"], defaults.tenancy),
     evidence: saved?.evidence === true,
     visit: pick(saved?.visit, ["pending", "verified", "followup"], defaults.visit),
     scenario: pick(saved?.scenario, Object.keys(scenarios), defaults.scenario),
-    decision: pick(saved?.decision, ["pending", "approved", "rejected"], defaults.decision),
+    decision: pick(saved?.decision, ["pending", "approved", "rejected", "needs-evidence"], defaults.decision),
     decisionReason: pick(saved?.decisionReason, Object.keys(decisionReasons), defaults.decisionReason),
     staffRole: pick(saved?.staffRole, ["officer", "reviewer"], defaults.staffRole),
     draft: {
@@ -27,6 +27,17 @@ export function readSession() {
       plot: saved?.draft?.plot === true,
     },
   };
+  const events = Array.isArray(saved?.activity) ? saved.activity : [
+    state.application && { kind: "application", result: "saved", restored: true },
+    state.tenancy !== "pending" && { kind: "tenancy", result: state.tenancy, restored: true },
+    state.evidence && { kind: "photo", result: "requested", restored: true },
+    state.visit !== "pending" && { kind: "report", result: state.visit, restored: true },
+    state.decision !== "pending" && { kind: "decision", result: state.decision, restored: true },
+    state.staffRole && { kind: "staff", result: "saved", restored: true },
+  ];
+  state.activity = events.filter((event) => activityKinds.includes(event?.kind) && Object.hasOwn(tags, event.result))
+    .slice(-40).map(({ kind, result, restored }) => ({ kind, result, restored: restored === true }));
+  return state;
 }
 
 export function saveSession(state) {
@@ -38,11 +49,11 @@ export function saveSession(state) {
   }
 }
 
-export function preferredLanguage() {
+export function preferredLanguage(fallback = "en") {
   try {
-    return sessionStorage.getItem("terraproof-language") === "bn" ? "bn" : "en";
+    return pick(sessionStorage.getItem("terraproof-language"), ["bn", "en"], fallback);
   } catch {
-    return "en";
+    return fallback;
   }
 }
 

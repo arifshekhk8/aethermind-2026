@@ -1,5 +1,6 @@
 import { groups, routes } from "./routes.js";
 import { recordDialog, showDialog } from "./dialogs.js";
+import { demoGuide } from "./guide.js";
 import { preferredLanguage, readSession, saveLanguage, saveSession } from "./session.js";
 import { currentLanguage, escape, path, select, setLanguage, t } from "./ui.js";
 
@@ -10,7 +11,6 @@ const homeRoute = "officer/dashboard";
 const context = { state, step: 0, replayIndex: 1, readingIndex: null };
 let active;
 let notice = "";
-setLanguage(preferredLanguage());
 
 const inLanguage = (text) => text[currentLanguage()];
 
@@ -39,6 +39,7 @@ function render(focusSelector = "") {
         <header class="portal-header"><div><p>${inLanguage(group.name)}</p><h1 id="workspace-title" tabindex="-1">${heading}</h1></div>
           <div class="toolbar">
             <button type="button" class="button utility mobile-menu" data-action="menu" aria-controls="workspace-nav" aria-expanded="false">${t("Menu", "মেনু")}</button>
+            <button type="button" class="button utility" data-action="guide" aria-haspopup="dialog" aria-controls="demo-guide">${t("Demo guide", "ডেমোর ধাপ")}</button>
             <button type="button" class="button utility" data-action="language" lang="${t("bn", "en")}">${t("বাংলা", "English")}</button>
           </div>
         </header>
@@ -48,7 +49,7 @@ function render(focusSelector = "") {
         </main>
         <footer class="portal-footer">TerraProof AI · ${t("Aethermind 2026 preliminary prototype", "এথারমাইন্ড ২০২৬ প্রাথমিক প্রোটোটাইপ")}</footer>
       </div>
-    </div><dialog class="portal-dialog" aria-labelledby="dialog-title"></dialog>`;
+    </div><dialog id="workspace-action" class="portal-dialog" aria-labelledby="dialog-title"></dialog>${demoGuide(screen.route)}`;
   if (focusSelector) app.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
 
@@ -56,6 +57,7 @@ function navigate(focus = true) {
   const route = location.hash.slice(2);
   active = routes.get(route) || routes.get(homeRoute);
   if (!routes.has(route)) history.replaceState(null, "", path(homeRoute));
+  setLanguage(preferredLanguage(active.group.sms ? "bn" : "en"));
   notice = "";
   context.step = state.application ? 3 : 0;
   context.replayIndex = 1;
@@ -64,14 +66,14 @@ function navigate(focus = true) {
   window.scrollTo(0, 0);
 }
 
-function activateTab(list, next) {
+function activateTab(list, next, focus = true) {
   for (const tab of list.querySelectorAll("[role=tab]")) {
     const selected = tab === next;
     tab.tabIndex = selected ? 0 : -1;
     tab.setAttribute("aria-selected", String(selected));
     document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
   }
-  next.focus();
+  if (focus) next.focus();
 }
 
 function filterRecords(group) {
@@ -90,11 +92,14 @@ function handleAction(button) {
   const action = button.dataset.action;
   switch (action) {
     case "language": {
+      const selectedTabId = app.querySelector('[role="tab"][aria-selected="true"]')?.id;
       const language = currentLanguage() === "en" ? "bn" : "en";
       setLanguage(language);
       saveLanguage(language);
       notice = "";
       render('[data-action="language"]');
+      const tab = selectedTabId && document.getElementById(selectedTabId);
+      if (tab) activateTab(tab.parentElement, tab, false);
       break;
     }
     case "menu": {
@@ -104,16 +109,19 @@ function handleAction(button) {
       if (!expanded) app.querySelector(".sidebar select").focus();
       break;
     }
+    case "guide":
+      app.querySelector("#demo-guide").showModal();
+      break;
     case "previous-step":
       context.step -= 1;
       render("#workspace-title");
       window.scrollTo(0, 0);
       break;
     case "dialog":
-      showDialog(app.querySelector("dialog"), button.dataset.value, state);
+      showDialog(app.querySelector("#workspace-action"), button.dataset.value, state);
       break;
     case "cancel-dialog":
-      app.querySelector("dialog").close();
+      app.querySelector("#workspace-action").close();
       break;
   }
 }
@@ -124,6 +132,7 @@ function recordApplication(data) {
     case 1: state.draft.consent = data.has("consent"); break;
     case 2: state.draft.plot = data.has("plot"); break;
     case 3:
+      if (!state.application) addActivity("application", "saved");
       state.application = true;
       notice = t("Sample application TP-0271 recorded.", "নমুনা আবেদন TP-0271 নথিভুক্ত।");
       break;
@@ -131,7 +140,18 @@ function recordApplication(data) {
   context.step = Math.min(context.step + 1, 3);
 }
 
+function addActivity(kind, result) {
+  state.activity = [...state.activity, { kind, result }].slice(-40);
+}
+
 app.addEventListener("click", (event) => {
+  if (event.target.closest("#demo-guide a")) app.querySelector("#demo-guide").close();
+  const replayStop = event.target.closest("[data-replay-stop]");
+  if (replayStop) {
+    const timeline = app.querySelector("[data-replay]");
+    timeline.value = replayStop.dataset.replayStop;
+    updateReplay(timeline.valueAsNumber);
+  }
   const tab = event.target.closest("[role=tab]");
   if (tab) activateTab(tab.parentElement, tab);
   const button = event.target.closest("[data-action]");
@@ -140,7 +160,7 @@ app.addEventListener("click", (event) => {
 
 app.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && app.querySelector(".sidebar[data-open]") &&
-      !app.querySelector("dialog").open) {
+      !app.querySelector("dialog[open]")) {
     event.preventDefault();
     const menu = app.querySelector('[data-action="menu"]');
     handleAction(menu);
@@ -157,13 +177,25 @@ app.addEventListener("keydown", (event) => {
   activateTab(list, tabs[positions[event.key]]);
 });
 
+function updateReplay(index) {
+  context.replayIndex = index;
+  active.screen.updateReplay(app, index);
+}
+
 app.addEventListener("input", ({ target }) => {
   if (target.matches("[data-search]")) filterRecords(target.closest("[data-searchable]"));
-  if (target.matches("[data-replay]")) {
-    context.replayIndex = target.valueAsNumber;
-    active.screen.updateReplay(app, context.replayIndex);
+  if (target.matches("[data-replay]")) updateReplay(target.valueAsNumber);
+  if (target.matches('[data-form="tenancy"] [name="code"]') && target.validity.valid) {
+    target.removeAttribute("aria-invalid");
+    app.querySelector("#demo-code-error").hidden = true;
   }
 });
+
+app.addEventListener("invalid", ({ target }) => {
+  if (!target.matches('[data-form="tenancy"] [name="code"]')) return;
+  target.setAttribute("aria-invalid", "true");
+  app.querySelector("#demo-code-error").hidden = false;
+}, true);
 
 app.addEventListener("change", ({ target }) => {
   if (target.matches("[data-filter]")) filterRecords(target.closest("[data-searchable]"));
@@ -190,16 +222,28 @@ app.addEventListener("submit", (event) => {
       break;
     case "tenancy":
       state.tenancy = "confirmed";
+      addActivity("tenancy", state.tenancy);
       notice = t("Sample confirmation recorded.", "নমুনা নিশ্চিতকরণ নথিভুক্ত।");
       break;
     case "verification":
       state.visit = data.get("result");
+      if (state.visit === "verified" && state.decision === "needs-evidence") {
+        state.decision = "pending";
+        state.decisionReason = "";
+      }
+      addActivity("report", state.visit);
       notice = t("Sample field report recorded.", "নমুনা মাঠ রিপোর্ট নথিভুক্ত।");
       break;
-    case "dialog":
-      notice = recordDialog(form.dataset.dialogAction, data, state);
+    case "dialog": {
+      const action = form.dataset.dialogAction;
+      notice = recordDialog(action, data, state);
+      if (action === "request") addActivity("photo", "requested");
+      else if (action === "tenancy-dispute") addActivity("tenancy", state.tenancy);
+      else if (action === "staff-role") addActivity("staff", "saved");
+      else addActivity("decision", state.decision);
       form.closest("dialog").close();
       break;
+    }
   }
   saveSession(state);
   render("#workspace-title");
