@@ -84,6 +84,10 @@
 .portal-map { overflow: hidden; border-radius: 0.75rem; background: var(--haor); }
 .portal-map img { display: block; width: 100%; height: auto; }
 .portal-map figcaption { padding: 0.45rem 0.7rem; color: var(--on-dark); font-size: 0.9rem; }
+.evidence-visual { background: var(--haor); }
+.evidence-visual .facts { margin-block-start: 0.7rem; }
+.evidence-visual .facts dt { color: var(--on-dark-muted); }
+.evidence-visual .facts div { border-color: var(--dark-rule); }
 .record-list { padding: 0; display: grid; gap: 0.6rem; list-style: none; }
 .record-list li { padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
 .record-list strong { display: block; }

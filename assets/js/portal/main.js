@@ -7,7 +7,7 @@ const app = document.querySelector("#app");
 const skip = document.querySelector(".skip-link");
 const state = readSession();
 const homeRoute = "officer/dashboard";
-const context = { state, step: 0, replayIndex: 1 };
+const context = { state, step: 0, replayIndex: 1, readingIndex: null };
 let active;
 let notice = "";
 setLanguage(preferredLanguage());
@@ -59,6 +59,7 @@ function navigate(focus = true) {
   notice = "";
   context.step = state.application ? 3 : 0;
   context.replayIndex = 1;
+  context.readingIndex = null;
   render(focus ? "#workspace-title" : "");
   window.scrollTo(0, 0);
 }
@@ -166,6 +167,10 @@ app.addEventListener("input", ({ target }) => {
 
 app.addEventListener("change", ({ target }) => {
   if (target.matches("[data-filter]")) filterRecords(target.closest("[data-searchable]"));
+  if (target.matches("[data-plot-reading] select")) {
+    context.readingIndex = Number(target.value);
+    active.screen.updateReading(app, context.readingIndex);
+  }
   if (target.matches('.sidebar select[name="role"]')) location.hash = path(target.value);
   if (target.matches('[data-setting="scenario"] select')) {
     state.scenario = target.value;
