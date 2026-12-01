@@ -1,23 +1,28 @@
 const day = 86_400_000;
 const firstDate = Date.UTC(2024, 0, 1);
 const toOffset = (isoDate) => (Date.parse(isoDate) - firstDate) / day;
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
+const dateOptions = {
   day: "numeric",
   month: "short",
   year: "numeric",
   timeZone: "UTC",
-});
+};
+const dateFormats = {
+  en: new Intl.DateTimeFormat("en-GB", dateOptions),
+  bn: new Intl.DateTimeFormat("bn-BD", dateOptions),
+};
+const isBangla = () => document.documentElement.lang === "bn";
 
 const stages = {
-  fallow: { label: "Between seasons", palette: "stubble" },
-  boroStart: { label: "Boro transplanting", palette: "planting" },
-  boro: { label: "Boro growing", palette: "growth" },
-  boroHarvest: { label: "Boro near harvest", palette: "harvest" },
-  amanStart: { label: "Aman transplanting", palette: "planting" },
-  aman: { label: "Aman growing", palette: "growth" },
-  amanHarvest: { label: "Aman near harvest", palette: "harvest" },
-  flood: { label: "Flooded", palette: "flood" },
-  loss: { label: "Boro lost to the flood", palette: "stubble" },
+  fallow: { label: "Between seasons", bn: "মৌসুমের বিরতি", palette: "stubble" },
+  boroStart: { label: "Boro transplanting", bn: "বোরো চারা রোপণ", palette: "planting" },
+  boro: { label: "Boro growing", bn: "বোরো বাড়ছে", palette: "growth" },
+  boroHarvest: { label: "Boro near harvest", bn: "বোরো কাটার সময় ঘনিয়ে এসেছে", palette: "harvest" },
+  amanStart: { label: "Aman transplanting", bn: "আমন চারা রোপণ", palette: "planting" },
+  aman: { label: "Aman growing", bn: "আমন বাড়ছে", palette: "growth" },
+  amanHarvest: { label: "Aman near harvest", bn: "আমন কাটার সময় ঘনিয়ে এসেছে", palette: "harvest" },
+  flood: { label: "Flooded", bn: "প্লাবিত", palette: "flood" },
+  loss: { label: "Boro lost to the flood", bn: "বন্যায় বোরোর ক্ষতি", palette: "stubble" },
 };
 
 // Fixed, fictional readings for the public prototype.
@@ -62,15 +67,6 @@ const lastOffset = samples.at(-1).offset;
 const floodStart = toOffset("2026-04-24");
 const floodEnd = toOffset("2026-05-21");
 const years = [2024, 2025, 2026];
-const mapPalettes = {
-  stubble: ["#ac8955", "#bc9c59", "#c1a65a", "#a9a254", "#8c994f"],
-  planting: ["#959d52", "#a29c59", "#6e8c60", "#7f9b5d", "#779968"],
-  growth: ["#4b903b", "#659c46", "#82ac4d", "#286a3b", "#508b43"],
-  harvest: ["#739752", "#94a653", "#a1a957", "#b5a758", "#65894c"],
-  flood: ["#1f6aa5", "#3979ae", "#3879a8", "#2d6c9a", "#4d87b0"],
-  trees: ["#3f783e", "#508840", "#32693c", "#487d43", "#568944"],
-};
-
 function evidenceAt(offset) {
   const nextIndex = samples.findIndex((sample) => sample.offset > offset);
   if (nextIndex < 0) {
@@ -86,123 +82,6 @@ function evidenceAt(offset) {
     radar: previous.radar + (next.radar - previous.radar) * fraction,
     stage: previous.stage,
   };
-}
-
-function pointBetween([startX, startY], [endX, endY], portion) {
-  return [startX + (endX - startX) * portion, startY + (endY - startY) * portion];
-}
-
-function mapTiles() {
-  const columns = 18;
-  const rows = 13;
-  const cell = 36;
-  let seed = 3187;
-  function variation() {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  }
-  const vertices = Array.from({ length: rows + 1 }, (_, row) =>
-    Array.from({ length: columns + 1 }, (_, column) => {
-      const edge = row === 0 || row === rows || column === 0 || column === columns;
-      return edge
-        ? [column * cell, row * cell]
-        : [column * cell + 14 * (variation() - 0.5), row * cell + 14 * (variation() - 0.5)];
-    })
-  );
-  const woodland = [[89, 329, 54], [248, 75, 44], [570, 117, 51], [418, 430, 44]];
-  const tiles = [];
-
-  for (let row = 0; row < rows; row += 1) {
-    for (let column = 0; column < columns; column += 1) {
-      const x = (column + 0.5) * cell;
-      const y = (row + 0.5) * cell;
-      const bank = y - (72 + 0.4 * x + 32 * Math.sin(x / 91));
-      const isPlot = row === 8 && column === 12;
-      const river = Math.abs(bank) < 24 && !isPlot;
-      const trees = !isPlot && woodland.some(([cx, cy, radius]) => Math.hypot(x - cx, y - cy) < radius);
-      const floodplain = isPlot || (bank > 20 && x > 245 && y < 430);
-      const slices = river || trees ? 1 : 2 + (variation() > 0.55);
-      const topLeft = vertices[row][column];
-      const topRight = vertices[row][column + 1];
-      const bottomRight = vertices[row + 1][column + 1];
-      const bottomLeft = vertices[row + 1][column];
-      const verticalSlices = variation() < 0.55 && !isPlot;
-      const corners = verticalSlices
-        ? [topLeft, topRight, bottomRight, bottomLeft]
-        : [topRight, bottomRight, bottomLeft, topLeft];
-      const [a, b, c, d] = corners;
-
-      for (let slice = 0; slice < slices; slice += 1) {
-        const start = slice / slices;
-        const end = (slice + 1) / slices;
-        tiles.push({
-          points: [pointBetween(a, b, start), pointBetween(a, b, end),
-            pointBetween(d, c, end), pointBetween(d, c, start)],
-          river,
-          trees,
-          floodplain,
-          selected: isPlot && slice === 1,
-          colorIndex: Math.floor(variation() * 5),
-          yearRound: variation() < 0.14,
-        });
-      }
-    }
-  }
-  return tiles;
-}
-
-function tracePolygon(context, points) {
-  context.beginPath();
-  context.moveTo(...points[0]);
-  for (const point of points.slice(1)) {
-    context.lineTo(...point);
-  }
-  context.closePath();
-}
-
-function tileFill(tile, stage) {
-  if (tile.river) return "#3b7fb6";
-  if (tile.trees) return mapPalettes.trees[tile.colorIndex];
-  if (stage.palette === "flood") {
-    const palette = tile.floodplain ? "flood" : "harvest";
-    return mapPalettes[palette][tile.colorIndex];
-  }
-  const palette = tile.yearRound && !tile.selected ? "growth" : stage.palette;
-  return mapPalettes[palette][tile.colorIndex];
-}
-
-function drawMap(context, tiles, stage) {
-  context.fillStyle = "#0e2f33";
-  context.fillRect(0, 0, 648, 468);
-  context.lineWidth = 1.15;
-  context.lineJoin = "round";
-  context.strokeStyle = "#0e2f33";
-  for (const tile of tiles) {
-    tracePolygon(context, tile.points);
-    context.fillStyle = tileFill(tile, stage);
-    context.fill();
-    if (!tile.river) context.stroke();
-  }
-
-  const plot = tiles.find((tile) => tile.selected);
-  tracePolygon(context, plot.points);
-  context.strokeStyle = "#e3b505";
-  context.lineWidth = 3.5;
-  context.stroke();
-  context.beginPath();
-  context.moveTo(...plot.points[1]);
-  context.lineTo(427, 268);
-  context.stroke();
-  context.fillStyle = "#f8faf6";
-  context.beginPath();
-  context.roundRect(282, 223, 148, 50, 7);
-  context.fill();
-  context.fillStyle = "#0e2f33";
-  context.font = '700 18px "Anek Bangla", sans-serif';
-  context.fillText("Plot P-0456", 294, 244);
-  context.fillStyle = "#4a615d";
-  context.font = '15px "Anek Bangla", sans-serif';
-  context.fillText("0.27 ha, half share", 294, 263);
 }
 
 function chartLine(context, points, color, width, dash = []) {
@@ -235,7 +114,7 @@ function drawChart(canvas, timeline, reading) {
   context.font = '13px "Anek Bangla", sans-serif';
   for (const year of years) {
     const start = toOffset(`${year}-01-01`);
-    for (const [name, from, to] of [["Boro", 19, 134], ["Aman", 205, 334]]) {
+    for (const [name, from, to] of [[isBangla() ? "বোরো" : "Boro", 19, 134], [isBangla() ? "আমন" : "Aman", 205, 334]]) {
       const bandStart = x(start + from);
       const bandEnd = x(Math.min(start + to, lastOffset));
       context.fillStyle = "#284e44";
@@ -257,7 +136,7 @@ function drawChart(canvas, timeline, reading) {
   if (width >= 520) {
     context.textAlign = "right";
     context.fillStyle = "#cde0ef";
-    context.fillText("Flash flood, 24 Apr 2026", x(floodStart) - 6, bottom - 5);
+    context.fillText(isBangla() ? "আকস্মিক বন্যা, ২৪ এপ্রিল ২০২৬" : "Flash flood, 24 Apr 2026", x(floodStart) - 6, bottom - 5);
   }
 
   context.fillStyle = "#a9bdb8";
@@ -284,28 +163,27 @@ const chart = document.querySelector("#evidence-chart");
 const map = document.querySelector("#field-map");
 const mapDate = document.querySelector("#map-date");
 const readout = document.querySelector("#evidence-readout");
-const mapContext = map.getContext("2d");
-const fieldTiles = mapTiles();
 const stageText = document.createElement("strong");
-let lastStage;
+let lastPalette = "flood";
 
 function updateEvidence() {
   const reading = evidenceAt(timeline.valueAsNumber);
   const date = new Date(firstDate + reading.offset * day);
-  const dateLabel = dateFormat.format(date);
+  const bangla = isBangla();
+  const dateLabel = dateFormats[bangla ? "bn" : "en"].format(date);
   const stage = stages[reading.stage];
   const ndvi = reading.ndvi.toFixed(2);
   const radar = reading.radar.toFixed(1).replace("-", "−");
-  if (stage !== lastStage) {
-    drawMap(mapContext, fieldTiles, stage);
-    lastStage = stage;
+  if (stage.palette !== lastPalette) {
+    map.src = `assets/maps/plot-${stage.palette}.webp`;
+    lastPalette = stage.palette;
   }
   drawChart(chart, timeline, reading);
   mapDate.dateTime = date.toISOString().slice(0, 10);
   mapDate.textContent = dateLabel;
-  stageText.textContent = stage.label;
-  readout.replaceChildren(`${dateLabel} · `, stageText, ` · NDVI ${ndvi} · Radar ${radar} dB`);
-  timeline.setAttribute("aria-valuetext", `${dateLabel}, ${stage.label}, NDVI ${ndvi}, radar minus ${Math.abs(reading.radar).toFixed(1)} decibels`);
+  stageText.textContent = bangla ? stage.bn : stage.label;
+  readout.replaceChildren(`${dateLabel} · `, stageText, ` · NDVI ${ndvi} · ${bangla ? "রাডার" : "Radar"} ${radar} dB`);
+  timeline.setAttribute("aria-valuetext", `${dateLabel}, ${stageText.textContent}, NDVI ${ndvi}, ${bangla ? "রাডার" : "radar"} ${radar} dB`);
 }
 
 timeline.max = lastOffset;
@@ -313,8 +191,6 @@ timeline.value = floodStart;
 timeline.addEventListener("input", updateEvidence);
 timeline.disabled = false;
 window.addEventListener("resize", updateEvidence);
-document.fonts.ready.then(() => {
-  lastStage = undefined;
-  updateEvidence();
-});
+document.addEventListener("terraproof-language", updateEvidence);
+document.fonts.ready.then(updateEvidence);
 updateEvidence();

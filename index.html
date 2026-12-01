@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore TerraProof's round-one prototype for satellite-verified farm credit evidence in Bangladesh.">
   <title>TerraProof AI | Satellite-verified farm credit evidence</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/landing.css">
+  <script type="module" src="assets/js/public-language.js"></script>
   <script src="assets/js/evidence.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <p class="demo-banner on-dark"><strong>Round 1 mockup.</strong> Illustrative plot, loan and satellite data.</p>
+  <a class="skip-link" href="#main" data-bn="মূল বিষয়বস্তুতে যান">Skip to content</a>
+  <p class="demo-banner on-dark"><strong data-bn="প্রথম পর্বের মকআপ।">Round 1 mockup.</strong> <span data-bn="উদাহরণ প্লট, ঋণ ও স্যাটেলাইট ডেটা।">Illustrative plot, loan and satellite data.</span></p>
   <header class="site-header on-dark">
     <div class="container">
       <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>TerraProof</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#how">How it works</a>
-        <a href="#banks">For banks</a>
-        <a href="./signin.html">Sign in</a>
+        <a href="#how" data-bn="কীভাবে কাজ করে">How it works</a>
+        <a href="#banks" data-bn="ব্যাংকের জন্য">For banks</a>
+        <a href="./signin.html" data-bn="সাইন ইন">Sign in</a>
+        <button type="button" class="language-switch" data-public-language lang="bn">বাংলা</button>
       </nav>
     </div>
   </header>
@@ -30,16 +33,16 @@
         <div class="hero-grid">
           <div>
             <h1 id="hero-title" lang="bn"><span>জমির দলিল নেই?</span> <span>মাঠই প্রমাণ।</span></h1>
-            <p class="hero-copy">TerraProof uses three years of satellite evidence to help a bank officer see whether a sharecropper’s field is cultivated, how productive it is, and how exposed it is to seasonal risks.</p>
+            <p class="hero-copy" data-bn="TerraProof তিন বছরের স্যাটেলাইট প্রমাণ দেখায়। ব্যাংক কর্মকর্তা জানতে পারেন বর্গাচাষির মাঠে চাষ হয়েছে কি না, ফলন কেমন হতে পারে এবং মৌসুমি ঝুঁকি কতটা।">TerraProof uses three years of satellite evidence to help a bank officer see whether a sharecropper’s field is cultivated, how productive it is, and how exposed it is to seasonal risks.</p>
             <div class="button-group">
-              <a class="button" href="./signin.html">Sign in for lenders</a>
-              <a class="button button--outline" href="#how">How it works</a>
+              <a class="button" href="./signin.html" data-bn="ঋণদাতার সাইন ইন">Sign in for lenders</a>
+              <a class="button button--outline" href="#how" data-bn="কীভাবে কাজ করে">How it works</a>
             </div>
           </div>
           <figure class="field-map">
-            <canvas id="field-map" width="648" height="468" role="img" aria-label="Illustrative agricultural field mosaic with sample plot P-0456 outlined in yellow">Sample plot P-0456 in a field mosaic in Baniachong, Habiganj.</canvas>
+            <img id="field-map" src="assets/maps/plot-flood.webp" width="648" height="468" alt="Illustrative agricultural field mosaic with sample plot P-0456 outlined in yellow">
             <figcaption>
-              <span>Fields around plot P-0456, Baniachong, Habiganj</span>
+              <span data-bn="P-0456 প্লটের চারপাশের মাঠ, বানিয়াচং, হবিগঞ্জ · AI-সহায়তায় আঁকা">Fields around plot P-0456, Baniachong, Habiganj · AI-assisted illustration</span>
               <time id="map-date" datetime="2026-04-24">24 Apr 2026</time>
             </figcaption>
           </figure>
@@ -47,21 +50,21 @@
 
         <section class="evidence" aria-labelledby="evidence-title">
           <div class="evidence-heading">
-            <h2 id="evidence-title">Three years of plot P-0456, seen from orbit</h2>
+            <h2 id="evidence-title" data-bn="স্যাটেলাইটে দেখা P-0456 প্লটের তিন বছর">Three years of plot P-0456, seen from orbit</h2>
             <p id="evidence-readout">24 Apr 2026 · Flooded · NDVI 0.06 · Radar −24.0 dB</p>
           </div>
           <div class="chart">
             <canvas id="evidence-chart" width="1100" height="220" role="img" aria-label="Sample NDVI and radar readings across the 2024–2026 Boro and Aman seasons, with a flash flood in April 2026" aria-describedby="chart-description">Sample evidence from January 2024 through November 2026.</canvas>
-            <label class="visually-hidden" for="evidence-date">Sample evidence date</label>
+            <label class="visually-hidden" for="evidence-date" data-bn="নমুনা প্রমাণের তারিখ">Sample evidence date</label>
             <input id="evidence-date" class="timeline-input" type="range" min="0" max="1064" value="844" step="1"
               aria-valuetext="24 Apr 2026, Flooded, NDVI 0.06, radar minus 24.0 decibels"
               aria-describedby="chart-description" disabled>
           </div>
           <ul class="legend" id="chart-description">
-            <li><span class="legend-key legend-key--ndvi" aria-hidden="true"></span>Greenness (NDVI), Sentinel-2</li>
-            <li><span class="legend-key legend-key--radar" aria-hidden="true"></span>Radar backscatter (VH), Sentinel-1</li>
-            <li><span class="legend-key legend-key--season" aria-hidden="true"></span>Boro and Aman seasons</li>
-            <li><span class="legend-key legend-key--flood" aria-hidden="true"></span>Flash flood</li>
+            <li><span class="legend-key legend-key--ndvi" aria-hidden="true"></span><span data-bn="সবুজত্ব (NDVI), Sentinel-2">Greenness (NDVI), Sentinel-2</span></li>
+            <li><span class="legend-key legend-key--radar" aria-hidden="true"></span><span data-bn="রাডার ব্যাকস্ক্যাটার (VH), Sentinel-1">Radar backscatter (VH), Sentinel-1</span></li>
+            <li><span class="legend-key legend-key--season" aria-hidden="true"></span><span data-bn="বোরো ও আমন মৌসুম">Boro and Aman seasons</span></li>
+            <li><span class="legend-key legend-key--flood" aria-hidden="true"></span><span data-bn="আকস্মিক বন্যা">Flash flood</span></li>
           </ul>
           <noscript><p class="chart-note">Enable JavaScript to explore the illustrative timeline and map.</p></noscript>
         </section>
@@ -70,24 +73,24 @@
 
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="container">
-        <h2 class="section-title" id="how-title">How a loan officer uses it</h2>
-        <p class="section-lead">Verifying who farms a plot takes time and money. TerraProof helps Bangladesh’s banks and microfinance institutions gather evidence for tenant-farmer loan applications at the branch.</p>
+        <h2 class="section-title" id="how-title" data-bn="ঋণ কর্মকর্তা যেভাবে ব্যবহার করেন">How a loan officer uses it</h2>
+        <p class="section-lead" data-bn="কে জমি চাষ করেন তা যাচাই করতে সময় ও খরচ লাগে। TerraProof বাংলাদেশের ব্যাংক ও ক্ষুদ্রঋণ প্রতিষ্ঠানকে শাখায় বর্গাচাষির ঋণ আবেদনের প্রমাণ সংগ্রহে সহায়তা করে।">Verifying who farms a plot takes time and money. TerraProof helps Bangladesh’s banks and microfinance institutions gather evidence for tenant-farmer loan applications at the branch.</p>
         <ol class="steps">
           <li>
-            <h3>Register and confirm</h3>
-            <p>The officer registers the farmer. The landowner confirms the arrangement through an SMS link and one-time code.</p>
+            <h3 data-bn="নিবন্ধন ও নিশ্চিতকরণ">Register and confirm</h3>
+            <p data-bn="কর্মকর্তা কৃষককে নিবন্ধন করেন। জমির মালিক SMS লিংক ও একবারের কোড দিয়ে বর্গা নিশ্চিত করেন।">The officer registers the farmer. The landowner confirms the arrangement through an SMS link and one-time code.</p>
           </li>
           <li>
-            <h3>Mark the field</h3>
-            <p>The officer draws the plot on a map and records the farmer’s share of the harvest.</p>
+            <h3 data-bn="মাঠ চিহ্নিত করুন">Mark the field</h3>
+            <p data-bn="কর্মকর্তা মানচিত্রে প্লট চিহ্নিত করেন এবং ফসলের কতটা কৃষক পাবেন তা নথিভুক্ত করেন।">The officer draws the plot on a map and records the farmer’s share of the harvest.</p>
           </li>
           <li>
-            <h3>Read the evidence</h3>
-            <p>Seasonal evidence shows when the plot was farmed. If a case needs more evidence, the officer can request a geotagged photo.</p>
+            <h3 data-bn="প্রমাণ দেখুন">Read the evidence</h3>
+            <p data-bn="মৌসুমি প্রমাণ দেখায় কখন প্লটে চাষ হয়েছে। আরও প্রমাণ দরকার হলে কর্মকর্তা অবস্থানসহ ছবি চাইতে পারেন।">Seasonal evidence shows when the plot was farmed. If a case needs more evidence, the officer can request a geotagged photo.</p>
           </li>
           <li>
-            <h3>Plan and watch</h3>
-            <p>The bank can time instalments after harvest and review flood or crop-stress alerts during the loan.</p>
+            <h3 data-bn="পরিকল্পনা ও নজরদারি">Plan and watch</h3>
+            <p data-bn="ব্যাংক ফসল কাটার পর কিস্তির সময় রাখতে পারে এবং ঋণ চলাকালে বন্যা বা ফসলের ক্ষতির সতর্কতা দেখতে পারে।">The bank can time instalments after harvest and review flood or crop-stress alerts during the loan.</p>
           </li>
         </ol>
       </div>
@@ -95,19 +98,19 @@
 
     <section class="section section--benefits" id="banks" aria-labelledby="banks-title">
       <div class="container">
-        <h2 class="section-title" id="banks-title">What a bank gets</h2>
+        <h2 class="section-title" id="banks-title" data-bn="ব্যাংক কী পায়">What a bank gets</h2>
         <div class="benefits">
           <article class="card">
-            <h3>Fewer field visits</h3>
-            <p>Reserve visits for cases where the evidence leaves questions that can only be answered in the field.</p>
+            <h3 data-bn="কম মাঠ পরিদর্শন">Fewer field visits</h3>
+            <p data-bn="শুধু যেসব প্রশ্নের উত্তর মাঠেই পাওয়া যাবে, সেসব ক্ষেত্রে পরিদর্শন করুন।">Reserve visits for cases where the evidence leaves questions that can only be answered in the field.</p>
           </article>
           <article class="card">
-            <h3>Repayment that fits the harvest</h3>
-            <p>Compare low, expected and high harvest scenarios using the tenant’s share of the crop.</p>
+            <h3 data-bn="ফসলের সঙ্গে মানানসই কিস্তি">Repayment that fits the harvest</h3>
+            <p data-bn="বর্গাচাষির ফসলের অংশ ধরে কম, প্রত্যাশিত ও বেশি ফলনের দৃশ্যপট তুলনা করুন।">Compare low, expected and high harvest scenarios using the tenant’s share of the crop.</p>
           </article>
           <article class="card">
-            <h3>Early warning on floods</h3>
-            <p>See which financed plots sit inside a flooded area and how much is outstanding.</p>
+            <h3 data-bn="বন্যার আগাম সতর্কতা">Early warning on floods</h3>
+            <p data-bn="কোন ঋণপ্রাপ্ত প্লট বন্যার এলাকায় পড়েছে এবং কত ঋণ বাকি আছে তা দেখুন।">See which financed plots sit inside a flooded area and how much is outstanding.</p>
           </article>
         </div>
       </div>
@@ -116,8 +119,8 @@
 
   <footer class="site-footer on-dark">
     <div class="container">
-      <p>TerraProof AI · Aethermind 2026 entry · Loan decisions rest with the lender.</p>
-      <a href="./signin.html">Sign in</a>
+      <p data-bn="TerraProof AI · এথারমাইন্ড ২০২৬ · ঋণের সিদ্ধান্ত ঋণদাতার।">TerraProof AI · Aethermind 2026 entry · Loan decisions rest with the lender.</p>
+      <a href="./signin.html" data-bn="সাইন ইন">Sign in</a>
     </div>
   </footer>
 </body>

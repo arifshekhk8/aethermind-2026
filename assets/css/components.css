@@ -223,6 +223,21 @@
   text-decoration: underline;
 }
 
+.language-switch {
+  align-self: center;
+  min-height: 2rem;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid #658683;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--silt);
+  cursor: pointer;
+}
+
+.language-switch:hover {
+  background: var(--haor-raised);
+}
+
 .site-footer {
   padding-block: 1.375rem;
   color: var(--on-dark-muted);
