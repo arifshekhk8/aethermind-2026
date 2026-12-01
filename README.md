@@ -11,7 +11,7 @@ TerraProof helps bank and MFI loan officers check a farmer's plot from free sate
 |---|---|
 | Pitch deck | _link added at submission_ |
 | Video pitch | _link added at submission_ |
-| Live mockup | _link added at submission_ |
+| Live mockup | [TerraProof AI on Vercel](https://terraproof-aethermind-2026.vercel.app/) |
 | Current phase | Round 1: static frontend mockup and documentation only |
 
 ---
