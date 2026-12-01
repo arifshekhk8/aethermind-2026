@@ -33,16 +33,17 @@
         <div class="hero-grid">
           <div>
             <h1 id="hero-title" lang="bn"><span>জমির দলিল নেই?</span> <span>মাঠই প্রমাণ।</span></h1>
-            <p class="hero-copy" data-bn="জমির দলিল না থাকলে বর্গাচাষির জন্য ঋণের আবেদন কঠিন হয়। TerraProof তিন বছরের স্যাটেলাইট প্রমাণ দেখায়, যাতে ব্যাংক কর্মকর্তা চাষের ইতিহাস দেখে প্রয়োজনে মাঠের একটি ছবি চাইতে পারেন।">A tenant farmer may cultivate the same field for years without a deed. TerraProof shows three years of crop evidence and helps a loan officer decide when a field photo would resolve a question.</p>
-            <div class="button-group">
-              <a class="button" href="./portal.html#/farmer/status" data-bn="নমুনা আবেদন দেখুন">Follow a sample application</a>
-              <a class="button button--outline" href="./signin.html" data-bn="ডেমো ওয়ার্কস্পেস">Demo workspaces</a>
+            <p class="hero-copy" data-bn="TerraProof বাংলাদেশের ঋণ কর্মকর্তাদের বর্গাচাষির তিন বছরের চাষের ইতিহাস দেখতে সাহায্য করে। তথ্য অস্পষ্ট হলে তাঁরা মাঠ পরিদর্শনের আগে নির্দিষ্ট প্রমাণ চাইতে পারেন।">TerraProof helps lenders in Bangladesh review three years of a sharecropper’s crop history and ask for specific evidence when a reading is unclear.</p>
+            <p class="hero-qualification" data-bn="স্যাটেলাইটের তথ্য দিয়ে চাষের প্রমাণ পাওয়া যায়। জমির মালিকানা বা বর্গার বৈধতা আলাদাভাবে যাচাই করতে হয়।">Satellite observations can show cultivation. Land ownership and tenancy require separate legal evidence.</p>
+            <div class="button-group hero-actions">
+              <a class="button" href="./portal.html#/farmer/status" data-bn="ডেমো দেখুন">Explore Demo</a>
+              <a class="button button--outline" href="./signin.html" data-bn="ঋণদাতার সাইন ইন">Lender sign-in</a>
             </div>
           </div>
           <figure class="field-map">
             <img id="field-map" src="assets/maps/plot-flood.webp" width="648" height="468" alt="Illustrative agricultural field mosaic with sample plot P-0456 outlined in yellow" data-bn-alt="নমুনা মাঠের মানচিত্রে P-0456 প্লট হলুদ সীমানায় চিহ্নিত">
             <figcaption>
-              <span data-bn="P-0456 প্লটের চারপাশের মাঠ, বানিয়াচং, হবিগঞ্জ · AI-সহায়তায় আঁকা">Fields around plot P-0456, Baniachong, Habiganj · AI-assisted illustration</span>
+              <span data-bn="হলুদ সীমানা P-0456 প্লট দেখায় · বানিয়াচং, হবিগঞ্জ · AI-সহায়তায় আঁকা নমুনা">Yellow outline: plot P-0456 · Baniachong, Habiganj · AI-assisted illustration</span>
               <time id="map-date" datetime="2026-04-24">24 Apr 2026</time>
             </figcaption>
           </figure>
@@ -50,11 +51,10 @@
 
         <section class="evidence" aria-labelledby="evidence-title">
           <div class="evidence-heading">
-            <h2 id="evidence-title" data-bn="স্যাটেলাইটে দেখা P-0456 প্লটের তিন বছর">Three years of plot P-0456, seen from orbit</h2>
-            <p id="evidence-readout">24 Apr 2026 · Flooded · NDVI 0.06 · Radar −24.0 dB</p>
+            <h2 id="evidence-title" data-bn="P-0456 প্লটে তিন বছরের চাষের ধারা">Three years of crop history on plot P-0456</h2>
           </div>
           <div class="evidence-controls">
-            <p id="timeline-help" data-bn="একটি তারিখ বাছুন বা গ্রাফে তারিখ বদলান।">Choose a date or use the chart to explore the timeline.</p>
+            <p id="timeline-help" data-bn="একটি তারিখ বাছুন, অথবা গ্রাফে টেনে বা অ্যারো কী চেপে তারিখ বদলান।">Choose a date, drag across the chart, or use the arrow keys.</p>
             <div class="button-group date-jumps">
               <button class="button button--outline" type="button" data-evidence-jump="2024-03-18" data-bn="বোরো বেড়ে ওঠা · মার্চ ২০২৪" aria-pressed="false" disabled>Boro growth · Mar 2024</button>
               <button class="button button--outline" type="button" data-evidence-jump="2026-04-24" data-bn="বন্যা · এপ্রিল ২০২৬" aria-pressed="true" disabled>Flood · Apr 2026</button>
@@ -68,12 +68,14 @@
               aria-valuetext="24 Apr 2026, Flooded, NDVI 0.06, radar minus 24.0 decibels"
               aria-describedby="timeline-help chart-description" disabled>
           </div>
+          <output id="evidence-readout" for="evidence-date" aria-live="off" aria-label="Selected sample reading" data-bn-aria-label="বাছাই করা নমুনা পাঠ">24 Apr 2026 · Flooded · NDVI 0.06 · Radar −24.0 dB</output>
           <ul class="legend" id="chart-description">
             <li><span class="legend-key legend-key--ndvi" aria-hidden="true"></span><span data-bn="সবুজত্ব (NDVI), Sentinel-2">Greenness (NDVI), Sentinel-2</span></li>
             <li><span class="legend-key legend-key--radar" aria-hidden="true"></span><span data-bn="রাডার ব্যাকস্ক্যাটার (VH), Sentinel-1">Radar backscatter (VH), Sentinel-1</span></li>
             <li><span class="legend-key legend-key--season" aria-hidden="true"></span><span data-bn="বোরো ও আমন মৌসুম">Boro and Aman seasons</span></li>
             <li><span class="legend-key legend-key--flood" aria-hidden="true"></span><span data-bn="আকস্মিক বন্যা">Flash flood</span></li>
           </ul>
+          <p class="reading-help" data-bn="NDVI দিয়ে সবুজ গাছপালার পরিমাণ বোঝা যায় (০–১)। রাডার থেকে ফিরে আসা সংকেতের শক্তি dB-তে দেখানো হয়েছে। এই নমুনা বন্যায় দুটো মানই কমেছে।">NDVI indicates vegetation greenness (0–1). Radar backscatter measures the strength of the returning signal in decibels (dB). Both readings drop during the sample flood.</p>
           <noscript><p class="chart-note">Enable JavaScript to explore the illustrative timeline and map.</p></noscript>
         </section>
       </div>
@@ -109,8 +111,8 @@
         <h2 class="section-title" id="banks-title" data-bn="ব্যাংক কী পায়">What a bank gets</h2>
         <div class="benefits">
           <article class="card">
-            <h3 data-bn="কম মাঠ পরিদর্শন">Fewer field visits</h3>
-            <p data-bn="শুধু যেসব প্রশ্নের উত্তর মাঠেই পাওয়া যাবে, সেসব ক্ষেত্রে পরিদর্শন করুন।">Reserve visits for cases where the evidence leaves questions that can only be answered in the field.</p>
+            <h3 data-bn="বর্গাচাষির আবেদন যাচাই">Assess applications from sharecroppers</h3>
+            <p data-bn="চাষের ইতিহাস ও বর্গার তথ্য দেখে দলিল না থাকা কৃষকের আবেদন বিবেচনা করুন। প্রশ্ন থাকলে ছবি বা নির্দিষ্ট তথ্য চান।">Use crop history and tenancy records to consider applications from farmers without deeds. Request a photo or a specific record when it could resolve a question before a visit.</p>
           </article>
           <article class="card">
             <h3 data-bn="ফসলের সঙ্গে মানানসই কিস্তি">Repayment that fits the harvest</h3>

@@ -12,6 +12,7 @@ const dateFormats = {
   bn: new Intl.DateTimeFormat("bn-BD", dateOptions),
 };
 const isBangla = () => document.documentElement.lang === "bn";
+const readingNumber = (value) => isBangla() ? String(value).replace(/[0-9]/g, (digit) => "০১২৩৪৫৬৭৮৯"[digit]) : String(value);
 
 const stages = {
   fallow: { label: "Between seasons", bn: "মৌসুমের বিরতি", palette: "stubble" },
@@ -109,7 +110,7 @@ function drawChart(canvas, timeline, reading) {
   const bottom = height - 25;
   const x = (offset) => inset + (width - inset * 2) * offset / lastOffset;
   const y = (value) => bottom - value * (bottom - top);
-  const ndviY = (value) => y(value / 0.9);
+  const ndviY = y;
   const radarY = (value) => y((value + 26) / 16);
 
   context.font = '13px "Anek Bangla", sans-serif';
@@ -129,7 +130,7 @@ function drawChart(canvas, timeline, reading) {
     chartLine(context, [[x(start), top], [x(start), bottom]], "#34575a", 1);
     context.textAlign = "left";
     context.fillStyle = "#a9bdb8";
-    context.fillText(year, x(start), height - 7);
+    context.fillText(readingNumber(year), x(start), height - 7);
   }
 
   context.fillStyle = "#1f6aa5";
@@ -142,12 +143,12 @@ function drawChart(canvas, timeline, reading) {
 
   context.fillStyle = "#a9bdb8";
   context.textAlign = "right";
-  context.fillText("0.8", inset - 5, ndviY(0.8) + 4);
-  context.fillText("0.2", inset - 5, ndviY(0.2) + 4);
+  for (const tick of [1, 0.5, 0]) context.fillText(readingNumber(tick), inset - 5, ndviY(tick) + 4);
   context.fillStyle = "#92c2e9";
   context.textAlign = "left";
-  context.fillText("−12", width - inset + 5, radarY(-12) + 4);
-  context.fillText("−24", width - inset + 5, radarY(-24) + 4);
+  for (const tick of [-10, -18, -26]) {
+    context.fillText(readingNumber(String(tick).replace("-", "−")), width - inset + 5, radarY(tick) + 4);
+  }
   chartLine(context, samples.map(({ offset, radar }) => [x(offset), radarY(radar)]), "#92c2e9", 1.6, [5, 4]);
   chartLine(context, samples.map(({ offset, ndvi }) => [x(offset), ndviY(ndvi)]), "#70c26c", 2.5);
 
@@ -174,8 +175,8 @@ function updateEvidence() {
   const bangla = isBangla();
   const dateLabel = dateFormats[bangla ? "bn" : "en"].format(date);
   const stage = stages[reading.stage];
-  const ndvi = reading.ndvi.toFixed(2);
-  const radar = reading.radar.toFixed(1).replace("-", "−");
+  const ndvi = readingNumber(reading.ndvi.toFixed(2));
+  const radar = readingNumber(reading.radar.toFixed(1).replace("-", "−"));
   if (stage.palette !== lastPalette) {
     map.src = `assets/maps/plot-${stage.palette}.webp`;
     lastPalette = stage.palette;
