@@ -139,8 +139,12 @@ flowchart LR
 aethermind-2026/
 ├── README.md     this file
 ├── LICENSE       MIT
-├── docs/         problem, solution, data sources, planned architecture, SDG impact
-└── mockup/       Round 1 static frontend mockup (sample data only)
+├── index.html    public landing page
+├── signin.html   demo login and role links
+├── portal.html   seven actor workspaces
+├── assets/       styles, scripts, local fonts, and illustrative maps
+├── docs/         screen routes and demo walkthrough
+└── scripts/      static packaging for Vercel
 ```
 
 Backend, ML and full frontend folders are added during the build window (11–20 December 2026).

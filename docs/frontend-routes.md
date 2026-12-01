@@ -19,9 +19,9 @@ The workspace uses browser fragments for deep links. Each link loads the same st
 
 ## Demonstration
 
-Start from the loan officer dashboard and record sample application **TP-0271**. Use **246810** in the landowner SMS screen, then open plot **P-0456** and request photo evidence. The field verifier can attach the included sample image in report **EV-014**. Choose one of three predefined repayment scenarios, open supervisor review and record a simulated decision. Finish in portfolio monitoring and use the three fixed dates in the flood replay.
+Start from the farmer SMS screen or open **Demo guide** in any workspace. The branch intake steps record sample application **TP-0271**, consent and plot **P-0456**. Use **246810** or **২৪৬৮১০** on the landowner screen. Review the plot evidence, assign a boundary photo and record field report **EV-014**. Compare the three predefined repayment scenarios, then use supervisor review to approve, decline, or request more evidence. Finish in portfolio monitoring by comparing the three fixed flood replay dates.
 
-Sample selections last for the current browser tab. The site makes only same-origin static asset requests. The visualizations use fixed data, with chart geometry drawn from the sample observations. Financial and AI results are illustrative.
+Sample selections and the sequence shown in the demo audit trail last for the current browser tab. The site makes only same-origin static asset requests. The visualizations use fixed data, with chart geometry drawn from the sample observations. Financial and AI results are illustrative.
 
 ## Vercel
 
