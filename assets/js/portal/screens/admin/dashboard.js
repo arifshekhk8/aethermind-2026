@@ -1,4 +1,4 @@
-import { actions, card, grid, next, p, stat, stats, status, t, title } from "../../ui.js";
+import { card, link, stat, stats, status, t, title } from "../../ui.js";
 
 export default {
   route: "admin/dashboard",
@@ -8,10 +8,10 @@ export default {
     return stats(stat(t("Sample staff accounts", "নমুনা স্টাফ অ্যাকাউন্ট"), "5"),
       stat(t("Sample model cards", "নমুনা মডেল কার্ড"), "2"),
       stat(t("Sample review alerts", "নমুনা পর্যালোচনা সতর্কতা"), "1", "attention"))
-      + grid(card(t("Staff and permissions", "স্টাফ ও অনুমতি"), p("Review example roles for staff in the Habiganj branch.", "হবিগঞ্জ শাখার স্টাফের উদাহরণ রোল দেখুন।")
-        + actions(next("admin/users", "Open users and roles", "ব্যবহারকারী ও রোল খুলুন"))),
-      card(t("Prototype health", "প্রোটোটাইপ অবস্থা"), status("attention")
-        + p("The sample model card flags lower coverage in mixed field boundaries. The audit example shows how a review would be recorded.", "নমুনা মডেল কার্ড মিশ্র মাঠের সীমানায় কম কভারেজ চিহ্নিত করে। অডিটের উদাহরণে পর্যালোচনা কীভাবে রাখা হবে দেখানো হয়েছে।")
-        + actions(next("admin/models", "Open model monitoring", "মডেল পর্যবেক্ষণ খুলুন"), next("admin/audit", "Open audit logs", "অডিট লগ খুলুন"))));
+      + card(t("Administration work", "প্রশাসনের কাজ"), `<ul class="record-list">
+        <li><strong>${link("admin/users", t("Users and roles", "ব্যবহারকারী ও রোল"))}</strong>${t("Review the sample branch roster and record an example role change.", "শাখার নমুনা তালিকা দেখে রোল বদলের উদাহরণ লিখুন।")}</li>
+        <li><strong>${link("admin/models", t("AI model monitoring", "AI মডেল পর্যবেক্ষণ"))}</strong>${t("Review the flagged plot boundary in the example model cards.", "উদাহরণ মডেল কার্ডে চিহ্নিত প্লটের সীমানা দেখুন।")} ${status("attention")}</li>
+        <li><strong>${link("admin/audit", t("Audit logs", "অডিট লগ"))}</strong>${t("Trace the sample application, verification and credit decision.", "নমুনা আবেদন, যাচাই ও ঋণ সিদ্ধান্তের ধাপ দেখুন।")}</li>
+      </ul>`);
   },
 };
