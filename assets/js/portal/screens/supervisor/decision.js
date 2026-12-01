@@ -15,8 +15,10 @@ export default {
       ]) + (state.decisionReason ? `<p>${t("Recorded reason", "নথিভুক্ত কারণ")} · ${local(decisionReasons[state.decisionReason])}</p>` : "")
       + actions(button(t("Approve demo application", "ডেমো আবেদন অনুমোদন করুন"), "dialog", "approved"),
         button(t("Decline demo application", "ডেমো আবেদন প্রত্যাখ্যান করুন"), "dialog", "rejected", "button--danger"),
-        next("supervisor/detail", "Back to application", "আবেদনে ফিরুন"))
-      + (stage !== "pending" ? actions(next("portfolio/overview", "Continue to portfolio monitoring", "ঋণ পোর্টফোলিও পর্যবেক্ষণে যান"),
+        button(t("Request more evidence", "আরও প্রমাণ চান"), "dialog", "needs-evidence", "button--secondary"))
+      + actions(next("supervisor/detail", "Back to application", "আবেদনে ফিরুন"),
+        stage === "needs-evidence" ? next("officer/tasks", "Open follow-up task", "আবার যাচাইয়ের কাজ খুলুন") : "")
+      + (["approved", "rejected"].includes(stage) ? actions(next("portfolio/overview", "Continue to portfolio monitoring", "ঋণ পোর্টফোলিও পর্যবেক্ষণে যান"),
         next("farmer/status", "View farmer status", "কৃষকের অবস্থা দেখুন")) : ""));
   },
 };
