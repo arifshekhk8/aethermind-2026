@@ -164,6 +164,7 @@ const chart = document.querySelector("#evidence-chart");
 const map = document.querySelector("#field-map");
 const mapDate = document.querySelector("#map-date");
 const readout = document.querySelector("#evidence-readout");
+const dateJumps = document.querySelectorAll("[data-evidence-jump]");
 const stageText = document.createElement("strong");
 let lastPalette = "flood";
 
@@ -185,8 +186,16 @@ function updateEvidence() {
   stageText.textContent = bangla ? stage.bn : stage.label;
   readout.replaceChildren(`${dateLabel} · `, stageText, ` · NDVI ${ndvi} · ${bangla ? "রাডার" : "Radar"} ${radar} dB`);
   timeline.setAttribute("aria-valuetext", `${dateLabel}, ${stageText.textContent}, NDVI ${ndvi}, ${bangla ? "রাডার" : "radar"} ${radar} dB`);
+  for (const control of dateJumps) control.setAttribute("aria-pressed", String(control.dataset.evidenceJump === mapDate.dateTime));
 }
 
+for (const control of dateJumps) {
+  control.disabled = false;
+  control.addEventListener("click", () => {
+    timeline.value = toOffset(control.dataset.evidenceJump);
+    updateEvidence();
+  });
+}
 timeline.max = lastOffset;
 timeline.value = floodStart;
 timeline.addEventListener("input", updateEvidence);

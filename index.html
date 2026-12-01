@@ -18,7 +18,7 @@
   <header class="site-header on-dark">
     <div class="container">
       <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>TerraProof</a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" aria-label="Main navigation" data-bn-aria-label="প্রধান নেভিগেশন">
         <a href="#how" data-bn="কীভাবে কাজ করে">How it works</a>
         <a href="#banks" data-bn="ব্যাংকের জন্য">For banks</a>
         <a href="./signin.html" data-bn="সাইন ইন">Sign in</a>
@@ -33,14 +33,14 @@
         <div class="hero-grid">
           <div>
             <h1 id="hero-title" lang="bn"><span>জমির দলিল নেই?</span> <span>মাঠই প্রমাণ।</span></h1>
-            <p class="hero-copy" data-bn="TerraProof তিন বছরের স্যাটেলাইট প্রমাণ দেখায়। ব্যাংক কর্মকর্তা জানতে পারেন বর্গাচাষির মাঠে চাষ হয়েছে কি না, ফলন কেমন হতে পারে এবং মৌসুমি ঝুঁকি কতটা।">TerraProof uses three years of satellite evidence to help a bank officer see whether a sharecropper’s field is cultivated, how productive it is, and how exposed it is to seasonal risks.</p>
+            <p class="hero-copy" data-bn="জমির দলিল না থাকলে বর্গাচাষির জন্য ঋণের আবেদন কঠিন হয়। TerraProof তিন বছরের স্যাটেলাইট প্রমাণ দেখায়, যাতে ব্যাংক কর্মকর্তা চাষের ইতিহাস দেখে প্রয়োজনে মাঠের একটি ছবি চাইতে পারেন।">A tenant farmer may cultivate the same field for years without a deed. TerraProof shows three years of crop evidence and helps a loan officer decide when a field photo would resolve a question.</p>
             <div class="button-group">
-              <a class="button" href="./signin.html" data-bn="ঋণদাতার সাইন ইন">Sign in for lenders</a>
-              <a class="button button--outline" href="#how" data-bn="কীভাবে কাজ করে">How it works</a>
+              <a class="button" href="./portal.html#/farmer/status" data-bn="নমুনা আবেদন দেখুন">Follow a sample application</a>
+              <a class="button button--outline" href="./signin.html" data-bn="ডেমো ওয়ার্কস্পেস">Demo workspaces</a>
             </div>
           </div>
           <figure class="field-map">
-            <img id="field-map" src="assets/maps/plot-flood.webp" width="648" height="468" alt="Illustrative agricultural field mosaic with sample plot P-0456 outlined in yellow">
+            <img id="field-map" src="assets/maps/plot-flood.webp" width="648" height="468" alt="Illustrative agricultural field mosaic with sample plot P-0456 outlined in yellow" data-bn-alt="নমুনা মাঠের মানচিত্রে P-0456 প্লট হলুদ সীমানায় চিহ্নিত">
             <figcaption>
               <span data-bn="P-0456 প্লটের চারপাশের মাঠ, বানিয়াচং, হবিগঞ্জ · AI-সহায়তায় আঁকা">Fields around plot P-0456, Baniachong, Habiganj · AI-assisted illustration</span>
               <time id="map-date" datetime="2026-04-24">24 Apr 2026</time>
@@ -53,12 +53,20 @@
             <h2 id="evidence-title" data-bn="স্যাটেলাইটে দেখা P-0456 প্লটের তিন বছর">Three years of plot P-0456, seen from orbit</h2>
             <p id="evidence-readout">24 Apr 2026 · Flooded · NDVI 0.06 · Radar −24.0 dB</p>
           </div>
+          <div class="evidence-controls">
+            <p id="timeline-help" data-bn="একটি তারিখ বাছুন বা গ্রাফে তারিখ বদলান।">Choose a date or use the chart to explore the timeline.</p>
+            <div class="button-group date-jumps">
+              <button class="button button--outline" type="button" data-evidence-jump="2024-03-18" data-bn="বোরো বেড়ে ওঠা · মার্চ ২০২৪" aria-pressed="false" disabled>Boro growth · Mar 2024</button>
+              <button class="button button--outline" type="button" data-evidence-jump="2026-04-24" data-bn="বন্যা · এপ্রিল ২০২৬" aria-pressed="true" disabled>Flood · Apr 2026</button>
+              <button class="button button--outline" type="button" data-evidence-jump="2026-10-20" data-bn="আমনের ফসল · অক্টোবর ২০২৬" aria-pressed="false" disabled>Aman harvest · Oct 2026</button>
+            </div>
+          </div>
           <div class="chart">
-            <canvas id="evidence-chart" width="1100" height="220" role="img" aria-label="Sample NDVI and radar readings across the 2024–2026 Boro and Aman seasons, with a flash flood in April 2026" aria-describedby="chart-description">Sample evidence from January 2024 through November 2026.</canvas>
+            <canvas id="evidence-chart" width="1100" height="220" role="img" aria-label="Sample NDVI and radar readings across the 2024–2026 Boro and Aman seasons, with a flash flood in April 2026" data-bn-aria-label="২০২৪–২০২৬ সালের বোরো ও আমন মৌসুমের সবুজত্ব ও রাডারের নমুনা, এপ্রিল ২০২৬-এর বন্যাসহ" aria-describedby="chart-description">Sample evidence from January 2024 through November 2026.</canvas>
             <label class="visually-hidden" for="evidence-date" data-bn="নমুনা প্রমাণের তারিখ">Sample evidence date</label>
             <input id="evidence-date" class="timeline-input" type="range" min="0" max="1064" value="844" step="1"
               aria-valuetext="24 Apr 2026, Flooded, NDVI 0.06, radar minus 24.0 decibels"
-              aria-describedby="chart-description" disabled>
+              aria-describedby="timeline-help chart-description" disabled>
           </div>
           <ul class="legend" id="chart-description">
             <li><span class="legend-key legend-key--ndvi" aria-hidden="true"></span><span data-bn="সবুজত্ব (NDVI), Sentinel-2">Greenness (NDVI), Sentinel-2</span></li>
