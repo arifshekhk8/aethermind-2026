@@ -30,7 +30,8 @@ export const status = (name) => {
 export const stat = (label, value, tone = "") =>
   `<div class="card metric ${tone}"><span>${escape(label)}</span><strong>${escape(value)}</strong></div>`;
 export const stats = (...items) => `<div class="metric-grid">${items.join("")}</div>`;
-export const grid = (...items) => `<div class="portal-grid">${items.join("")}</div>`;
+export const grid = (primary, secondary, widePrimary = false) =>
+  `<div class="portal-grid${widePrimary ? " portal-grid--primary" : ""}">${primary}${secondary}</div>`;
 export const facts = (rows) => `<dl class="facts">${rows.map(([label, value]) =>
   `<div><dt>${escape(label)}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
 export const plotFacts = () => facts([
@@ -46,10 +47,11 @@ export const banner = (message, tone = "attention") =>
 
 export function table(label, headers, rows) {
   return `<div class="table-scroll" role="region" aria-label="${escape(label)}" tabindex="0">
-    <table class="data-table"><caption class="visually-hidden">${escape(label)}</caption>
-      <thead><tr>${headers.map((label) => `<th scope="col">${escape(label)}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(({ cells, category = "", current = false }) =>
-        `<tr data-record data-category="${category}"${current ? ' class="current-record"' : ""}>${cells.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody>
+    <table role="table" class="data-table${headers.length > 3 ? " data-table--stack" : ""}"><caption class="visually-hidden">${escape(label)}</caption>
+      <thead role="rowgroup"><tr role="row">${headers.map((label) => `<th scope="col" role="columnheader">${escape(label)}</th>`).join("")}</tr></thead>
+      <tbody role="rowgroup">${rows.map(({ cells, category = "", current = false }) =>
+        `<tr role="row" data-record data-category="${category}"${current ? ' class="current-record"' : ""}>${cells.map((cell, index) =>
+          `<td role="cell"><span class="cell-label" aria-hidden="true">${escape(headers[index])}</span><span class="cell-content">${cell}</span></td>`).join("")}</tr>`).join("")}</tbody>
     </table></div>`;
 }
 
@@ -99,7 +101,8 @@ export function figure(scene, caption, map = "plot") {
   return `<figure class="portal-map"><img src="./assets/maps/${map}-${scene}.webp" width="648" height="468" alt="${text}"><figcaption>${escape(caption)} · ${t("AI-assisted illustration", "AI-সহায়তায় আঁকা")}</figcaption></figure>`;
 }
 
-export function bars(label, rows) {
+export function bars(label, rows, scale = "") {
   return `<figure class="demo-bars"><figcaption>${escape(label)}</figcaption>
+    ${scale ? `<p class="bar-scale">${escape(scale)}</p>` : ""}
     <ul>${rows.map(([name, width, value]) => `<li><span>${escape(name)}</span><span class="bar-track" aria-hidden="true"><span style="width:${width}%"></span></span><strong>${escape(value)}</strong></li>`).join("")}</ul></figure>`;
 }
