@@ -43,16 +43,13 @@
   background: #fff;
   color: var(--haor);
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.role-option:hover, .role-option[aria-pressed="true"] {
+.role-option:hover {
   border-color: var(--boro);
   background: #f0f6ee;
-}
-
-.role-option:disabled {
-  cursor: default;
 }
 
 .role-option small {
@@ -77,6 +74,13 @@
 
 .sms-note h3 {
   font-size: 1rem;
+}
+
+.sms-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.5rem;
 }
 
 @media (max-width: 24rem) {

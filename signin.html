@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the TerraProof sign-in mockup and planned lender roles.">
+  <meta name="description" content="Explore the TerraProof sign-in mockup and demo workspaces.">
   <title>Sign in | TerraProof AI</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/signin.css">
+  <script type="module" src="assets/js/public-language.js"></script>
   <script src="assets/js/signin.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <p class="demo-banner on-dark"><strong>Round 1 mockup.</strong> Illustrative plot, loan and satellite data.</p>
+  <a class="skip-link" href="#main" data-bn="মূল বিষয়বস্তুতে যান">Skip to content</a>
+  <p class="demo-banner on-dark"><strong data-bn="প্রথম পর্বের মকআপ।">Round 1 mockup.</strong> <span data-bn="উদাহরণ প্লট, ঋণ ও স্যাটেলাইট ডেটা।">Illustrative plot, loan and satellite data.</span></p>
   <header class="site-header on-dark">
     <div class="container">
       <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>TerraProof</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="./index.html">Back to the website</a>
+        <a href="./index.html" data-bn="ওয়েবসাইটে ফিরুন">Back to the website</a>
+        <button type="button" class="language-switch" data-public-language lang="bn">বাংলা</button>
       </nav>
     </div>
   </header>
@@ -25,52 +28,51 @@
   <main class="auth" id="main">
     <div class="auth-stack">
       <section class="card" aria-labelledby="signin-title">
-        <h1 id="signin-title">Sign in</h1>
-        <p class="auth-intro" id="demo-form-note">For bank and MFI staff. Use sample details to try this demo.</p>
+        <h1 id="signin-title" data-bn="সাইন ইন">Sign in</h1>
+        <p class="auth-intro" id="demo-form-note" data-bn="ব্যাংক ও ক্ষুদ্রঋণ প্রতিষ্ঠানের স্টাফের জন্য। ডেমোতে নমুনা তথ্য ব্যবহার করুন।">For bank and MFI staff. Use sample details to try this demo.</p>
         <form id="signin-form" autocomplete="off" aria-describedby="demo-form-note">
           <div class="form-field">
-            <label for="staff-id">Work email or phone number</label>
+            <label for="staff-id" data-bn="অফিসের ইমেইল বা ফোন নম্বর">Work email or phone number</label>
             <input class="form-control" id="staff-id" type="text" placeholder="officer@example.com" autocapitalize="none" spellcheck="false">
           </div>
           <div class="form-field">
-            <label for="staff-password">Password</label>
+            <label for="staff-password" data-bn="পাসওয়ার্ড">Password</label>
             <input class="form-control" id="staff-password" type="password">
           </div>
-          <button type="submit" class="button auth-submit" disabled>Sign in</button>
+          <button type="submit" class="button auth-submit" data-bn="সাইন ইন" disabled>Sign in</button>
           <p class="auth-feedback" id="signin-feedback" role="status"></p>
           <noscript><p class="auth-feedback">Enable JavaScript to try the demo controls.</p></noscript>
         </form>
       </section>
 
       <section class="card" aria-labelledby="roles-title">
-        <h2 id="roles-title">Demo staff roles</h2>
-        <p class="auth-intro">Select a role to see what it will cover. Staff workspaces are planned for a later update.</p>
+        <h2 id="roles-title" data-bn="ডেমো স্টাফ রোল">Demo staff roles</h2>
+        <p class="auth-intro" data-bn="নমুনা রেকর্ড দেখতে একটি ওয়ার্কস্পেস খুলুন।">Open a workspace to explore the sample records.</p>
         <div class="role-options" role="group" aria-label="Select a demo staff role">
-          <button type="button" class="role-option" data-role="Loan officer" aria-pressed="false" disabled>
-            <span><strong>Loan officer</strong><small>Applications, plot evidence and repayment plans</small></span>
-            <span class="badge">Planned</span>
-          </button>
-          <button type="button" class="role-option" data-role="Supervisor" aria-pressed="false" disabled>
-            <span><strong>Supervisor</strong><small>Application review and lending decisions</small></span>
-            <span class="badge">Planned</span>
-          </button>
-          <button type="button" class="role-option" data-role="Portfolio manager" aria-pressed="false" disabled>
-            <span><strong>Portfolio manager</strong><small>Loan map, flood alerts and exposure</small></span>
-            <span class="badge">Planned</span>
-          </button>
-          <button type="button" class="role-option" data-role="Field verifier" aria-pressed="false" disabled>
-            <span><strong>Field verifier</strong><small>Visit assignments and field evidence</small></span>
-            <span class="badge">Planned</span>
-          </button>
-          <button type="button" class="role-option" data-role="Admin" aria-pressed="false" disabled>
-            <span><strong>Admin</strong><small>Staff access and audit records</small></span>
-            <span class="badge">Planned</span>
-          </button>
+          <a class="role-option" href="./portal.html#/officer/dashboard">
+            <span><strong data-bn="ঋণ কর্মকর্তা">Loan officer</strong><small data-bn="আবেদন, প্লটের প্রমাণ ও পরিশোধ পরিকল্পনা">Applications, plot evidence and repayment plans</small></span>
+            <span class="badge" data-bn="এখানে শুরু করুন">Start here</span>
+          </a>
+          <a class="role-option" href="./portal.html#/supervisor/queue">
+            <span><strong data-bn="সুপারভাইজার">Supervisor</strong><small data-bn="আবেদন পর্যালোচনা ও ঋণের সিদ্ধান্ত">Application review and lending decisions</small></span>
+          </a>
+          <a class="role-option" href="./portal.html#/portfolio/overview">
+            <span><strong data-bn="পোর্টফোলিও ম্যানেজার">Portfolio manager</strong><small data-bn="ঋণের মানচিত্র, বন্যা সতর্কতা ও প্রভাব">Loan map, flood alerts and exposure</small></span>
+          </a>
+          <a class="role-option" href="./portal.html#/verifier/tasks">
+            <span><strong data-bn="মাঠ যাচাইকারী">Field verifier</strong><small data-bn="পরিদর্শনের দায়িত্ব ও মাঠের প্রমাণ">Visit assignments and field evidence</small></span>
+          </a>
+          <a class="role-option" href="./portal.html#/admin/dashboard">
+            <span><strong data-bn="অ্যাডমিন">Admin</strong><small data-bn="স্টাফ রোল, মডেল পর্যবেক্ষণ ও অডিট">Staff roles, model monitoring and audit records</small></span>
+          </a>
         </div>
-        <p class="auth-feedback" id="role-feedback" role="status"></p>
         <div class="sms-note">
-          <h3>Farmer and landowner access</h3>
-          <p>Farmers receive application and repayment updates by SMS. Landowners receive an SMS link and a one-time code to confirm tenancy. Both use a phone without a staff account.</p>
+          <h3 data-bn="কৃষক ও জমির মালিকের অ্যাক্সেস">Farmer and landowner access</h3>
+          <p data-bn="কৃষক SMS-এ আবেদন ও কিস্তির খবর পান। জমির মালিক SMS লিংক ও একবারের কোড দিয়ে বর্গা নিশ্চিত করেন।">Farmers receive application and repayment updates by SMS. Landowners use an SMS link and one-time code to confirm tenancy.</p>
+          <div class="sms-links">
+            <a href="./portal.html#/farmer/status" data-bn="কৃষকের SMS ডেমো">Farmer SMS demo</a>
+            <a href="./portal.html#/landowner/confirm" data-bn="জমির মালিকের SMS ডেমো">Landowner SMS demo</a>
+          </div>
         </div>
       </section>
     </div>

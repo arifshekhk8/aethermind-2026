@@ -1,22 +1,19 @@
 const signinForm = document.querySelector("#signin-form");
 const signinFeedback = document.querySelector("#signin-feedback");
+let submitted = false;
+
+function showFeedback() {
+  if (!submitted) return;
+  signinFeedback.textContent = document.documentElement.lang === "bn"
+    ? "ডেমো সাইন ইন সম্পন্ন। নিচ থেকে একটি রোল বাছুন।"
+    : "Demo sign-in complete. Choose a role below to open its workspace.";
+}
 
 signinForm.addEventListener("submit", (event) => {
   event.preventDefault();
   signinForm.reset();
-  signinFeedback.textContent = "Demo sign-in complete. Select a staff role below to preview its scope.";
+  submitted = true;
+  showFeedback();
 });
 signinForm.querySelector("button").disabled = false;
-
-const roleOptions = document.querySelectorAll(".role-option");
-const roleFeedback = document.querySelector("#role-feedback");
-
-for (const option of roleOptions) {
-  option.addEventListener("click", () => {
-    for (const role of roleOptions) {
-      role.setAttribute("aria-pressed", String(role === option));
-    }
-    roleFeedback.textContent = `${option.dataset.role} selected. This workspace is planned for a later update.`;
-  });
-  option.disabled = false;
-}
+document.addEventListener("terraproof-language", showFeedback);
