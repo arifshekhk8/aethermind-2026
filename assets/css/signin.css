@@ -2,8 +2,8 @@
   display: grid;
   min-height: calc(100svh - 6rem);
   justify-items: center;
-  align-items: center;
-  padding: 2rem var(--gutter);
+  align-items: start;
+  padding: clamp(1.2rem, 4vw, 2.5rem) var(--gutter);
 }
 
 .auth-stack {
@@ -11,6 +11,10 @@
   gap: 1rem;
   width: min(100%, 28rem);
 }
+
+.auth .card { border-radius: 0.65rem; }
+.auth-fast-link { margin-bottom: 1rem; color: var(--boro-hover); font-weight: 600; }
+.auth #demo-roles { scroll-margin-top: 0.75rem; }
 
 .auth h1 {
   font-size: 1.75rem;
@@ -28,19 +32,17 @@
 
 .role-options {
   display: grid;
-  gap: 0.5rem;
+  border-top: 1px solid var(--rule);
 }
 
 .role-option {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 0.35rem 0.75rem;
   width: 100%;
-  padding: 0.65rem 0.875rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.625rem;
-  background: #fff;
+  padding: 0.55rem 0.45rem;
+  border-bottom: 1px solid var(--rule);
   color: var(--haor);
   text-align: start;
   text-decoration: none;
@@ -50,6 +52,10 @@
 .role-option:hover {
   border-color: var(--boro);
   background: #f0f6ee;
+}
+
+@media (min-width: 46rem) {
+  .auth-stack { width: min(100%, 59rem); grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: start; }
 }
 
 .role-option small {

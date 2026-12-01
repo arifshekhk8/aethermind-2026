@@ -18,7 +18,7 @@
   <header class="site-header on-dark">
     <div class="container">
       <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>TerraProof</a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" aria-label="Main navigation" data-bn-aria-label="প্রধান নেভিগেশন">
         <a href="./index.html" data-bn="ওয়েবসাইটে ফিরুন">Back to the website</a>
         <button type="button" class="language-switch" data-public-language lang="bn">বাংলা</button>
       </nav>
@@ -29,7 +29,8 @@
     <div class="auth-stack">
       <section class="card" aria-labelledby="signin-title">
         <h1 id="signin-title" data-bn="সাইন ইন">Sign in</h1>
-        <p class="auth-intro" id="demo-form-note" data-bn="ব্যাংক ও ক্ষুদ্রঋণ প্রতিষ্ঠানের স্টাফের জন্য। ডেমোতে নমুনা তথ্য ব্যবহার করুন।">For bank and MFI staff. Use sample details to try this demo.</p>
+        <p class="auth-intro" id="demo-form-note" data-bn="এটি ব্যাংক স্টাফের সাইন ইন ডেমো। এখানে শুধু নমুনা তথ্য দিন।">This is a sample sign-in form for bank staff. Use sample details here.</p>
+        <p class="auth-fast-link"><a href="#demo-roles" data-bn="সরাসরি একটি ডেমো ওয়ার্কস্পেস খুলুন">Open a demo workspace directly</a></p>
         <form id="signin-form" autocomplete="off" aria-describedby="demo-form-note">
           <div class="form-field">
             <label for="staff-id" data-bn="অফিসের ইমেইল বা ফোন নম্বর">Work email or phone number</label>
@@ -45,13 +46,12 @@
         </form>
       </section>
 
-      <section class="card" aria-labelledby="roles-title">
+      <section class="card" id="demo-roles" aria-labelledby="roles-title">
         <h2 id="roles-title" data-bn="ডেমো স্টাফ রোল">Demo staff roles</h2>
-        <p class="auth-intro" data-bn="নমুনা রেকর্ড দেখতে একটি ওয়ার্কস্পেস খুলুন।">Open a workspace to explore the sample records.</p>
-        <div class="role-options" role="group" aria-label="Select a demo staff role">
+        <p class="auth-intro" data-bn="দেখতে একটি স্টাফ রোল বাছুন।">Choose the staff role you want to explore.</p>
+        <div class="role-options" role="group" aria-label="Select a demo staff role" data-bn-aria-label="ডেমো স্টাফ রোল বাছুন">
           <a class="role-option" href="./portal.html#/officer/dashboard">
             <span><strong data-bn="ঋণ কর্মকর্তা">Loan officer</strong><small data-bn="আবেদন, প্লটের প্রমাণ ও পরিশোধ পরিকল্পনা">Applications, plot evidence and repayment plans</small></span>
-            <span class="badge" data-bn="এখানে শুরু করুন">Start here</span>
           </a>
           <a class="role-option" href="./portal.html#/supervisor/queue">
             <span><strong data-bn="সুপারভাইজার">Supervisor</strong><small data-bn="আবেদন পর্যালোচনা ও ঋণের সিদ্ধান্ত">Application review and lending decisions</small></span>
