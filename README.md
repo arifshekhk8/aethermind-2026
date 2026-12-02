@@ -106,7 +106,7 @@ flowchart LR
 | [Sentinel-2 L2A](https://dataspace.copernicus.eu/) | Optical vegetation and water indices | Copernicus free and open |
 | [Sentinel-1](https://dataspace.copernicus.eu/) | Radar backscatter (cloud-free monsoon view, flood detection) | Copernicus free and open |
 | [Singha et al. 2019 paddy rice maps](https://doi.org/10.6084/m9.figshare.7873157.v1) | Training labels for rice seasons (2017) | CC BY 4.0 |
-| [bangladesh-rice-seasons](https://github.com/deluair/bangladesh-rice-seasons) | Rice-season maps for 2017, 2022 and 2023; BBS district figures (used as data only) | MIT |
+| [bangladesh-rice-seasons](https://github.com/deluair/bangladesh-rice-seasons) | Rice-season maps for 2017, 2022 and 2023; BBS district figures (used as data only, none of its code) | Code MIT; maps derived from Singha et al. (CC BY 4.0) and Copernicus data, used with credit |
 | [ESA WorldCover](https://esa-worldcover.org/en) | Cropland mask | CC BY 4.0 |
 | [BAMIS crop calendar](https://www.bamis.gov.bd/calendar) | Boro sowing and harvest windows by crop zone | Government of Bangladesh |
 | [BBS Yearbook of Agricultural Statistics](https://bbs.gov.bd/) | District rice yields | Government of Bangladesh |
