@@ -7,7 +7,7 @@ export default {
   render({ state }) {
     const stage = state.decision === "pending" && state.visit === "verified" ? "verified" : state.decision;
     return stats(stat(t("Boro applications", "বোরোর আবেদন"), "8"), stat(t("Awaiting review", "পর্যালোচনার অপেক্ষায়"), "3", "attention"))
-      + card(t("Waiting for review", "পর্যালোচনার অপেক্ষায়"),
+      + card(t("Application register", "আবেদনের তালিকা"),
         searchable(t("Illustrative review queue", "নমুনা পর্যালোচনা তালিকা"),
           [t("Farmer", "কৃষক"), t("Upazila", "উপজেলা"), t("Amount", "পরিমাণ"), t("Status", "অবস্থা")], [
             { current: true, category: stage, cells: [link("supervisor/detail", local(person.name)), t("Baniachong", "বানিয়াচং"), local(person.amount), status(stage)] },
