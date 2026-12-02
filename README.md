@@ -62,7 +62,7 @@ flowchart LR
         F["Farmer<br/>SMS in Bangla"]
     end
 
-    O --> FE["Frontend<br/>Next.js PWA, map and charts"]
+    O --> FE["Frontend<br/>static web app: HTML, CSS, JavaScript modules"]
     FE -->|"REST + JWT"| API["Backend API<br/>FastAPI"]
     API --> DB[("PostgreSQL + PostGIS<br/>plots, evidence, decisions, audit log")]
     API --> Q["Job queue<br/>Redis"]
@@ -77,7 +77,7 @@ flowchart LR
 
 | Component | Role |
 |---|---|
-| Frontend (Next.js PWA) | Officer workflow: application, plot drawing, evidence page, repayment plan, portfolio map. Works on low-end phones. |
+| Frontend (static web app) | The Round 1 mockup extended in the build window: application, plot drawing, evidence page, repayment plan, portfolio map. Bangla and English. Works on low-end phones. |
 | Backend API (FastAPI) | Accounts and roles, farmers, consent, plots, evidence requests, repayment plans, decisions, alerts |
 | Database (PostgreSQL + PostGIS) | Plot boundaries, cached satellite series, model results, audit trail |
 | Worker + queue (Redis) | Fetches satellite data, runs the models, checks active loans every day |
@@ -117,7 +117,7 @@ flowchart LR
 
 ## Tech stack (planned)
 
-- **Frontend:** Next.js, TypeScript, Tailwind CSS, React Leaflet, Recharts, next-intl (Bangla / English)
+- **Frontend:** HTML, CSS and JavaScript modules with no framework, as in the Round 1 mockup; Leaflet for plot maps; canvas charts; built-in Bangla / English text
 - **Backend:** Python, FastAPI, SQLAlchemy, PostgreSQL + PostGIS, Redis
 - **Geospatial:** sentinelhub-py, rasterio, shapely, geopandas
 - **Machine learning:** PyTorch, LightGBM, scikit-learn, MAPIE, SHAP, ONNX Runtime
