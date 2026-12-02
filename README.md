@@ -179,7 +179,7 @@ Rule 7.2 of the competition asks every team to list here all AI tools used to wr
 
 | Tool | Used for |
 |---|---|
-| Claude (Anthropic), through Claude Code | Research support, planning and documentation drafts |
+| Claude (Anthropic), through Claude Code | Research support, planning, documentation drafts, code review and small frontend fixes |
 | Codex (OpenAI) | Preliminary frontend code, illustrative records, chart and map assets, and browser checks |
 
 **External APIs and data services:** the preliminary frontend uses bundled fixed sample records and map assets. The planned services are listed under Data sources.
