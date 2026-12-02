@@ -25,6 +25,6 @@ export default {
             <li><strong>${link("landowner/confirm", t("Check tenancy confirmation", "বর্গার নিশ্চিতকরণ দেখুন"))}</strong>
               <span>${local(person.owner)} · ${person.application}</span><br>${status(state.tenancy)}</li>
           </ul>`
-          + actions(next("officer/tasks", "Open evidence tasks", "প্রমাণের কাজ দেখুন"))), true);
+          + actions(next("officer/tasks", "Open evidence tasks", "প্রমাণের কাজ দেখুন", true)), "task-focus"), true);
   },
 };

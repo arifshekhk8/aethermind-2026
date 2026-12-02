@@ -1,5 +1,5 @@
 import { person, photoTask, replay, seasons, taskStatus } from "../../data.js";
-import { actions, banner, bars, button, card, facts, figure, grid, link, local, next, p, panelTabs, plotFacts, select, status, t, table, title } from "../../ui.js";
+import { actions, banner, bars, button, card, facts, figure, grid, link, local, p, panelTabs, plotFacts, select, status, t, table, title } from "../../ui.js";
 
 const readings = [
   { date: ["18 Mar 2024", "১৮ মার্চ ২০২৪"], map: "growth", ndvi: "0.78", radar: "−12.2 dB" },
@@ -23,7 +23,7 @@ function evidenceCases(state) {
       : button(t("Request geotagged photo", "অবস্থানসহ ছবি চান"), "dialog", "request"),
     link("officer/repayment", t("Review repayment scenarios", "কিস্তির দৃশ্যপট দেখুন"), stage === "verified" ? "button" : "button button--secondary"),
   );
-  const boundary = banner(t("P-0456 · Illustrative AI confidence before field verification: 68%.", "P-0456 · মাঠ যাচাইয়ের আগের উদাহরণ AI আস্থা: ৬৮%।"), "neutral")
+  const boundary = banner(t("P-0456 · Illustrative AI confidence before field verification: 68%.", "P-0456 · মাঠ যাচাইয়ের আগে AI-এর নমুনা আস্থার মাত্রা ৬৮%।"), stage === "verified" ? "neutral" : "attention")
     + facts([
       [t("Observed", "যা দেখা গেছে"), t("Boro and Aman crop patterns", "বোরো ও আমন চাষের ধারা")],
       [t("Uncertain", "যা অনিশ্চিত"), t("The field edge mixes signals from the next parcel", "পাশের জমির সংকেত সীমানায় মিশেছে")],
@@ -42,13 +42,13 @@ function evidenceCases(state) {
           : p("Request one geotagged boundary photo first. It can distinguish the two fields before arranging a visit.", "আগে সীমানার একটি অবস্থানসহ ছবি চান। পরিদর্শন ঠিক করার আগেই সেই ছবি দিয়ে দুই মাঠ আলাদা করা যেতে পারে।"))
     + boundaryActions
     + `<details><summary>${t("Plot and tenancy details", "প্লট ও বর্গার তথ্য")}</summary>${plotFacts()}</details>`;
-  const clear = banner(t("P-0471 · Mariam Akter · Comparison case", "P-0471 · মরিয়ম আক্তার · তুলনার নমুনা"), "neutral")
+  const clear = banner(t("P-0471 · Mariam Akter · Comparison case", "P-0471 · মরিয়ম আক্তার · তুলনার নমুনা"), "ok")
     + facts([
       [t("Observed", "যা দেখা গেছে"), t("Both crop seasons agree across the sample observations", "নমুনা পর্যবেক্ষণে দুই মৌসুমের তথ্য মিলেছে")],
       [t("Supporting record", "সহায়ক নথি"), t("Tenancy receipt EV-012 received", "বর্গার রসিদ EV-012 পাওয়া গেছে")],
     ])
     + p("Review the existing evidence. This example has no unresolved field question that calls for a visit.", "বিদ্যমান প্রমাণ দেখুন। এই উদাহরণে পরিদর্শনের মতো কোনো প্রশ্ন বাকি নেই।");
-  const overlap = banner(t("P-0492 · Jalal Uddin · Comparison case", "P-0492 · জালাল উদ্দিন · তুলনার নমুনা"), "neutral")
+  const overlap = banner(t("P-0492 · Jalal Uddin · Comparison case", "P-0492 · জালাল উদ্দিন · তুলনার নমুনা"), "attention")
     + facts([
       [t("Flagged", "যা চিহ্নিত হয়েছে"), t("Another sample application overlaps the plot this season", "এই মৌসুমের আরেকটি নমুনা আবেদনে প্লটের কিছু অংশ মিলে গেছে")],
       [t("Missing", "যে তথ্য নেই"), t("Which crop share each claim covers", "প্রতিটি দাবিতে ফসলের কোন অংশ আছে")],
@@ -76,7 +76,7 @@ export default {
         + bars(t("Greenness during the flood", "বন্যার সময় সবুজত্ব"), replay.map((reading, index) =>
           [local(reading.date), [62, 6, 16][index], reading.ndvi]), t("NDVI scale 0–1", "NDVI স্কেল ০–১"))
         + `<p class="signal-note">${t("NDVI measures greenness. Radar backscatter is the strength of the returning signal in dB. Read the two together when reviewing a flood.", "NDVI গাছপালার সবুজত্ব দেখায়। রাডারের ফিরে আসা সংকেতের শক্তি dB-তে দেখানো হয়। বন্যা বুঝতে দুটো মান একসঙ্গে দেখুন।")}</p>`
-        + actions(next("portfolio/floods", "Explore flood replay", "বন্যার সময়রেখা দেখুন")), "evidence-visual on-dark");
+        + actions(link("portfolio/floods", t("Explore flood replay", "বন্যার সময়রেখা দেখুন"), "button button--outline")), "evidence-visual on-dark");
     const history = card(t("Seasons farmed", "চাষের মৌসুম"), table(t("Sample crop seasons", "নমুনা ফসলের মৌসুম"),
       [t("Year", "বছর"), t("Boro peak NDVI", "বোরোর সর্বোচ্চ NDVI"), t("Aman peak NDVI", "আমনের সর্বোচ্চ NDVI"), t("Sample radar VH", "নমুনা রাডার VH"), t("Reading", "পাঠ")],
       seasons.map((season) => ({ cells: [season.label, season.boro, season.aman, season.radar, local(season.result)] })))

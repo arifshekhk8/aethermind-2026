@@ -1,5 +1,5 @@
 import { person } from "../../data.js";
-import { actions, banner, button, card, check, facts, figure, local, next, p, plotFacts, select, submit, t, title } from "../../ui.js";
+import { actions, banner, button, card, check, facts, figure, local, next, numberText, p, plotFacts, select, submit, t, title } from "../../ui.js";
 
 export default {
   route: "officer/application",
@@ -22,11 +22,11 @@ export default {
       plotFacts() + p("Tenancy recorded since 2019. Sample cash rent Tk 0 and uncovered harvest costs Tk 3,000.", "২০১৯ থেকে বর্গা। নমুনা নগদ ভাড়া ৳০ এবং ঋণের বাইরের ফসল কাটার খরচ ৳৩,০০০।"),
     ];
     const progress = `<ol class="wizard-steps">${steps.map((label, index) =>
-      `<li${step === index ? ' aria-current="step"' : index < step ? ' class="done"' : ""}>${index + 1}. ${label}</li>`).join("")}</ol>`;
+      `<li${step === index ? ' aria-current="step"' : index < step ? ' class="done"' : ""}>${numberText(index + 1)}. ${label}</li>`).join("")}</ol>`;
     return progress + card(steps[step], `<form data-form="application">${panels[step]}${actions(
       step > 0 ? button(t("Back", "আগে যান"), "previous-step", "", "button--secondary") : "",
       step === steps.length - 1 ? submit("Record sample application", "নমুনা আবেদন নথিভুক্ত করুন") : submit("Continue", "পরের ধাপ"))}</form>`, "intake-form")
       + (state.application ? banner(t("Sample application TP-0271 is recorded. Open the SMS confirmation to continue.", "নমুনা আবেদন TP-0271 নথিভুক্ত। এগোতে SMS নিশ্চিতকরণ খুলুন।"), "ok")
-        + actions(next("landowner/confirm", "Open landowner SMS demo", "জমির মালিকের SMS ডেমো খুলুন"), next("officer/evidence", "Open plot evidence", "প্লটের প্রমাণ দেখুন")) : "");
+        + actions(next("landowner/confirm", "Open landowner SMS demo", "জমির মালিকের SMS ডেমো খুলুন"), next("officer/evidence", "Open plot evidence", "প্লটের প্রমাণ দেখুন", true)) : "");
   },
 };

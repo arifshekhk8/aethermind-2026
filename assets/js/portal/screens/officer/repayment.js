@@ -6,19 +6,19 @@ export default {
   name: title("Repayment scenarios", "পরিশোধের দৃশ্যপট"),
   render({ state }) {
     const chosen = scenarios[state.scenario];
-    return banner(t("Three fixed scenarios illustrate how a Tk 20,000 loan might be repaid after harvest.", "৳২০,০০০ নমুনা ঋণ ফসল কাটার পরে কীভাবে শোধ হতে পারে তা তিনটি নির্ধারিত দৃশ্যপটে দেখানো হয়েছে।"), "neutral")
-      + grid(card(t("Tenant share after costs", "খরচের পর বর্গাচাষির অংশ"),
-        `<div data-setting="scenario">${select(t("Choose a sample harvest", "নমুনা ফলন বাছুন"), "scenario",
+    return grid(card(t("Tenant share after costs", "খরচের পর বর্গাচাষির অংশ"),
+        p("Choose a harvest to review the instalments for the Tk 20,000 sample loan.", "৳২০,০০০ নমুনা ঋণের কিস্তি দেখতে ফলনের ধরন বাছুন।")
+        + `<div data-setting="scenario">${select(t("Choose a sample harvest", "নমুনা ফলন বাছুন"), "scenario",
           Object.entries(scenarios).map(([id, scene]) => [id, local(scene.name)]), state.scenario)}</div>`
         + facts([
           [t("Crop share", "ফসলের ভাগ"), local(person.share)], [t("Value of share", "ভাগের মূল্য"), local(chosen.revenue)],
           [t("Tenant costs", "বর্গাচাষির খরচ"), local(chosen.costs)], [t("After costs", "খরচ বাদে"), local(chosen.net)],
         ])),
-      card(t("Suggested sample plan", "প্রস্তাবিত নমুনা পরিকল্পনা"),
+      card(t("Instalments for this harvest", "এই ফলনের জন্য কিস্তি"),
         table(t("Sample instalments", "নমুনা কিস্তি"), [t("After harvest", "ফসল কাটার পর"), t("Instalment", "কিস্তি")], [
           { cells: [local(repaymentDates[0]), local(chosen.first)] }, { cells: [local(repaymentDates[1]), local(chosen.second)] },
         ]) + p(...chosen.message)
-        + actions(next("supervisor/detail", "Continue to supervisor review", "সুপারভাইজারের পর্যালোচনায় যান"))))
+        + actions(next("supervisor/detail", "Continue to supervisor review", "সুপারভাইজারের পর্যালোচনায় যান")), "phone-summary"))
       + card(t("Compare all three harvest cases", "তিন ধরনের ফলন তুলনা করুন"), table(t("Fixed harvest cases", "নির্ধারিত ফলনের নমুনা"),
         [t("Harvest", "ফলন"), t("After costs", "খরচ বাদে"), t("After Boro", "বোরোর পরে"), t("After Aman", "আমনের পরে")],
         Object.entries(scenarios).map(([id, scene]) => ({

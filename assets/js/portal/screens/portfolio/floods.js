@@ -16,13 +16,13 @@ export default {
     return grid(card(t("April 2026 flash flood", "এপ্রিল ২০২৬-এর আকস্মিক বন্যা"),
       `<div data-replay-frame>${mapView(frame)}</div>`
       + portfolioMapKey()
-      + `<label class="replay-control"><strong>${t("Replay date", "সময়রেখার তারিখ")}</strong><input type="range" min="0" max="2" step="1" value="${replayIndex}" data-replay aria-valuetext="${local(frame.date)}"></label>
+      + `<label class="replay-control"><strong>${t("Replay date", "সময়রেখার তারিখ")}</strong><input type="range" min="0" max="2" step="1" value="${replayIndex}" data-replay aria-valuetext="${local(frame.date)} · ${local(frame.phase)}"></label>
         <div class="replay-stops" role="group" aria-label="${t("Replay dates", "সময়রেখার তারিখ")}">
           ${replay.map((item, index) => `<button class="button utility" type="button" data-replay-stop="${index}" aria-pressed="${replayIndex === index}">${local(item.date)}</button>`).join("")}
         </div>`),
     card(t("Exposure on this date", "এই তারিখে বন্যার প্রভাব"),
       `<div data-replay-summary>${exposureView(frame)}</div>`
-      + banner(t("Exposure means the outstanding balance inside the illustrative flood area. Loss would require a separate assessment.", "উদাহরণ বন্যার এলাকার বকেয়াই এখানে এক্সপোজার। ক্ষতি জানতে আলাদা মূল্যায়ন দরকার।"), "water")
+      + banner(t("Read the balance alongside the map. It shows what is still owed on loans in the mapped area. Estimating actual loss takes a separate assessment.", "মানচিত্রের সঙ্গে বকেয়ার হিসাব মিলিয়ে দেখুন। এই এলাকার ঋণের কত টাকা বাকি, তা এখানে দেখা যায়। প্রকৃত ক্ষতি জানতে আলাদা মূল্যায়ন দরকার।"), "water")
       + actions(next("portfolio/exposure", "Open peak exposure details", "সর্বোচ্চ প্রভাবের বিবরণ খুলুন"))), true);
   },
   updateReplay(root, index) {

@@ -19,7 +19,7 @@ The workspace uses browser fragments for deep links. Each link loads the same st
 
 ## Demonstration
 
-Choose **Explore Demo** on the homepage or open **Demo guide** in any workspace. The guide shows your position in the walkthrough, the next step, and shortcuts to all seven roles. Record sample application **TP-0271**, consent and plot **P-0456**. Use **246810** or **২৪৬৮১০** on the landowner screen. On the plot evidence screen, compare the three fixed verification cases, then assign the boundary photo for P-0456 and record field report **EV-014**. Compare the predefined repayment scenarios, then approve, decline, or request more evidence in supervisor review. Finish by comparing the three fixed flood replay dates.
+Choose **Explore Demo** on the homepage or open **Demo guide** in any workspace. The guide shows your position in the walkthrough, the next step, and shortcuts to all seven roles. Record sample application **TP-0271**, consent and plot **P-0456**. Use **246810** or **২৪৬৮১০** on the landowner screen. On the plot evidence screen, compare the three fixed verification cases, then assign the boundary photo for P-0456 and record field report **EV-014**. Compare the predefined repayment scenarios, then approve, decline, or request more evidence in supervisor review. Compare the three fixed flood replay dates and follow the guide to the Admin audit log to review the actions from this browser tab.
 
 Sample selections and the sequence shown in the demo audit trail last for the current browser tab. The site makes only same-origin static asset requests. The visualizations use fixed data, with chart geometry drawn from the sample observations. Financial and AI results are illustrative.
 

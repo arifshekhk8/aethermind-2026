@@ -28,7 +28,8 @@ export default {
         [t("Sample plot", "নমুনা প্লট"), person.plot + " · " + local(person.location)],
       ])
       + `<p class="contact-row"><span>${t("Demo SMS recipient", "ডেমো SMS-এর প্রাপক")}</span><bdi>${person.ownerPhone}</bdi></p>`
-      + confirmation
-      + actions(next("officer/evidence", "Continue to plot evidence", "প্লটের প্রমাণে যান"), next("farmer/status", "Farmer status", "কৃষকের অবস্থা")));
+      + `<section class="review-section"><h3>${t("Tenancy response", "বর্গা সম্পর্কে উত্তর")}</h3>${confirmation}</section>`
+      + actions(next("officer/evidence", "Continue to plot evidence", "প্লটের প্রমাণে যান", state.tenancy === "pending"),
+        next("farmer/status", "Farmer status", "কৃষকের অবস্থা", true)), "phone-summary");
   },
 };

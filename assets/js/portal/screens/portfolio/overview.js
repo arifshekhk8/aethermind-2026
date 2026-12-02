@@ -17,6 +17,6 @@ export default {
         searchable(t("Illustrative district outstanding", "জেলার উদাহরণ বকেয়া"),
           [t("District", "জেলা"), t("Loans", "ঋণ"), t("Outstanding", "বকেয়া"), t("Flood risk", "বন্যার ঝুঁকি")],
           portfolio.map((item) => ({ cells: [local(item.district), item.loans, local(item.balance), status(item.risk)] })))
-          + actions(next("portfolio/exposure", "Review flood exposure", "বন্যা ঝুঁকির হিসাব দেখুন"))), true);
+          + actions(next("portfolio/exposure", "Review flood exposure", "বন্যা ঝুঁকির হিসাব দেখুন", true))), true);
   },
 };

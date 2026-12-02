@@ -1,12 +1,12 @@
 .hero {
-  padding: 1.625rem 0 2.25rem;
+  padding: clamp(1.65rem, 3.5vw, 3rem) 0 clamp(1.85rem, 3vw, 2.75rem);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 2.5rem);
+  gap: clamp(1.5rem, 4.5vw, 3.35rem);
 }
 
 .hero h1 {
@@ -29,14 +29,14 @@
 }
 
 .hero-qualification { max-width: 48ch; color: var(--on-dark-muted); }
-.hero-actions { margin-top: 1rem; }
+.hero-actions { margin-top: 1.15rem; }
 
 .field-map img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--dark-rule);
-  border-radius: var(--radius);
+  border-radius: 0.55rem;
   background: var(--haor-raised);
 }
 
@@ -169,15 +169,12 @@
   margin-block-start: 0.5rem;
 }
 
-.section {
-  padding-block: clamp(2.5rem, 6vw, 4rem);
-}
+.section { padding-block: clamp(2rem, 4vw, 3.25rem); }
 
 .section--benefits {
-  padding-block-start: 0;
+  border-block-start: 1px solid var(--rule);
+  background: #edf2ea;
 }
-
-.benefits .card { border-radius: 0.6rem; }
 
 .section-title {
   margin-block-end: 0.625rem;
@@ -189,7 +186,7 @@
 
 .section-lead {
   max-width: 62ch;
-  margin-block-end: 1.875rem;
+  margin-block-end: 1.4rem;
   color: var(--muted);
   font-size: 1.125rem;
 }
@@ -225,8 +222,13 @@
 .benefits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.125rem;
+  gap: 0 clamp(0.9rem, 3vw, 2.25rem);
+  margin-block-start: 1.15rem;
 }
+
+.benefits article { padding-block-start: 0.75rem; border-block-start: 2px solid var(--rule); }
+.benefits article h3 { margin-block-end: 0.25rem; font-size: 1.125rem; line-height: 1.25; }
+.benefits article p { color: var(--muted); }
 
 @media (max-width: 54rem) {
   .hero-grid, .benefits {
@@ -236,6 +238,7 @@
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .benefits { row-gap: 0.8rem; }
 }
 
 @media (max-width: 32rem) {
