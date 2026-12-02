@@ -1,5 +1,5 @@
 import { person } from "../../data.js";
-import { banner, card, searchable, status, t, title } from "../../ui.js";
+import { card, facts, numberText, searchable, status, t, title } from "../../ui.js";
 
 export default {
   route: "admin/audit",
@@ -16,15 +16,17 @@ export default {
     const rows = [
       ...state.activity.map(({ kind, result, restored }, index) => {
         const [category, actor, summary, reference] = labels[kind];
-        const when = restored ? t("Earlier demo state", "আগের ডেমোর অবস্থা") : t("This tab", "এই ট্যাব") + " · " + (index + 1);
+        const when = restored ? t("Earlier demo state", "আগের ডেমোর অবস্থা") : t("This tab", "এই ট্যাব") + " · " + numberText(index + 1);
         return { category, cells: [when, actor, summary, reference, status(result)] };
       }).reverse(),
-      { category: "review", cells: ["30 Nov 2026 · 10:10", t("Admin", "অ্যাডমিন"), t("Evidence model card flagged", "প্রমাণ মডেল কার্ড চিহ্নিত"), person.plot, status("attention")] },
-      { category: "workflow", cells: ["30 Nov 2026 · 10:05", t("Loan officer", "ঋণ কর্মকর্তা"), t("Example application viewed", "উদাহরণ আবেদন দেখা হয়েছে"), person.application, status("saved")] },
+      { category: "review", cells: [t("30 Nov 2026 · 10:10", "৩০ নভেম্বর ২০২৬ · ১০:১০"), t("Admin", "অ্যাডমিন"), t("Evidence model card flagged", "প্রমাণ মডেল কার্ড চিহ্নিত"), person.plot, status("attention")] },
+      { category: "workflow", cells: [t("30 Nov 2026 · 10:05", "৩০ নভেম্বর ২০২৬ · ১০:০৫"), t("Loan officer", "ঋণ কর্মকর্তা"), t("Example application viewed", "নমুনা আবেদন দেখা হয়েছে"), person.application, status("saved")] },
     ];
-    return card(t("Illustrative audit trail", "উদাহরণ অডিট নথি"),
-      banner(t("This view shows example entries and the sequence of demo actions taken in this tab.", "এখানে উদাহরণ এন্ট্রি ও এই ট্যাবের ডেমো কাজের ক্রম দেখা যায়।"), "neutral")
-      + searchable(t("Sample audit log", "নমুনা অডিট লগ"), [t("When", "সময়"), t("Actor", "কে"), t("Event", "ঘটনা"), t("Reference", "নম্বর"), t("Result", "ফল")], rows,
-        [["workflow", t("Application", "আবেদন")], ["review", t("Review", "পর্যালোচনা")], ["access", t("Role assignment", "রোল বরাদ্দ")]]));
+    return card(t("Illustrative audit trail", "নমুনা অডিট নথি"),
+      facts([[t("Sample application", "নমুনা আবেদন"), person.application],
+        [t("Demo actions recorded", "নথিভুক্ত ডেমো কাজ"), state.activity.length]])
+      + searchable(t("Sample audit log", "নমুনা অডিট লগ"), [t("When", "সময়"), t("Actor", "কে"), t("Event", "ঘটনা"), t("Reference", "রেফারেন্স"), t("Result", "ফল")], rows,
+        [["workflow", t("Application", "আবেদন")], ["review", t("Review", "পর্যালোচনা")], ["access", t("Role assignment", "ভূমিকা বরাদ্দ")]],
+        t("Event type", "ঘটনার ধরন")));
   },
 };
