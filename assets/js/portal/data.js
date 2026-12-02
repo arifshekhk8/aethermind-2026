@@ -80,9 +80,9 @@ export const replay = [
 ];
 
 export const scenarios = {
-  low: { name: ["Low harvest", "কম ফলন"], revenue: ["Tk 25,500", "৳২৫,৫০০"], costs: ["Tk 3,000", "৳৩,০০০"], net: ["Tk 22,500", "৳২২,৫০০"], first: ["Tk 8,000", "৳৮,০০০"], second: ["Tk 12,000", "৳১২,০০০"], message: ["Allow a smaller instalment after Boro. Recheck after Aman.", "বোরোর পর ছোট কিস্তি রাখুন। আমনের পর আবার দেখুন।"] },
-  expected: { name: ["Expected harvest", "প্রত্যাশিত ফলন"], revenue: ["Tk 31,000", "৳৩১,০০০"], costs: ["Tk 3,000", "৳৩,০০০"], net: ["Tk 28,000", "৳২৮,০০০"], first: ["Tk 12,000", "৳১২,০০০"], second: ["Tk 8,000", "৳৮,০০০"], message: ["Set both instalments after harvest to match seasonal income.", "মৌসুমি আয়ের সঙ্গে মিলিয়ে ফসল কাটার পর দুটি কিস্তি রাখুন।"] },
-  high: { name: ["High harvest", "বেশি ফলন"], revenue: ["Tk 36,000", "৳৩৬,০০০"], costs: ["Tk 3,000", "৳৩,০০০"], net: ["Tk 33,000", "৳৩৩,০০০"], first: ["Tk 14,000", "৳১৪,০০০"], second: ["Tk 6,000", "৳৬,০০০"], message: ["A stronger Boro harvest can cover the larger first instalment.", "ভালো বোরো ফলন হলে প্রথম কিস্তি বড় রাখা যায়।"] },
+  low: { name: ["Low harvest", "কম ফলন"], revenue: ["Tk 25,500", "৳২৫,৫০০"], costs: ["Tk 3,000", "৳৩,০০০"], net: ["Tk 22,500", "৳২২,৫০০"], first: ["Tk 8,728", "৳৮,৭২৮"], second: ["Tk 12,537", "৳১২,৫৩৭"], interest: ["Tk 1,265", "৳১,২৬৫"], message: ["Allow a smaller instalment after Boro. Recheck after Aman.", "বোরোর পর ছোট কিস্তি রাখুন। আমনের পর আবার দেখুন।"] },
+  expected: { name: ["Expected harvest", "প্রত্যাশিত ফলন"], revenue: ["Tk 31,000", "৳৩১,০০০"], costs: ["Tk 3,000", "৳৩,০০০"], net: ["Tk 28,000", "৳২৮,০০০"], first: ["Tk 12,728", "৳১২,৭২৮"], second: ["Tk 8,358", "৳৮,৩৫৮"], interest: ["Tk 1,086", "৳১,০৮৬"], message: ["Set both instalments after harvest to match seasonal income.", "মৌসুমি আয়ের সঙ্গে মিলিয়ে ফসল কাটার পর দুটি কিস্তি রাখুন।"] },
+  high: { name: ["High harvest", "বেশি ফলন"], revenue: ["Tk 36,000", "৳৩৬,০০০"], costs: ["Tk 3,000", "৳৩,০০০"], net: ["Tk 33,000", "৳৩৩,০০০"], first: ["Tk 14,728", "৳১৪,৭২৮"], second: ["Tk 6,268", "৳৬,২৬৮"], interest: ["Tk 996", "৳৯৯৬"], message: ["A stronger Boro harvest can cover the larger first instalment.", "ভালো বোরো ফলন হলে প্রথম কিস্তি বড় রাখা যায়।"] },
 };
 
 export const seasons = [
