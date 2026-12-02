@@ -1,5 +1,5 @@
 import { person } from "../../data.js";
-import { card, facts, numberText, searchable, status, t, title } from "../../ui.js";
+import { facts, numberText, searchable, status, t, title } from "../../ui.js";
 
 export default {
   route: "admin/audit",
@@ -11,7 +11,7 @@ export default {
       photo: ["review", t("Loan officer", "ঋণ কর্মকর্তা"), t("Photo requested", "ছবি চাওয়া হয়েছে"), person.task],
       report: ["review", t("Field verifier", "মাঠ যাচাইকারী"), t("Report recorded", "রিপোর্ট নথিভুক্ত"), person.task],
       decision: ["review", t("Supervisor", "সুপারভাইজার"), t("Review outcome recorded", "পর্যালোচনার ফল নথিভুক্ত"), person.application],
-      staff: ["access", t("Admin", "অ্যাডমিন"), t("Sample role changed", "নমুনা রোল বদলেছে"), "ST-016"],
+      staff: ["access", t("Admin", "অ্যাডমিন"), t("Sample role changed", "নমুনা ভূমিকা বদলেছে"), "ST-016"],
     };
     const rows = [
       ...state.activity.map(({ kind, result, restored }, index) => {
@@ -22,11 +22,13 @@ export default {
       { category: "review", cells: [t("30 Nov 2026 · 10:10", "৩০ নভেম্বর ২০২৬ · ১০:১০"), t("Admin", "অ্যাডমিন"), t("Evidence model card flagged", "প্রমাণ মডেল কার্ড চিহ্নিত"), person.plot, status("attention")] },
       { category: "workflow", cells: [t("30 Nov 2026 · 10:05", "৩০ নভেম্বর ২০২৬ · ১০:০৫"), t("Loan officer", "ঋণ কর্মকর্তা"), t("Example application viewed", "নমুনা আবেদন দেখা হয়েছে"), person.application, status("saved")] },
     ];
-    return card(t("Illustrative audit trail", "নমুনা অডিট নথি"),
-      facts([[t("Sample application", "নমুনা আবেদন"), person.application],
-        [t("Demo actions recorded", "নথিভুক্ত ডেমো কাজ"), state.activity.length]])
-      + searchable(t("Sample audit log", "নমুনা অডিট লগ"), [t("When", "সময়"), t("Actor", "কে"), t("Event", "ঘটনা"), t("Reference", "রেফারেন্স"), t("Result", "ফল")], rows,
+    return `<section class="card portal-card ops-register audit-register">
+      <header><h2>${t("Illustrative audit trail", "নমুনা অডিট নথি")}</h2>
+        ${facts([[t("Sample application", "নমুনা আবেদন"), person.application],
+          [t("Demo actions recorded", "নথিভুক্ত ডেমো কাজ"), state.activity.length]])}
+      </header>
+      ${searchable(t("Sample audit log", "নমুনা অডিট লগ"), [t("When", "সময়"), t("Actor", "কে"), t("Event", "ঘটনা"), t("Reference", "রেফারেন্স"), t("Result", "ফল")], rows,
         [["workflow", t("Application", "আবেদন")], ["review", t("Review", "পর্যালোচনা")], ["access", t("Role assignment", "ভূমিকা বরাদ্দ")]],
-        t("Event type", "ঘটনার ধরন")));
+        t("Event type", "ঘটনার ধরন"))}</section>`;
   },
 };

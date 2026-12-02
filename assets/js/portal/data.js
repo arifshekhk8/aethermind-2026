@@ -65,6 +65,8 @@ export const tags = {
   active: ["Active", "সক্রিয়", "ok"],
 };
 
+export const portfolioTotals = { loans: "296", outstanding: ["Tk 66.2 lakh", "৳৬৬.২ লাখ"] };
+
 export const portfolio = [
   { district: ["Habiganj", "হবিগঞ্জ"], loans: "126", balance: ["Tk 28.6 lakh", "৳২৮.৬ লাখ"], exposed: "18", risk: "flooded" },
   { district: ["Sunamganj", "সুনামগঞ্জ"], loans: "94", balance: ["Tk 21.4 lakh", "৳২১.৪ লাখ"], exposed: "11", risk: "attention" },

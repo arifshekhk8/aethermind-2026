@@ -17,7 +17,7 @@ export default {
       p("Check the landowner’s details and record the farmer’s sample consent.", "জমির মালিকের তথ্য দেখে কৃষকের নমুনা সম্মতি নথিভুক্ত করুন।")
         + facts([[t("Landowner", "জমির মালিক"), local(person.owner)], [t("Masked mobile", "আংশিক গোপন মোবাইল"), person.ownerPhone]])
         + check(t("Record the farmer’s consent to review satellite evidence for this application.", "এই আবেদনের স্যাটেলাইট প্রমাণ দেখতে কৃষকের সম্মতি নথিভুক্ত করুন।"), "consent", state.draft.consent, "required"),
-      figure("growth", t("Kagapasha mauza · Dag 1147 · Choose the outlined sample plot", "কাগাপাশা মৌজা · দাগ ১১৪৭ · চিহ্নিত নমুনা প্লট বাছুন"))
+      figure("growth", t("Kagapasha mauza · Dag 1147", "কাগাপাশা মৌজা · দাগ ১১৪৭"))
         + check(t("Use sample plot P-0456 for this application.", "এই আবেদনে নমুনা প্লট P-0456 ব্যবহার করুন।"), "plot", state.draft.plot, "required"),
       plotFacts() + p("Tenancy recorded since 2019. Sample cash rent Tk 0 and uncovered harvest costs Tk 3,000.", "২০১৯ থেকে বর্গা। নমুনা নগদ ভাড়া ৳০ এবং ঋণের বাইরের ফসল কাটার খরচ ৳৩,০০০।"),
     ];

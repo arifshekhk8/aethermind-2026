@@ -119,15 +119,33 @@
 .ops-priority { border-block-start: 3px solid var(--mustard); }
 .ops-record { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 0.35rem 0.8rem; background: #edf2eb; padding: 0.65rem 0.75rem; border-radius: 0.3rem; }
 .ops-links li:last-child { border-block-end: 0; padding-block-end: 0; }
+.ops-dashboard, .ops-stack, .field-desk { display: grid; gap: var(--panel-gap); }
+.ops-work > * + * { margin-block-start: 0.7rem; }
+.ops-counts { padding: 0.7rem 0.85rem; border: 1px solid var(--rule); border-radius: 0.35rem; background: #edf2eb; }
+.ops-counts dd { font-size: 1.3rem; }
+.ops-directory { margin: 0; }
+.ops-directory .facts { margin-block-start: 0.55rem; }
+.ops-selected { border-block-start: 3px solid var(--haor); }
+.ops-register .filters { padding: 0.55rem 0.65rem; background: #edf2eb; border-radius: 0.3rem; }
+.ops-register .data-table tbody tr:nth-child(even):not(.current-record) { background: #f0f4ef; }
+.ops-register .current-record td:first-child { box-shadow: inset 3px 0 var(--boro); }
+.audit-register > header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 0.6rem 1.25rem; }
+.audit-register > header .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.audit-register td:nth-child(3) .cell-content { font-weight: 650; }
 .task-focus { border-inline-start: 3px solid var(--mustard); }
 .phone-summary { border-inline-start: 3px solid var(--boro); }
 .portal-map { overflow: hidden; border-radius: 0.45rem; background: var(--haor); }
 .portal-map img { display: block; width: 100%; height: auto; }
-.portal-map figcaption { padding: 0.45rem 0.7rem; color: var(--on-dark); font-size: 0.9rem; }
-.portfolio-map-key { display: flex; flex-wrap: wrap; gap: 0.35rem 0.85rem; padding: 0; list-style: none; color: var(--muted); font-size: 0.9rem; }
-.portfolio-map-key li { display: inline-flex; align-items: center; gap: 0.35rem; }
-.portfolio-map-key span { width: 1rem; height: 0.75rem; background: var(--haor-raised); border: 2px solid var(--paper); outline: 1px solid var(--haor-raised); }
-.portfolio-map-key .flooded-outline { border-color: #e15848; }
+.portal-map figcaption { display: grid; gap: 0.22rem; padding: 0.65rem 0.75rem; color: var(--on-dark); line-height: 1.35; }
+.map-caption-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.22rem 0.85rem; }
+.map-caption-heading strong { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--paper); font-size: 1.1rem; }
+.map-tenancy, .map-credit { font-size: 0.9rem; }
+.map-credit { color: var(--on-dark-muted); }
+.portfolio-map-key { display: flex; flex-wrap: wrap; gap: 0.35rem 0.85rem; margin: 0.35rem 0 0.2rem; padding: 0.5rem 0 0; border-block-start: 1px solid var(--dark-rule); list-style: none; font-size: 0.95rem; }
+.portfolio-map-key li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.map-outline { flex: none; width: 0.95rem; height: 0.7rem; border: 2px solid var(--paper); }
+.map-outline.sample-outline { border-color: var(--mustard); }
+.map-outline.flooded-outline { border-color: #ed7769; }
 .evidence-visual { background: var(--haor); }
 .evidence-visual .facts { margin-block-start: 0.7rem; }
 .evidence-visual .facts dt { color: var(--on-dark-muted); }
@@ -161,6 +179,20 @@
 .demo-bars li strong { text-align: end; font-variant-numeric: tabular-nums; }
 .bar-track { height: 0.6rem; background: #dbe5dc; border-radius: 0.4rem; overflow: hidden; }
 .bar-track span { display: block; height: 100%; background: var(--boro); }
+.portfolio-financials { display: flex; flex-wrap: wrap; gap: 0.75rem 1.4rem; align-items: center; }
+.portfolio-financials > .facts { flex: 1 1 21rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.portfolio-financials .facts div { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; }
+.portfolio-balance { flex: 0 1 16rem; }
+.portfolio-balance h2 { color: var(--muted); font-size: 1rem; }
+.portfolio-balance strong { font-size: clamp(1.75rem, 3vw, 2.45rem); font-weight: 740; line-height: 1.2; }
+.demo-bars--percent { --bar-columns: minmax(7rem, 1fr) minmax(0, 2.8fr) 3ch; gap: 0.65rem; }
+.demo-bars--percent li, .bars-axis { display: grid; grid-template-columns: var(--bar-columns); gap: 0.6rem; }
+.demo-bars--percent ul { gap: 0.75rem; }
+.demo-bars--percent .bar-track { height: 0.9rem; border-radius: 0.15rem; }
+.bars-axis > div { grid-column: 2; position: relative; min-height: 1.45rem; border-block-start: 1px solid #879d92; color: var(--muted); font-size: 0.85rem; }
+.bars-axis span { position: absolute; inset-block-start: 0.2rem; transform: translateX(-50%); }
+.bars-axis span:first-child { transform: none; }
+.bars-axis span:last-child { transform: translateX(-100%); }
 .portal-dialog { width: min(32rem, calc(100% - 2rem)); border: 1px solid var(--rule); border-radius: var(--radius); color: var(--haor); background: var(--paper); padding: 1.4rem; }
 .portal-dialog::backdrop { background: rgb(14 47 51 / 55%); }
 .portal-dialog form > * + * { margin-top: 0.75rem; }
@@ -193,7 +225,8 @@
 .guide-roles ul { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0; margin-block: 0.55rem 0; list-style: none; }
 .guide-roles a { display: inline-flex; min-height: 2rem; align-items: center; }
 .replay-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
-.replay-stops button { padding-inline: 0.35rem; line-height: 1.25; font-size: 0.9rem; }
+.replay-stops button { display: grid; align-content: center; gap: 0.15rem; padding: 0.4rem 0.3rem; line-height: 1.22; font-size: 0.875rem; }
+.replay-stops button span { font-weight: 450; }
 .replay-stops [aria-pressed="true"] { background: var(--haor); color: var(--paper); border-color: var(--haor); }
 .demo-bars .bar-scale { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .on-dark .demo-bars .bar-scale { color: var(--on-dark-muted); }
@@ -201,6 +234,29 @@
 @media (max-width: 62rem) {
   .portal-grid { grid-template-columns: minmax(0, 1fr); }
   .evidence-visual .evidence-jump { display: inline-flex; }
+}
+@media (min-width: 54.01rem) {
+  .app-main { display: flex; flex-direction: column; }
+  .portal-footer { margin-block-start: auto; }
+  .sms-workspace .workspace-content { margin-inline: auto; }
+  .sms-workspace .portal-header {
+    padding-inline: max(var(--workspace-gutter), calc((100% - 45rem) / 2 + var(--workspace-gutter)));
+  }
+}
+@media (min-width: 62.01rem) {
+  .ops-dashboard { grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr); align-items: stretch; }
+  .ops-counts { display: grid; align-content: center; }
+  .ops-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ops-directory li { padding-block-end: 0; border-block-end: 0; }
+  .ops-directory li + li { padding-inline-start: 0.75rem; border-inline-start: 1px solid var(--rule); }
+}
+@media (min-width: 74rem) {
+  .field-desk { grid-template-columns: minmax(18rem, 1fr) minmax(0, 1.65fr); align-items: stretch; }
+  .field-desk .task-focus .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 44.01rem) and (max-width: 73.99rem) {
+  .ops-staff-layout { grid-template-columns: minmax(0, 1fr); }
+  .ops-staff-layout > .ops-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
 }
 @media (max-width: 54rem) {
   .review-layout { grid-template-columns: minmax(0, 1fr); }
@@ -250,4 +306,12 @@
   .metric { padding: 0.6rem; }
   .metric strong { font-size: 1.3rem; }
   .metric span { font-size: 0.9rem; }
+  .demo-bars--percent li { grid-template-columns: minmax(0, 1fr) 3ch; gap: 0.25rem 0.5rem; }
+  .demo-bars--percent .bar-track { grid-column: 1 / -1; grid-row: 2; }
+  .bars-axis { display: block; }
+  .portfolio-financials .facts { gap: 0.35rem; }
+  .portfolio-financials .facts div { padding-inline-start: 0.35rem; }
+  .portfolio-financials .facts dt { overflow-wrap: anywhere; line-height: 1.25; }
+  .ops-register .data-table--stack .current-record { box-shadow: inset 3px 0 var(--boro); }
+  .ops-register .data-table--stack .current-record td:first-child { box-shadow: none; }
 }

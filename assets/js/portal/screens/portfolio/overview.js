@@ -1,17 +1,16 @@
-import { portfolio } from "../../data.js";
-import { actions, card, figure, grid, local, next, portfolioMapKey, searchable, stat, stats, status, t, title } from "../../ui.js";
+import { portfolio, portfolioTotals } from "../../data.js";
+import { actions, card, figure, grid, local, next, searchable, stat, stats, status, t, title } from "../../ui.js";
 
 export default {
   route: "portfolio/overview",
   name: title("Portfolio overview", "ঋণ পোর্টফোলিও"),
   heading: title("Portfolio and floods", "ঋণ পোর্টফোলিও ও বন্যা"),
   render() {
-    return stats(stat(t("Active sample loans", "চলমান নমুনা ঋণ"), "296"),
-      stat(t("Sample outstanding", "নমুনা বকেয়া"), t("Tk 66.2 lakh", "৳৬৬.২ লাখ")),
+    return stats(stat(t("Active sample loans", "চলমান নমুনা ঋণ"), portfolioTotals.loans),
+      stat(t("Sample outstanding", "নমুনা বকেয়া"), local(portfolioTotals.outstanding)),
       stat(t("Loans on flood-prone plots", "বন্যাপ্রবণ প্লটে ঋণ"), "33", "water"))
       + grid(card(t("Financed plots around Baniachong", "বানিয়াচংয়ের ঋণপ্রাপ্ত প্লট"),
         figure("flood", t("Historical replay · 24 Apr 2026", "ঐতিহাসিক বন্যা · ২৪ এপ্রিল ২০২৬"), "portfolio")
-        + portfolioMapKey()
         + actions(next("portfolio/floods", "Open historical replay", "ঐতিহাসিক সময়রেখা খুলুন"))),
       card(t("Haor districts in the portfolio", "ঋণ পোর্টফোলিওর হাওর জেলা"),
         searchable(t("Illustrative district outstanding", "জেলার উদাহরণ বকেয়া"),

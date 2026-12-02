@@ -102,18 +102,29 @@ export function figure(scene, caption, map = "plot") {
   const text = map === "portfolio"
     ? t("Illustrative portfolio map with outlined sample financed plots", "সীমানা চিহ্নিত নমুনা ঋণপ্রাপ্ত প্লটের মানচিত্র")
     : t("Illustrative field mosaic, parcel P-0456 highlighted", "উদাহরণ মাঠের মানচিত্র, P-0456 প্লট চিহ্নিত");
-  return `<figure class="portal-map"><img src="./assets/maps/${map}-${scene}.webp" width="648" height="468" alt="${text}"><figcaption>${escape(caption)} · ${t("AI-assisted illustration", "AI-সহায়তায় আঁকা")}</figcaption></figure>`;
+  return `<figure class="portal-map">
+    <img src="./assets/maps/${map}-${scene}.webp" width="648" height="468" alt="${text}">
+    <figcaption>
+      <div class="map-caption-heading"><strong><span class="map-outline sample-outline"><span class="visually-hidden">${t("Yellow outline:", "হলুদ সীমানা:")}</span></span>${t("Sample plot", "নমুনা প্লট")} ${person.plot}</strong>
+        <span>${escape(caption)}</span></div>
+      <span class="map-tenancy">${local(person.size)} · ${local(person.share)}</span>
+      ${map === "portfolio" ? portfolioMapKey(scene) : ""}
+      <small class="map-credit">${t("AI-assisted illustration", "AI-সহায়তায় আঁকা")}</small>
+    </figcaption>
+  </figure>`;
 }
 
-export function portfolioMapKey() {
+function portfolioMapKey(scene) {
   return `<ul class="portfolio-map-key" aria-label="${t("Map legend", "মানচিত্রের চিহ্ন")}">
-    <li><span aria-hidden="true"></span>${t("Financed plot", "ঋণপ্রাপ্ত প্লট")}</li>
-    <li><span class="flooded-outline" aria-hidden="true"></span>${t("Financed plot in flood area", "বন্যার এলাকায় ঋণপ্রাপ্ত প্লট")}</li>
+    <li><span class="map-outline" aria-hidden="true"></span>${t("Financed plot", "ঋণপ্রাপ্ত প্লট")}</li>
+    ${scene === "flood" ? `<li><span class="map-outline flooded-outline" aria-hidden="true"></span>${t("Financed plot in flood area", "বন্যার এলাকায় ঋণপ্রাপ্ত প্লট")}</li>` : ""}
   </ul>`;
 }
 
-export function bars(label, rows, scale = "") {
-  return `<figure class="demo-bars"><figcaption>${escape(label)}</figcaption>
+export function bars(label, rows, scale = "", percentageAxis = false) {
+  return `<figure class="demo-bars${percentageAxis ? " demo-bars--percent" : ""}"><figcaption>${escape(label)}</figcaption>
     ${scale ? `<p class="bar-scale">${escape(scale)}</p>` : ""}
-    <ul>${rows.map(([name, width, value]) => `<li><span>${escape(name)}</span><span class="bar-track" aria-hidden="true"><span style="width:${width}%"></span></span><strong>${escape(numberText(value))}</strong></li>`).join("")}</ul></figure>`;
+    <ul>${rows.map(([name, width, value]) => `<li><span>${escape(name)}</span><span class="bar-track" aria-hidden="true"><span style="width:${width}%"></span></span><strong>${escape(numberText(value))}</strong></li>`).join("")}</ul>
+    ${percentageAxis ? `<div class="bars-axis" aria-hidden="true"><div>${[0, 25, 50, 75, 100].map((tick) => `<span style="inset-inline-start:${tick}%">${numberText(tick)}%</span>`).join("")}</div></div>` : ""}
+  </figure>`;
 }

@@ -9,8 +9,7 @@ const readings = [
 ];
 
 function readingView(frame) {
-  return figure(frame.map, local(frame.date) + " · " +
-    t("Yellow outline marks sample plot P-0456", "হলুদ সীমানা নমুনা প্লট P-0456 দেখায়"))
+  return figure(frame.map, frame.phase ? local(frame.date) + " · " + local(frame.phase) : local(frame.date))
     + facts([[t("Greenness (NDVI)", "সবুজত্ব (NDVI)"), frame.ndvi],
       [t("Radar backscatter (VH)", "রাডার ব্যাকস্ক্যাটার (VH)"), frame.radar]]);
 }
