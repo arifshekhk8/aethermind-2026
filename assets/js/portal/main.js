@@ -17,26 +17,31 @@ const inLanguage = (text) => text[currentLanguage()];
 function render(focusSelector = "") {
   const { screen, group } = active;
   const heading = inLanguage(screen.heading || screen.name);
+  const primaryScreen = group.screens[0];
+  const backRoute = screen.back || primaryScreen.route;
+  const backScreen = routes.get(backRoute).screen;
   document.documentElement.lang = currentLanguage();
   document.title = `${heading} | TerraProof AI`;
   skip.textContent = t("Skip to content", "মূল বিষয়বস্তুতে যান");
   app.innerHTML = `<p class="demo-banner on-dark"><strong>${t("Round 1 mockup.", "প্রথম পর্বের মকআপ।")}</strong>
-    ${t("Illustrative records and simulated outcomes.", "উদাহরণ রেকর্ড ও সিমুলেটেড ফল।")}</p>
+    ${t("Sample records and outcomes.", "নমুনা রেকর্ড ও ফলাফল।")}</p>
     <div class="app-layout workspace${group.sms ? " sms-workspace" : ""}">
       <aside class="sidebar on-dark" id="workspace-nav">
         <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>TerraProof</a>
-        <div class="sidebar-group">${select(t("Switch demo role", "ডেমো রোল বদলান"), "role",
-          groups.map((item) => [item.screens[0].route, inLanguage(item.name)]), group.screens[0].route)}</div>
-        <div class="sidebar-group"><small>${inLanguage(group.name)}</small>
+        <div class="sidebar-group sidebar-work"><p>${inLanguage(group.name)}</p>
           <nav aria-label="${t("Workspace navigation", "ওয়ার্কস্পেস নেভিগেশন")}">
             ${group.screens.map((item) => `<a href="${path(item.route)}"${item === screen ? ' aria-current="page"' : ""}>${inLanguage(item.name)}</a>`).join("")}
           </nav></div>
-        <div class="sidebar-group sidebar-end"><nav aria-label="${t("Public pages", "সবার পেজ")}">
-          <a href="./index.html">${t("Home", "হোম")}</a><a href="./signin.html">${t("Demo roles", "ডেমো রোল")}</a>
+        <div class="sidebar-group sidebar-end">${select(t("Switch demo role", "ডেমো পোর্টাল বদলান"), "role",
+          groups.map((item) => [item.screens[0].route, inLanguage(item.name)]), primaryScreen.route)}
+          <nav aria-label="${t("Public pages", "সবার পেজ")}">
+          <a href="./index.html">${t("Public website", "মূল ওয়েবসাইট")}</a><a href="./signin.html">${t("Demo login", "ডেমো লগইন")}</a>
         </nav></div>
       </aside>
       <div class="app-main">
-        <header class="portal-header"><div><p>${inLanguage(group.name)}</p><h1 id="workspace-title" tabindex="-1">${heading}</h1></div>
+        <header class="portal-header"><div class="portal-heading">
+          ${screen !== primaryScreen ? `<a class="portal-back" href="${path(backRoute)}"><span aria-hidden="true">‹</span> ${inLanguage(backScreen.name)}</a>` : ""}
+          <p>${inLanguage(group.name)}</p><h1 id="workspace-title" tabindex="-1">${heading}</h1></div>
           <div class="toolbar">
             <button type="button" class="button utility mobile-menu" data-action="menu" aria-controls="workspace-nav" aria-expanded="false">${t("Menu", "মেনু")}</button>
             <button type="button" class="button utility" data-action="guide" aria-haspopup="dialog" aria-controls="demo-guide">${t("Demo guide", "ডেমোর ধাপ")}</button>
@@ -109,7 +114,7 @@ function handleAction(button) {
       const expanded = button.getAttribute("aria-expanded") === "true";
       app.querySelector(".sidebar").toggleAttribute("data-open", !expanded);
       button.setAttribute("aria-expanded", String(!expanded));
-      if (!expanded) app.querySelector(".sidebar select").focus();
+      if (!expanded) app.querySelector('.sidebar [aria-current="page"]').focus();
       break;
     }
     case "guide":

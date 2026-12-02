@@ -21,7 +21,8 @@ export const link = (route, label, classes = "") =>
   `<a class="${classes}" href="${path(route)}">${escape(label)}</a>`;
 export const button = (label, action, value = "", classes = "") =>
   `<button type="button" class="button ${classes}" data-action="${action}" data-value="${escape(value)}">${escape(label)}</button>`;
-export const next = (route, en, bn) => link(route, t(en, bn), "button");
+export const next = (route, en, bn, secondary = false) =>
+  link(route, t(en, bn), secondary ? "button button--secondary" : "button");
 export const card = (label, body, extra = "") =>
   `<section class="card portal-card ${extra}"><h2>${escape(label)}</h2>${body}</section>`;
 export const p = (en, bn) => `<p>${escape(t(en, bn))}</p>`;
@@ -58,12 +59,12 @@ export function table(label, headers, rows) {
     </table></div>`;
 }
 
-export function searchable(label, headers, rows, options = []) {
+export function searchable(label, headers, rows, options = [], filterLabel = t("Filter by status", "অবস্থা অনুযায়ী দেখুন")) {
   return `<div data-searchable>
     <div class="filters">
       <label>${t("Search records", "রেকর্ড খুঁজুন")}<input class="form-control" type="search" data-search></label>
-      ${options.length ? `<label>${t("Filter by status", "অবস্থা অনুযায়ী দেখুন")}<select class="form-control" data-filter>
-        <option value="">${t("All statuses", "সব অবস্থা")}</option>
+      ${options.length ? `<label>${escape(filterLabel)}<select class="form-control" data-filter>
+        <option value="">${t("Show all", "সব দেখুন")}</option>
         ${options.map(([value, label]) => `<option value="${value}">${escape(label)}</option>`).join("")}
       </select></label>` : ""}
     </div>
