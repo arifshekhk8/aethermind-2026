@@ -2,7 +2,7 @@
 
 **Satellite-verified farm credit evidence for Bangladesh's sharecroppers.**
 
-TerraProof helps bank and MFI loan officers check a farmer's plot from free satellite data, so tenant farmers without land deeds can get formal farm loans. When the model is unsure, the officer is asked for the cheapest extra proof instead of a guess.
+TerraProof helps bank and MFI loan officers check a farmer's plot from free satellite data, so lending to tenant farmers without land deeds becomes practical. When the model is unsure, the officer is asked for the cheapest extra proof instead of a guess.
 
 > Entry for **Aethermind 2026: The National Innovation Challenge** (BRAC University Computer Club)
 > **Category:** 2.1 Agriculture (Agro / Agritech) · **UN SDG target:** 2.3 (indicator 2.3.2)
@@ -18,7 +18,7 @@ TerraProof helps bank and MFI loan officers check a farmer's plot from free sate
 
 ## The problem
 
-- About **43% of farmers in Bangladesh are sharecroppers** who farm land they do not own ([IFPRI, 2024](https://bangladesh.ifpri.info/2024/12/too-many-landless-6-large-farmers-command-one-fourth-of-total-land/)). Banks lend mainly against land deeds, so these farmers are left out of formal credit.
+- About **43% of farmers in Bangladesh are sharecroppers** who farm land they do not own ([IFPRI, 2024](https://bangladesh.ifpri.info/2024/12/too-many-landless-6-large-farmers-command-one-fourth-of-total-land/)). Bangladesh Bank rules let banks lend to tenant and landless farmers through simplified individual or group arrangements. In practice, banks still lend mainly against land documents, because proving who cultivates a plot is slow and costly.
 - Instead they borrow from MFIs at around 24% a year, or take advances from traders (dadon) and moneylenders at up to 10% a month.
 - At the same time, Bangladesh Bank has set a record **Tk 60,000 crore** farm-loan target for FY2026-27, with refinance funds that cap farmer interest at 7–8% ([TBS](https://www.tbsnews.net/economy/banking/bangladesh-bank-sets-tk60000cr-farm-loan-target-fy27-1517171)). By September 2026 banks had disbursed **only 18%** of it ([The Daily Star](https://www.thedailystar.net/business/economy/news/agri-machinery-irrigation-receive-less-1-farm-credit-4325631)).
 - Banks cannot cheaply check **who actually farms a plot, how well it produces, and how risky the season is**. Field visits are slow and costly. As Pubali Bank's managing director put it, *"Banks must distinguish genuine farmers from sharecroppers and identify borrowers properly"* ([bdnews24, Oct 2026](https://bdnews24.com/business/j4j32jupsr)).
