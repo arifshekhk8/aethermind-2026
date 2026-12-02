@@ -25,24 +25,28 @@ TerraProof helps bank and MFI loan officers check a farmer's plot from free sate
 
 ## What TerraProof does
 
-1. The loan officer registers the farmer, records the landowner's confirmation, and marks the plot on a map.
-2. TerraProof builds the plot's three-year history from **Sentinel-2 (optical)** and **Sentinel-1 (radar)** satellite data.
-3. It reports **crop evidence**: whether the plot is cultivated, which seasons (Boro / Aman), transplant and harvest timing, a productivity band, and flood exposure. Each result comes with a calibrated confidence.
-4. If the evidence is uncertain (small plot, mixed pixels, clouds, radar and optical disagree), it **asks for the cheapest extra evidence** that resolves the doubt: a geotagged photo, a landowner call, or, as a last resort, a field visit.
-5. It drafts a **repayment plan with instalments after harvest**, with the reasons in plain Bangla. The officer and supervisor make the decision.
-6. While the loan is active, it **watches the plot and alerts the bank** to floods or crop stress, so the loan can be rescheduled before it goes bad.
+1. The loan officer registers the farmer, records the landowner's confirmation, marks the plot on a map, and records the tenancy terms (the tenant's share of the harvest and the costs they pay).
+2. TerraProof checks that **no other application has claimed or financed the same plot** for that season. An overlap goes to the officer for review, since joint cultivation can be legitimate.
+3. It builds the plot's three-year history from **Sentinel-2 (optical)** and **Sentinel-1 (radar)** satellite data.
+4. It reports **crop evidence**: whether the plot is cultivated, which seasons (Boro / Aman), transplant and harvest timing, a productivity band, and flood exposure. Each result comes with a calibrated confidence.
+5. If the evidence is uncertain (small plot, mixed pixels, clouds, radar and optical disagree), it **asks for the cheapest extra evidence** that resolves the doubt: a geotagged photo, a landowner call, or, as a last resort, a field visit. Cases close to the planting window get priority.
+6. It drafts a **repayment plan with instalments after harvest**, based on the **tenant's share of the harvest** rather than the whole field, with low, expected and high harvest cases and the reasons in plain Bangla. The officer and supervisor make the decision.
+7. While the loan is active, it **watches the plot and alerts the bank** to floods or crop stress, and shows **how much outstanding loan money lies inside a flooded area**, so loans can be rescheduled before they go bad.
 
 ```mermaid
 flowchart TD
-    A["Farmer application + landowner confirmation"] --> B["Officer marks the plot on a map"]
-    B --> C["3-year Sentinel-1 / Sentinel-2 history of the plot"]
+    A["Farmer application + landowner confirmation"] --> B["Officer marks the plot and records the tenant's share"]
+    B --> B2{"Plot already claimed this season?"}
+    B2 -- "Yes" --> B3["Officer reviews the overlap"]
+    B3 --> C
+    B2 -- "No" --> C["3-year Sentinel-1 / Sentinel-2 history of the plot"]
     C --> D["Crop evidence: cultivated? Boro / Aman seasons, dates, productivity, flood exposure"]
     D --> E{"Confident enough?"}
     E -- "No" --> F["Request the cheapest extra evidence: photo, landowner call, field visit"]
     F --> D
-    E -- "Yes" --> G["Repayment plan aligned to harvest + reasons in Bangla"]
+    E -- "Yes" --> G["Repayment plan from the tenant's share, aligned to harvest, with reasons in Bangla"]
     G --> H["Supervisor approves or rejects"]
-    H --> I["In-season monitoring and flood alerts"]
+    H --> I["In-season monitoring, flood alerts and flood exposure"]
 ```
 
 TerraProof does not make credit decisions, does not establish land rights, and does not identify people from satellite images. It gives loan officers evidence and a recommendation.
@@ -87,10 +91,11 @@ flowchart LR
 | Plot time series | Clean history for each plot polygon | Sentinel-1 + Sentinel-2 aggregated over the plot, cloud masking, 10-day composites |
 | Season detection | Cultivated or fallow; Boro and Aman seasons; transplant and harvest dates | Temporal CNN on fused radar + optical series; Random Forest / LightGBM baselines |
 | Calibrated uncertainty | How far to trust each result | Temperature scaling, conformal prediction sets, error-risk model using plot size, edge pixels, cloud gaps and radar/optical disagreement |
-| Evidence policy | Which extra proof to ask for, if any | Ranks evidence types by expected reduction in error per taka of cost |
+| Evidence policy | Which extra proof to ask for, if any | Ranks evidence types by expected reduction in error per taka of cost, with extra priority near the planting deadline |
+| Overlapping-claim check | Flag a plot already claimed or financed for the same season | Polygon and season overlap rules in PostGIS; a flag for review, not a fraud verdict |
 | Productivity band | Low / medium / high yield and an income estimate | Plot greenness compared with neighbouring plots, calibrated to BBS district yields |
-| Flood and crop-stress alerts | Early warning during the loan | Sentinel-1 water detection + drop in greenness against the plot's normal curve |
-| Repayment plan | Suggested amount and instalments after harvest | Transparent scorecard with reasons; the officer decides |
+| Flood and crop-stress alerts | Early warning during the loan, and the outstanding balance inside a flooded area | Sentinel-1 water detection + drop in greenness against the plot's normal curve; exposure summed over financed plots in the flood footprint |
+| Repayment plan | Suggested amount and instalments after harvest | Tenant income = area × yield band × price × tenant share − tenant costs, with low / expected / high cases; transparent scorecard with reasons; the officer decides |
 
 **Evaluation:** whole districts are held out for testing, and plots reported by the farmers we interviewed form a separate test set. We report results by plot size, plus a model card with limitations.
 
