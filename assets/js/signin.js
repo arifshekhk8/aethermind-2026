@@ -5,8 +5,8 @@ let submitted = false;
 function showFeedback() {
   if (!submitted) return;
   signinFeedback.textContent = document.documentElement.lang === "bn"
-    ? "ডেমো সাইন ইন সম্পন্ন। নিচ থেকে একটি রোল বাছুন।"
-    : "Demo sign-in complete. Choose a role below to open its workspace.";
+    ? "ফর্মের ডেমো সম্পন্ন হয়েছে। চালিয়ে যেতে একটি পোর্টাল খুলুন।"
+    : "Form demo complete. Open a workspace to continue.";
 }
 
 signinForm.addEventListener("submit", (event) => {
