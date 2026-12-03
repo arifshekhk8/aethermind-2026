@@ -215,6 +215,7 @@ The core is the plot evidence page and the repayment plan. If time runs short, p
 |---|---|---|
 | Md Arif Shekh | Machine learning and satellite data | [@arifshekhk8](https://github.com/arifshekhk8) |
 | Md. Meherab Hossain Talukder | Backend, frontend and deployment | [@meherabmehu](https://github.com/meherabmehu) |
+| Irin Khatun | Field research: farmer and landowner interviews, test plots, Bangla text | — |
 
 BRAC University
 
