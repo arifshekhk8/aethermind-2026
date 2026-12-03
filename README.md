@@ -154,8 +154,10 @@ These are estimates; prices will be checked with bank and MFI officers. The serv
 
 - **Customers:** banks' agricultural lending teams (every scheduled bank has a Bangladesh Bank farm-loan target), microfinance institutions, crop insurers.
 - **Pricing (to be validated):** about Tk 150–200 per plot assessment, plus Tk 10–15 per active loan per month for monitoring.
+- **Unit cost (estimate):** about Tk 20–35 per assessment for satellite data, computing, SMS and support, which leaves a margin above 80% at Tk 175. The bank avoids at least one field visit, which we estimate at Tk 500–1,000 and will check with bank officers.
 - **Value:** fewer field visits, faster approvals, early warning on flood-hit loans, and a new group of borrowers banks can reach.
-- **First step:** a pilot with one bank or MFI branch for the Boro 2027 season.
+- **First step:** a pilot with one bank branch or MFI, for example BRAC's tenant-farmer programme, for the Boro 2027 season.
+- **Scale:** Sentinel-1 and Sentinel-2 cover every district every few days at no cost, so adding a district needs local crop calendars and test plots, not new hardware.
 
 ## Impact (SDG 2.3)
 
