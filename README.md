@@ -131,6 +131,25 @@ flowchart LR
 - **Machine learning:** PyTorch, LightGBM, scikit-learn, MAPIE, SHAP, ONNX Runtime
 - **Hosting:** Vercel (frontend), a container host for the API and worker, managed PostgreSQL
 
+## Market and alternatives
+
+| Level | Estimate per year | How it is calculated |
+|---|---|---|
+| Total market | about Tk 127 crore | About 7.3 million farm households rent or sharecrop land (43% of 16.9 million farm holdings in the [2019 Agriculture Census](https://microdata.fao.org/index.php/catalog/2821)) × Tk 175 per plot assessment |
+| Serviceable market | about Tk 20 crore | Households that already take a farm loan in a year (10.6% of marginal farmers in HIES 2022, [IFPRI](http://bangladesh.ifpri.info/files/2024/11/IFPRI_Food-Security-in-Bangladesh_Report_November-2024.pdf)): about 0.77 million × Tk 175, plus monitoring at Tk 12 a month for 7 months |
+| Target by year 3 | about Tk 2 crore | 80,000 assessed loans a year through 3 partner banks or MFIs, about 10% of the serviceable market |
+
+These are estimates; prices will be checked with bank and MFI officers. The serviceable market grows as banks lend more of their Tk 60,000 crore target to tenant farmers.
+
+| Alternative | What it does | What is missing |
+|---|---|---|
+| Field visit and land deed (current practice) | The officer visits the plot and checks documents | Slow and costly for small loans; leaves out tenants without deeds |
+| MFI group loans | Group guarantee, weekly or monthly instalments | Around 24% a year; instalments are not tied to the harvest |
+| BRAC tenant-farmer programme (BCUP) | Loans to about 291,000 tenant farmers, 80% of them women, in 46 districts ([BRAC / 3ie](http://3ieimpact.org/sites/default/files/2019-02/impact_assessment_of_credit_programme_for_the_tenant_farmers_in_bangladesh.pdf)) | Confirms cultivation through loan officers and group meetings; a possible first partner rather than a rival |
+| Satellite crop analytics (BDCrops, Farmonaut) | Crop monitoring from satellite images | Not a loan workflow: no tenant share, evidence requests or repayment plan |
+| iFarmer | Farm finance through its own platform | Its own lending channel, not a tool for bank and MFI officers |
+| ICICI Bank, India | Uses satellite data in farm credit checks, taking a few days instead of up to 15 ([ICICI Bank, 2020](https://www.icicibank.com/about-us/article/news-icici-bank-introduces-use-of-satellite-data-to-power-credit-assessment-of-farmers-20202508150716236)) | Shows that banks use this approach; not available in Bangladesh |
+
 ## Business model
 
 - **Customers:** banks' agricultural lending teams (every scheduled bank has a Bangladesh Bank farm-loan target), microfinance institutions, crop insurers.
