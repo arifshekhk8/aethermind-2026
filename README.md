@@ -122,6 +122,7 @@ flowchart LR
 | [Fields of The World](https://source.coop/ftw/global-data-2e) | Optional field boundary suggestions | Open |
 | [geoBoundaries](https://www.geoboundaries.org/) | District and upazila boundaries | CC BY 3.0 IGO |
 | Our farmer interviews | Test set of real plots (anonymised, consent taken) | Not published |
+| Synthetic farmer records (made by us) | Testing the pipeline and the demo. Every row is labelled synthetic and is never reported as a field result | Ours |
 
 ## Tech stack (planned)
 
@@ -227,7 +228,7 @@ Rule 7.2 of the competition asks every team to list here all AI tools used to wr
 
 | Tool | Used for |
 |---|---|
-| Claude (Anthropic), through Claude Code | Research support, planning, documentation drafts, code review and small frontend fixes |
+| Claude (Anthropic), through Claude Code | Research support, planning, documentation drafts, code review, small frontend fixes and a labelled synthetic test dataset |
 | Codex (OpenAI) | Preliminary frontend code, illustrative records, chart and map assets, and browser checks |
 
 **External APIs and data services:** the preliminary frontend uses bundled fixed sample records and map assets. The planned services are listed under Data sources.
