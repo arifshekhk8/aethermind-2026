@@ -188,8 +188,26 @@ Backend, ML and full frontend folders are added during the build window (11–20
 | Date (2026) | Milestone |
 |---|---|
 | 5 Dec | Round 1 submission: deck, video, this repository, static mockup |
+| 9 Dec | Round 1 results |
 | 11–20 Dec | Build window: backend, data pipeline, models and full app, with commits every day |
 | 21 Dec | Demo Day at BRAC University (code freeze at 2:00 PM) |
+
+## 10-day build plan (11–20 December)
+
+| Day | Machine learning and satellite data | Platform and frontend |
+|---|---|---|
+| 11 | Sampling design; Sentinel-1 and Sentinel-2 series extraction | Repository layout, FastAPI skeleton, PostGIS, sign-in; frontend shell |
+| 12 | Training samples and labels from rice-season maps and crop calendars | Farmer, consent and plot APIs with tenancy terms; claim check; plot drawing map |
+| 13 | Random Forest and LightGBM baselines; temporal CNN; district hold-out tests | Satellite series cache and job queue; application flow end to end |
+| 14 | Calibration, conformal sets, plot error-risk model | Plot evidence page with timeline chart; model inference in the worker |
+| 15 | Evidence policy, tested against simpler review rules | Evidence requests; photo upload with a location check |
+| 16 | Productivity band; Sentinel-1 flood detection | Repayment scenarios from the tenant's share, with reasons in Bangla; supervisor queue |
+| 17 | Test on the plots of farmers we interviewed; fairness check | Portfolio map, flood alerts and exposure; daily monitoring job |
+| 18 | Model card and metrics | Demo data, end-to-end tests, staging deployment |
+| 19 | Fix model issues; flood replay data | Production deployment and offline fallback; README update |
+| 20 | Rehearsal and final commits | Rehearsal and final commits |
+
+The core is the plot evidence page and the repayment plan. If time runs short, portfolio monitoring is cut back first. Every member commits every day from their own account.
 
 ## Team
 
