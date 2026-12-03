@@ -26,8 +26,9 @@ TerraProof helps bank and MFI loan officers check a farmer's plot from free sate
 ## The problem
 
 - About **43% of farmers in Bangladesh are sharecroppers** who farm land they do not own ([IFPRI, 2024](https://bangladesh.ifpri.info/2024/12/too-many-landless-6-large-farmers-command-one-fourth-of-total-land/)). Bangladesh Bank rules let banks lend to tenant and landless farmers through simplified individual or group arrangements. In practice, banks still lend mainly against land documents, because proving who cultivates a plot is slow and costly.
-- Instead they borrow from MFIs at around 24% a year, or take advances from traders (dadon) and moneylenders at up to 10% a month.
+- So farm households borrow elsewhere. NGOs and MFIs make up 76.5% of the farm loan sources they report, and banks 9.3% ([IFPRI analysis of HIES 2022, in The Daily Star](https://www.thedailystar.net/supplements/food-finances/news/the-next-harvest-financing-bangladesh-seed-shelf-4283756)). MFI loans cost around 24% a year; advances from traders (dadon) and moneylenders can cost up to 10% a month.
 - At the same time, Bangladesh Bank has set a record **Tk 60,000 crore** farm-loan target for FY2026-27, with refinance funds that cap farmer interest at 7–8% ([TBS](https://www.tbsnews.net/economy/banking/bangladesh-bank-sets-tk60000cr-farm-loan-target-fy27-1517171)). By September 2026 banks had disbursed **only 18%** of it ([The Daily Star](https://www.thedailystar.net/business/economy/news/agri-machinery-irrigation-receive-less-1-farm-credit-4325631)).
+- The loans banks already hold are going bad: **42% of outstanding farm loans were overdue** at the end of August 2026, up from 29% in June ([Dhaka Tribune](https://www.dhakatribune.com/business/banks/422812/agri-rural-credit-targets-raised-but)).
 - Banks cannot cheaply check **who actually farms a plot, how well it produces, and how risky the season is**. Field visits are slow and costly. As Pubali Bank's managing director put it, *"Banks must distinguish genuine farmers from sharecroppers and identify borrowers properly"* ([bdnews24, Oct 2026](https://bdnews24.com/business/j4j32jupsr)).
 
 ## What TerraProof does
