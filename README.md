@@ -14,6 +14,13 @@ TerraProof helps bank and MFI loan officers check a farmer's plot from free sate
 | Live mockup | [TerraProof AI on Vercel](https://terraproof-aethermind-2026.vercel.app/) |
 | Current phase | Round 1: static frontend mockup and documentation only |
 
+## Try the mockup
+
+- Open the [live mockup](https://terraproof-aethermind-2026.vercel.app/) and choose **Explore Demo**. The demo guide follows one sample loan, TP-0271, from the application to the supervisor's decision, a flood alert and the audit log.
+- Any of the seven roles can be opened directly from the [sign-in page](https://terraproof-aethermind-2026.vercel.app/signin.html).
+- To run it locally, start `python3 -m http.server 8000` in the repository folder and open `http://localhost:8000/`. All screen links are in [docs/frontend-routes.md](docs/frontend-routes.md).
+- Every record, map and AI result in the mockup is a fixed sample.
+
 ---
 
 ## The problem
