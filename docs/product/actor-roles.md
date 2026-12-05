@@ -1,6 +1,6 @@
 # Actor responsibilities and planned permissions
 
-[Project README](../../README.md) · [Production route directory](../../README.md#live-route-directory)
+[Project README](../../README.md) · [Production route directory](../frontend-routes.md#production-routes)
 
 ## Actor interaction map
 

@@ -1,6 +1,6 @@
 # Judge walkthrough
 
-[Live prototype](https://terraproof-aethermind-2026.vercel.app/) · [Actor workspaces](../../README.md#live-demo--actor-workspaces) · [All 23 routes](../../README.md#live-route-directory) · [Visual walkthrough](visual-walkthrough.md)
+[Live prototype](https://terraproof-aethermind-2026.vercel.app/) · [Actor workspaces](../../README.md#live-demo) · [All 23 routes](../frontend-routes.md#production-routes) · [Visual walkthrough](visual-walkthrough.md)
 
 Use the same browser tab to preserve the sample story. Open the **Demo guide** from the workspace header for role shortcuts. No account is required. Rahima Begum’s illustrative case is **TP-0271**, plot **P-0456**, **0.27 ha** in Kagapasha, Baniachong, Habiganj. The stated tenant share is **half the harvest** and the requested principal is **Tk 20,000**.
 

@@ -1,6 +1,6 @@
 # Visual walkthrough
 
-[Judge walkthrough](demo-guide.md) · [All live routes](../../README.md#live-route-directory)
+[Judge walkthrough](demo-guide.md) · [All live routes](../frontend-routes.md#production-routes)
 
 Screenshots show public illustrative records in Microsoft Edge. The Supervisor screenshot was refreshed from the packaged source to show the fixed 8% schedule. The others were captured from signed-out production. Mobile Farmer displays the Bangla workspace at 390 px. The other screenshots use the 1440 px desktop viewport.
 

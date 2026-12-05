@@ -7,7 +7,7 @@ Use the organizer’s official submission instructions. Do not treat the registr
 | Required artifact | Link or state on 5 December 2026 |
 | --- | --- |
 | Public GitHub repository | [Official project](https://github.com/arifshekhk8/aethermind-2026) · **Blocked.** It is private, with an anonymous HTTP 404. Its creation date qualifies. |
-| Public frontend | [TerraProof AI on Vercel](https://terraproof-aethermind-2026.vercel.app/) · **Verified.** All [23 routes](../../README.md#live-route-directory) rendered signed out. |
+| Public frontend | [TerraProof AI on Vercel](https://terraproof-aethermind-2026.vercel.app/) · **Verified.** All [23 routes](../frontend-routes.md#production-routes) rendered signed out. |
 | Lean Canvas or pitch deck | **Pending public verification.** The organizer requires a Google Drive PDF with at most seven pages/slides and anyone-with-link viewing. A confirmed public URL was unavailable. |
 | Pitch video | **Pending public verification.** The organizer requires a public or unlisted YouTube pitch of at most three minutes. The reviewed Final Verified and Official Submission MP4 exports run 179.50 seconds. The final YouTube upload and its public access remain unverified. |
 

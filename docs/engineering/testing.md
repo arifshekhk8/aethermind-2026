@@ -16,4 +16,4 @@ Verify a release by comparing the files served by the production alias with the 
 
 The earlier `b9f005e` production baseline passed the same matrix and showed pre-interest repayment examples. Browser and document verification utilities run outside this repository. Cross-browser comparison, assistive-technology user testing, security testing and model evaluation remain outside this preliminary check.
 
-To reproduce the main behavior, preview `dist/` as described in [local development](local-development.md), visit each [route](../../README.md#live-route-directory), switch both languages, resize to the listed widths and run the [case walkthrough](../product/demo-guide.md).
+To reproduce the main behavior, preview `dist/` as described in [local development](local-development.md), visit each [route](../frontend-routes.md#production-routes), switch both languages, resize to the listed widths and run the [case walkthrough](../product/demo-guide.md).
