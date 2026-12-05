@@ -2,7 +2,7 @@
 
 [Judge walkthrough](demo-guide.md) · [All live routes](../../README.md#live-route-directory)
 
-Screenshots were captured from the signed-out production site using Microsoft Edge. They show public illustrative records and example values. Mobile Farmer displays the Bangla workspace at 390 px. The other screenshots use the 1440 px desktop viewport.
+Screenshots show public illustrative records in Microsoft Edge. The Supervisor screenshot was refreshed from the packaged source to show the fixed 8% schedule. The others were captured from signed-out production. Mobile Farmer displays the Bangla workspace at 390 px. The other screenshots use the 1440 px desktop viewport.
 
 ## Public landing
 

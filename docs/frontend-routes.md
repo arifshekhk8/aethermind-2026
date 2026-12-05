@@ -1,6 +1,6 @@
 # Local frontend routes
 
-[Production route directory](../README.md#live-route-directory) · [Local development](engineering/local-development.md) · [Judge walkthrough](product/demo-guide.md)
+[Live actor workspaces](../README.md#live-demo--actor-workspaces) · [All 23 production routes](../README.md#live-route-directory) · [Local development](engineering/local-development.md) · [Judge walkthrough](product/demo-guide.md)
 
 The 21 workspace links share the static portal shell. The browser uses the fragment to render the selected screen. Open these local paths with the static preview running.
 
@@ -15,4 +15,4 @@ The 21 workspace links share the static portal shell. The browser uses the fragm
 | Portfolio and risk manager | [Overview and map](../portal.html#/portfolio/overview), [flood alerts and replay](../portal.html#/portfolio/floods), [exposure](../portal.html#/portfolio/exposure), [lending targets](../portal.html#/portfolio/targets), [analytics](../portal.html#/portfolio/analytics) |
 | Admin | [Dashboard](../portal.html#/admin/dashboard), [users and roles](../portal.html#/admin/users), [model monitoring](../portal.html#/admin/models), [audit logs](../portal.html#/admin/audit) |
 
-To review rollouts and differences between local and production, see [deployment](architecture/deployment.md) and [testing](engineering/testing.md).
+For the public deployment process and checks, see [deployment](architecture/deployment.md) and [testing](engineering/testing.md).

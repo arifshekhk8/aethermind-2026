@@ -8,15 +8,35 @@
 
 **Development status — Preliminary Round · Interactive Frontend Prototype.** The bilingual site uses fixed sample records, bundled maps and simulated decisions. The proposed satellite, AI, storage and lending services are design documentation.
 
+## Live Demo — Actor Workspaces
+
+**All seven actor workspaces are publicly accessible without authentication. No username or password is required to explore the preliminary prototype.**
+
+| Actor or interface | Primary responsibility | Direct Vercel URL | Access | Public demo input |
+| --- | --- | --- | --- | --- |
+| Public Website | Project overview, plot timeline and demo entry | <https://terraproof-aethermind-2026.vercel.app/> | Public | — |
+| Demo Login | Simulated sign-in form and workspace shortcuts | <https://terraproof-aethermind-2026.vercel.app/signin.html> | Public | — |
+| Farmer Portal | View application status, instalments and alerts | <https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status> | Public | — |
+| Landowner Portal | Review and confirm the sample tenancy | <https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm> | Public | Confirmation only · **246810** or **২৪৬৮১০** |
+| Loan Officer Portal | Record sample applications, review evidence and compare repayment | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard> | Public | — |
+| Field Verifier Portal | Review EV-014 and record a sample finding | <https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/tasks> | Public | — |
+| Supervisor Portal | Review a case and record an illustrative decision | <https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/queue> | Public | — |
+| Portfolio and Risk Manager Portal | Review district balances and replay flood exposure | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/overview> | Public | — |
+| Admin Portal | Review sample staff roles, model cards and audit events | <https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/dashboard> | Public | — |
+
+**246810 / ২৪৬৮১০** is a fictional code for the Landowner confirmation form. The role selector opens the corresponding demo view. The optional sign-in form accepts fictional inputs for demonstration.
+
+Choose **Explore Demo** and stay in the same tab. Follow **Rahima Begum**, application **TP-0271**, plot **P-0456** in **Habiganj**, with a **0.27 ha** plot, **50%** tenant harvest share and **Tk 20,000** principal. The [judge walkthrough](docs/product/demo-guide.md) covers field task **EV-014**, the [fixed 8% sample scenarios](docs/product/demo-guide.md#illustrative-repayment) and all three supervisor outcomes.
+
 ## Contents
 
 | Start here | Engineering | Submission |
 | --- | --- | --- |
 | [Overview](#overview) | [Current frontend](#current-frontend) | [Market and business model](#market-and-business-model) |
-| [Demo access](#demo-access) | [Proposed system](#proposed-final-round-system) | [SDG alignment](#sdg-alignment) |
+| [Live actor workspaces](#live-demo--actor-workspaces) | [Proposed system](#proposed-final-round-system) | [SDG alignment](#sdg-alignment) |
 | [Live route directory](#live-route-directory) | [AI and data](#ai-and-data) | [Build roadmap](#proposed-build-roadmap) |
 | [Workflow](#workflow) | [Local development and QA](#local-development-and-qa) | [Competition compliance](#competition-compliance) |
-| [Documentation index](#documentation-index) | [Deployment](#deployment) | [Team and license](#team-and-license) |
+| [Documentation index](#documentation-index) · [Architecture index](docs/architecture/overview.md) | [Deployment](#deployment) | [Team and license](#team-and-license) |
 
 ## Overview
 
@@ -52,51 +72,35 @@ flowchart LR
 
 ![Plot evidence screen on the deployed TerraProof prototype](docs/assets/screenshots/loan-officer-evidence.webp)
 
-## Demo access
-
-No login credentials are required to explore the preliminary prototype. All seven actor workspaces are publicly accessible through direct demo links. The [demo login](https://terraproof-aethermind-2026.vercel.app/signin.html) demonstrates a form and role selection. Use fictional values only if you try the form. Role selection changes the view and carries no authentication or authorization guarantee.
-
-| Actor | Access method | Demo email or password | Public sample code | Direct workspace |
-| --- | --- | --- | --- | --- |
-| Farmer | Direct link | None | None | [Application status](https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status) |
-| Landowner | Direct link, then optionally submit tenancy confirmation | None | **246810** or **২৪৬৮১০**, for the confirmation form only | [Tenancy confirmation](https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm) |
-| Loan Officer | Direct link or demo selector | None | None | [Applications](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard) |
-| Field Verifier | Direct link or demo selector | None | None | [Assigned tasks](https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/tasks) |
-| Supervisor | Direct link or demo selector | None | None | [Review queue](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/queue) |
-| Portfolio & Risk Manager | Direct link or demo selector | None | None | [Portfolio overview](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/overview) |
-| Admin | Direct link or demo selector | None | None | [Administration](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/dashboard) |
-
-Start with **Explore Demo**, then use **Demo guide** in the same tab. The main sample follows Rahima Begum, application **TP-0271**, plot **P-0456** in Habiganj, a **0.27 ha** plot and a **half-harvest share**. The requested principal is **Tk 20,000**. The [walkthrough](docs/product/demo-guide.md) covers task EV-014, all three supervisor outcomes and how to start a clean session.
-
 ## Live route directory
 
 The two public pages and 21 actor screens open directly on the production domain. Each workspace uses a page-specific hash route. [Route implementation and local links](docs/frontend-routes.md)
 
 | Actor | Page | Purpose | Production URL | Access |
 | --- | --- | --- | --- | --- |
-| Public | Landing | Product overview, sample plot timeline and demo entry | [Open screen](https://terraproof-aethermind-2026.vercel.app/) | Public |
-| Public | Demo login | Sample form and seven workspace links | [Open screen](https://terraproof-aethermind-2026.vercel.app/signin.html) | Public |
-| Farmer | Status, payments and alerts | View the case, sample instalments and flood alert | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status) | Public |
-| Landowner | Tenancy confirmation | Review the tenancy and record a response | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm) | Public |
-| Loan Officer | Applications | Browse the Boro application register and deadlines | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard) | Public |
-| Loan Officer | New application | Record sample intake, consent, plot and tenancy terms | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/application) | Public |
-| Loan Officer | Plot evidence | Inspect observations and compare evidence cases | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/evidence) | Public |
-| Loan Officer | Repayment scenarios | Compare three prewritten harvest scenarios | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/repayment) | Public |
-| Loan Officer | Evidence tasks | Review evidence assignments and follow-up | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/tasks) | Public |
-| Field Verifier | Assigned tasks | Identify the priority visit and deadline | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/tasks) | Public |
-| Field Verifier | Verification report | Record a sample finding and attach the bundled reference image | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/report) | Public |
-| Supervisor | Review queue | Find cases by review status | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/queue) | Public |
-| Supervisor | Application details | Review evidence and instalment schedule | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/detail) | Public |
-| Supervisor | Credit decision | Record approval, decline or an evidence return | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/decision) | Public |
-| Portfolio & Risk Manager | Portfolio overview | Inspect district balances and a sample plot map | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/overview) | Public |
-| Portfolio & Risk Manager | Flood replay | Compare three fixed flood frames | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/floods) | Public |
-| Portfolio & Risk Manager | Flood exposure | Inspect sample affected loan balances | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/exposure) | Public |
-| Portfolio & Risk Manager | Lending targets | Compare illustrative targets and disbursement | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/targets) | Public |
-| Portfolio & Risk Manager | Analytics | Compare loan counts and evidence pathways | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/analytics) | Public |
-| Admin | Administration dashboard | Open model review, staff and audit work | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/dashboard) | Public |
-| Admin | Users and roles | Browse the roster and record the sample role change | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/users) | Public |
-| Admin | AI model monitoring | Review illustrative model cards and coverage | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/models) | Public |
-| Admin | Audit logs | Inspect sample and current-tab events | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/audit) | Public |
+| Public | Landing | Product overview, sample plot timeline and demo entry | <https://terraproof-aethermind-2026.vercel.app/> | Public |
+| Public | Demo login | Sample form and seven workspace links | <https://terraproof-aethermind-2026.vercel.app/signin.html> | Public |
+| Farmer | Status, payments and alerts | View the case, sample instalments and flood alert | <https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status> | Public |
+| Landowner | Tenancy confirmation | Review the tenancy and record a response | <https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm> | Public |
+| Loan Officer | Applications | Browse the Boro application register and deadlines | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard> | Public |
+| Loan Officer | New application | Record sample intake, consent, plot and tenancy terms | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/application> | Public |
+| Loan Officer | Plot evidence | Inspect observations and compare evidence cases | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/evidence> | Public |
+| Loan Officer | Repayment scenarios | Compare three prewritten harvest scenarios | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/repayment> | Public |
+| Loan Officer | Evidence tasks | Review evidence assignments and follow-up | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/tasks> | Public |
+| Field Verifier | Assigned tasks | Identify the priority visit and deadline | <https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/tasks> | Public |
+| Field Verifier | Verification report | Record a sample finding and attach the bundled reference image | <https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/report> | Public |
+| Supervisor | Review queue | Find cases by review status | <https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/queue> | Public |
+| Supervisor | Application details | Review evidence and instalment schedule | <https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/detail> | Public |
+| Supervisor | Credit decision | Record approval, decline or an evidence return | <https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/decision> | Public |
+| Portfolio & Risk Manager | Portfolio overview | Inspect district balances and a sample plot map | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/overview> | Public |
+| Portfolio & Risk Manager | Flood replay | Compare three fixed flood frames | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/floods> | Public |
+| Portfolio & Risk Manager | Flood exposure | Inspect sample affected loan balances | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/exposure> | Public |
+| Portfolio & Risk Manager | Lending targets | Compare illustrative targets and disbursement | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/targets> | Public |
+| Portfolio & Risk Manager | Analytics | Compare loan counts and evidence pathways | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/analytics> | Public |
+| Admin | Administration dashboard | Open model review, staff and audit work | <https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/dashboard> | Public |
+| Admin | Users and roles | Browse the roster and record the sample role change | <https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/users> | Public |
+| Admin | AI model monitoring | Review illustrative model cards and coverage | <https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/models> | Public |
+| Admin | Audit logs | Inspect sample and current-tab events | <https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/audit> | Public |
 
 ## Workflow
 
@@ -249,11 +253,11 @@ flowchart LR
     W --> M
 ```
 
-Production is on the existing [Vercel domain](https://terraproof-aethermind-2026.vercel.app/). The verified release used the CLI from a clean `main` checkout. [Release process and production comparison](docs/architecture/deployment.md)
+Production is on the existing [Vercel domain](https://terraproof-aethermind-2026.vercel.app/). The verified release used the CLI from a clean `main` checkout. [Release process and production verification](docs/architecture/deployment.md)
 
 ## Market and business model
 
-Banks and MFIs are the proposed buyers. Branch teams would operate the workflow. Tenant and small farmers are the intended beneficiaries. The planning model projects **about Tk 98 crore TAM**, **Tk 41 crore SAM** and an **illustrative Tk 2 crore year-three SOM** under stated volume and usage assumptions. [Market assumptions and alternatives](docs/research/market-research.md)
+Banks and MFIs are the proposed buyers. Branch teams would operate the workflow. Tenant and small farmers are the intended beneficiaries. The planning model projects **about Tk 97 crore TAM**, **Tk 41 crore SAM** and an **illustrative Tk 2 crore year-three SOM** under stated volume and usage assumptions. [Market assumptions and alternatives](docs/research/market-research.md)
 
 The proposed price is **Tk 150–200 per assessment** plus **Tk 10–15 per active loan per month** for monitoring. The proposed Boro 2027 pilot would evaluate verification effort, costs and willingness to pay at one bank or MFI branch. [Pricing, pilot and scaling](docs/research/business-model.md)
 
@@ -279,7 +283,7 @@ flowchart LR
 
 The Round 1 repository contains a static frontend, sample data and documentation. Future services and data structures are conceptual. The [official rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf) sets the Round 1 artifacts, build window, public repository and AI disclosure requirements. The [submission checklist](docs/competition/submission-checklist.md) tracks signed-out repository access and pitch artifacts.
 
-Claude through Claude Code and OpenAI Codex supported research, planning, code, documentation and QA. The frontend uses locally bundled Anek Bangla and no external runtime data API. Mermaid is used for documentation diagrams, Edge for previews and screenshots, Node.js for static packaging and Python for the local preview example. AI-assisted maps are identified in the interface. The [AI disclosure](docs/competition/ai-disclosure.md) records confirmed uses and pitch production details to verify. [Third-party notices](THIRD_PARTY_NOTICES.md) covers asset licensing and referenced resources.
+Claude through Claude Code and OpenAI Codex supported research, planning, frontend development and refinement, debugging, documentation and QA. The frontend uses locally bundled Anek Bangla and no external runtime data API. Mermaid is used for architecture diagrams, Edge for previews and screenshots, Node.js for static packaging and Python for the local preview example. The interface labels AI-assisted maps. The reviewed local pitch exports show labelled AI-generated scenes and FFmpeg encoding metadata. The visual-generation and narration tools still need confirmation. [AI disclosure](docs/competition/ai-disclosure.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Documentation index
 

@@ -15,6 +15,8 @@ TerraProof would sell assessments to agricultural lending teams and charge separ
 
 The figures are proposed assumptions and exclude programme costs, verification charges passed through to an institution, taxes and losses. An assessment is not a loan outcome, and gross contribution is not net profit.
 
+The [pitch market assumptions](market-research.md#working-scenario) use one Tk 175 assessment and seven months at Tk 12 per month, or Tk 259 per borrower per year. The resulting bank-only scenario is **Tk 97 crore TAM**, **Tk 41 crore SAM** and a proposed **Tk 2 crore year-three SOM**. Pilot pricing and eligible demand still need validation.
+
 ## Pilot
 
 Plan for **Boro 2027**, one willing bank or MFI branch and **100–300 applications**, subject to a signed pilot and consent arrangements. Compare review time, visit rates, verification cost, unresolved cases, audit completeness and the lender’s willingness to pay against its usual process. Use a predefined baseline, record refusals and keep human decisions independent of the experiment.

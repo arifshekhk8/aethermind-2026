@@ -10,15 +10,17 @@ IFPRI’s Bangladesh Integrated Household Survey analysis reported about 43% sha
 
 ## Working scenario
 
-The team Master Plan uses **3.78 million annual bank agricultural borrowers** as a planning input. The cited FY26 report supports the disbursement total, and its retrievable figures do not establish this exact count of unique, eligible borrowers. The preceding FY25 annual report gives roughly 3.82 million recipients of agricultural and rural credit as scale context. Keep the FY26 assumption provisional pending confirmation and institution-level deduplication. [Bangladesh Bank FY25 annual report](https://www.bb.org.bd/pub/annual/anreport/ar2024-2025.pdf#page=133)
+The pitch model uses **3,741,386 recipients of agricultural and rural credit in FY2023–24** as its historical bank-only base. Bangladesh Bank’s FY2024–25 policy reports on the preceding year. The figure covers a broader borrower population than TerraProof’s intended tenant-farmer market. Price, monitoring duration, eligibility and adoption are separate assumptions. [Bangladesh Bank agricultural and rural credit policy, PDF page 13](https://www.bb.org.bd/mediaroom/circulars/acd/aug292024acd01.pdf#page=13)
+
+The model assumes one **Tk 175** assessment and **seven months of monitoring at Tk 12 per month**, or **Tk 259 per borrower per year**.
 
 | Level | Working arithmetic | Annual amount | Main uncertainty |
 | --- | --- | --- | --- |
-| Bank-only TAM | 3.78 million annual borrowers × (Tk 175 assessment + Tk 12 × 7 monitoring months) | Tk 97.90 crore, about Tk 98 crore | Assumes one paid assessment and seven months of monitoring for every borrower in the baseline. |
-| SAM | 42% × Tk 97.90 crore | Tk 41.12 crore, about Tk 41 crore | The private-bank disbursement share is a proxy for reachable volume, not borrower share or confirmed adoption. [Bangladesh Bank September FY27](https://www.bb.org.bd/pub/monthly/agri_nonfarm/3%20publication%20september%202026.pdf#page=5) |
+| Bank-only TAM | 3,741,386 borrowers × Tk 259 = Tk 969,018,974 | Tk 96.90 crore, about Tk 97 crore | Assumes every borrower in the base buys the modelled services. |
+| SAM | 42% × Tk 969,018,974 | Tk 40.70 crore, about Tk 41 crore | Uses the private-bank share of Q1 FY2026–27 disbursements as a planning proxy for reach. Borrower mix and adoption still need validation. [Bangladesh Bank September FY27](https://www.bb.org.bd/pub/monthly/agri_nonfarm/3%20publication%20september%202026.pdf#page=5) |
 | Year-three SOM | 80,000 annual loans × Tk 259 | Tk 2.072 crore, about Tk 2 crore | Illustrative target across institutions requiring contracted distribution and operations capacity. No commitments are assumed. |
 
-The earlier README used a different, land-tenure-derived benchmark. This model follows the approved planning document's bank-only market perimeter and makes its usage assumptions visible. MFIs and adjacent segments are excluded from these totals. Counts, monitoring retention, pilot price and serviceable institutional coverage need validation before investment or procurement use.
+The estimates cover banks. MFIs and adjacent segments would need their own estimates. Confirm eligible borrower volumes, monitoring retention, pilot price and serviceable institutional coverage before using these estimates for investment or procurement.
 
 ## Alternatives and positioning
 
