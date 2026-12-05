@@ -122,9 +122,10 @@ function portfolioMapKey(scene) {
 }
 
 export function bars(label, rows, scale = "", percentageAxis = false) {
+  const barClass = (width) => `bar-width-${Math.max(0, Math.min(100, Math.round(Number(width) / 5) * 5))}`;
   return `<figure class="demo-bars${percentageAxis ? " demo-bars--percent" : ""}"><figcaption>${escape(label)}</figcaption>
     ${scale ? `<p class="bar-scale">${escape(scale)}</p>` : ""}
-    <ul>${rows.map(([name, width, value]) => `<li><span>${escape(name)}</span><span class="bar-track" aria-hidden="true"><span style="width:${width}%"></span></span><strong>${escape(numberText(value))}</strong></li>`).join("")}</ul>
-    ${percentageAxis ? `<div class="bars-axis" aria-hidden="true"><div>${[0, 25, 50, 75, 100].map((tick) => `<span style="inset-inline-start:${tick}%">${numberText(tick)}%</span>`).join("")}</div></div>` : ""}
+    <ul>${rows.map(([name, width, value]) => `<li><span>${escape(name)}</span><span class="bar-track" aria-hidden="true"><span class="${barClass(width)}"></span></span><strong>${escape(numberText(value))}</strong></li>`).join("")}</ul>
+    ${percentageAxis ? `<div class="bars-axis" aria-hidden="true"><div>${[0, 25, 50, 75, 100].map((tick) => `<span class="bar-axis-${tick}">${numberText(tick)}%</span>`).join("")}</div></div>` : ""}
   </figure>`;
 }

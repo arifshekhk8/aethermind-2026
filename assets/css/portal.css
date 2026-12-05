@@ -179,6 +179,27 @@
 .demo-bars li strong { text-align: end; font-variant-numeric: tabular-nums; }
 .bar-track { height: 0.6rem; background: #dbe5dc; border-radius: 0.4rem; overflow: hidden; }
 .bar-track span { display: block; height: 100%; background: var(--boro); }
+.bar-width-0 { width: 0%; }
+.bar-width-5 { width: 5%; }
+.bar-width-10 { width: 10%; }
+.bar-width-15 { width: 15%; }
+.bar-width-20 { width: 20%; }
+.bar-width-25 { width: 25%; }
+.bar-width-30 { width: 30%; }
+.bar-width-35 { width: 35%; }
+.bar-width-40 { width: 40%; }
+.bar-width-45 { width: 45%; }
+.bar-width-50 { width: 50%; }
+.bar-width-55 { width: 55%; }
+.bar-width-60 { width: 60%; }
+.bar-width-65 { width: 65%; }
+.bar-width-70 { width: 70%; }
+.bar-width-75 { width: 75%; }
+.bar-width-80 { width: 80%; }
+.bar-width-85 { width: 85%; }
+.bar-width-90 { width: 90%; }
+.bar-width-95 { width: 95%; }
+.bar-width-100 { width: 100%; }
 .portfolio-financials { display: flex; flex-wrap: wrap; gap: 0.75rem 1.4rem; align-items: center; }
 .portfolio-financials > .facts { flex: 1 1 21rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
 .portfolio-financials .facts div { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; }
@@ -188,6 +209,13 @@
 .demo-bars--percent { --bar-columns: minmax(7rem, 1fr) minmax(0, 2.8fr) 3ch; gap: 0.65rem; }
 .demo-bars--percent li, .bars-axis { display: grid; grid-template-columns: var(--bar-columns); gap: 0.6rem; }
 .demo-bars--percent ul { gap: 0.75rem; }
+.bars-axis > div { position: relative; min-height: 1.25rem; }
+.bars-axis > div > span { position: absolute; transform: translateX(-50%); }
+.bar-axis-0 { inset-inline-start: 0%; }
+.bar-axis-25 { inset-inline-start: 25%; }
+.bar-axis-50 { inset-inline-start: 50%; }
+.bar-axis-75 { inset-inline-start: 75%; }
+.bar-axis-100 { inset-inline-start: 100%; }
 .demo-bars--percent .bar-track { height: 0.9rem; border-radius: 0.15rem; }
 .bars-axis > div { grid-column: 2; position: relative; min-height: 1.45rem; border-block-start: 1px solid #879d92; color: var(--muted); font-size: 0.85rem; }
 .bars-axis span { position: absolute; inset-block-start: 0.2rem; transform: translateX(-50%); }
