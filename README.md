@@ -86,6 +86,23 @@ Step-by-step guide: [docs/product/demo-guide.md](docs/product/demo-guide.md) · 
 
 TerraProof gives the loan officer evidence for each plot and recommends the next step. It does not decide the loan, establish land rights or identify people from satellite images.
 
+**Who uses it.** Seven roles work in TerraProof. Dashed lines are services planned for the build window.
+
+```mermaid
+flowchart LR
+    F["Farmer"] --> T["TerraProof AI"]
+    L["Landowner"] --> T
+    O["Loan officer"] --> T
+    V["Field verifier"] --> T
+    S["Supervisor"] --> T
+    P["Portfolio and risk manager"] --> T
+    A["Admin"] --> T
+    EO["Satellite data provider — planned"] -.-> T
+    T -.-> SMS["Notification gateway — planned"]
+```
+
+**How a loan moves through it**
+
 ```mermaid
 flowchart TD
     A["Farmer applies; landowner confirms the tenancy by SMS code"] --> B["Officer marks the plot and records the tenant's share"]
@@ -98,8 +115,12 @@ flowchart TD
     F -- "No" --> G["Ask for the cheapest extra check: photo, landowner call or field visit"]
     G --> E
     F -- "Yes" --> H["Repayment plan from the tenant's share, due after harvest, reasons in Bangla"]
-    H --> I["Supervisor approves, declines or asks for more evidence"]
-    I --> J["Monitoring: flood and crop-stress alerts, loan money inside flooded areas"]
+    H --> I{"Supervisor decision"}
+    I -- "More evidence" --> G
+    I -- "Decline" --> K["Reasons recorded"]
+    I -- "Approve" --> J["Monitoring: flood and crop-stress alerts, loan money inside flooded areas"]
+    J --> L["Audit log"]
+    K --> L
 ```
 
 | Feature | What it solves |
@@ -171,23 +192,72 @@ Details: [docs/research/business-model.md](docs/research/business-model.md)
 
 ### Architecture (planned)
 
+The API handles accounts, roles and the loan workflow. A background worker fetches satellite data and runs the models.
+
 ```mermaid
 flowchart LR
-    UI["Web app for staff<br/>Bangla / English"] --> API["FastAPI backend<br/>roles and audit log"]
-    API --> DB[("PostgreSQL + PostGIS<br/>plots, evidence, decisions")]
-    API --> Q["Redis job queue"]
-    Q --> W["Worker"]
-    W --> SAT["Copernicus Sentinel-1 / Sentinel-2"]
-    W --> M["Our models<br/>season detection, uncertainty,<br/>evidence policy, flood"]
-    M --> DB
-    API --> SMS["SMS gateway<br/>(simulated in the demo)"]
+    UI["Frontend and staff workspace"] --> API["FastAPI service and authorization"]
+    API --> PG[("PostgreSQL and PostGIS")]
+    API --> Q["Redis task queue"]
+    API --> OBJ[("Private object storage")]
+    Q --> W["Satellite and evidence worker"]
+    EO["Copernicus satellite products"] --> W
+    W --> INF["Model inference and uncertainty"]
+    INF --> PG
+    W --> OBJ
+    API --> N["Notification gateway"]
+    API --> AUD["Audit and monitoring"]
 ```
 
 The current mockup is plain HTML, CSS and JavaScript modules served as static files from Vercel, with no backend and no external API calls.
 
+**The mockup today.** Vercel serves static files; the browser renders each screen and keeps the sample state for the tab.
+
+```mermaid
+flowchart LR
+    H["Vercel static hosting"] --> B["Browser"]
+    B --> P["index.html and signin.html"]
+    B --> S["portal.html"]
+    S --> R["main.js and routes.js"]
+    R --> A["Actor page modules"]
+    R <--> ST["session.js and browser sessionStorage"]
+    A --> U["Shared UI and fixed sample records"]
+    P --> D["Bundled CSS, maps, charts and Anek Bangla"]
+    U --> D
+```
+
 ### AI components (planned)
 
 These are our own models trained on satellite time series, not a screen over an outside AI API (rule 7.2).
+
+**Satellite and AI pipeline**
+
+```mermaid
+flowchart LR
+    S1["Sentinel-1 radar"] --> TS["Prepare plot time series"]
+    S2["Sentinel-2 optical"] --> TS
+    G["Plot geometry"] --> TS
+    TS --> Q["Quality checks and features"]
+    Q --> C["Cultivation and season classification"]
+    Q --> P["Productivity and flood indicators"]
+    C --> U["Calibration and uncertainty"]
+    U --> E["Evidence assessment"]
+    P --> E
+    E --> R["Human review"]
+```
+
+**Adaptive Evidence Selection:** when evidence is not enough, rank the possible checks and ask for the best one.
+
+```mermaid
+flowchart TD
+    A["Cultivation observations and model confidence"] --> B["Assess uncertainty and plot quality"]
+    B --> C{"Sufficient evidence?"}
+    C -- "Yes" --> D["Officer reviews evidence"]
+    C -- "No" --> E["Rank evidence by information value, cost and planting urgency"]
+    E --> F["Photo, tenancy confirmation, attestation or field visit"]
+    F --> G["Officer reviews and records new evidence"]
+    G --> B
+```
 
 | Model | What it does | Method |
 |---|---|---|
@@ -213,7 +283,40 @@ These are our own models trained on satellite time series, not a screen over an 
 
 Licences and caveats: [docs/research/data-sources.md](docs/research/data-sources.md)
 
+### Deployment
+
+**Now:** static files on Vercel.
+
+```mermaid
+flowchart LR
+    M["Verified main checkout"] --> S["Static packaging to dist"]
+    S --> V["Vercel static deployment"]
+    V --> B["Signed-out browser"]
+```
+
+**Planned:** the backend, worker and private storage run behind the web app.
+
+```mermaid
+flowchart LR
+    B["Browser and frontend hosting"] --> A["Application service"]
+    A --> W["Worker service and queue"]
+    A --> G[("Geospatial storage")]
+    A --> O[("Private evidence storage")]
+    W --> G
+    W --> O
+    A --> M["Monitoring"]
+    W --> M
+```
+
 ### 10-day build plan (11–20 December)
+
+```mermaid
+flowchart LR
+    A["Days 1–2: Service and data foundations"] --> B["Days 3–4: Satellite evidence and classification"]
+    B --> C["Days 5–6: Uncertainty and evidence selection"]
+    C --> D["Days 7–8: Verification, scenarios and flood review"]
+    D --> E["Days 9–10: Integration, tests, deployment and rehearsal"]
+```
 
 | Days | Milestone |
 |---|---|
