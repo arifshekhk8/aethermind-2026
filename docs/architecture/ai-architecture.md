@@ -1,0 +1,28 @@
+# Proposed AI and evidence architecture
+
+> Planning only. The preliminary frontend shows fixed observations, evidence outcomes and scenario values.
+
+[Architecture index](overview.md) · [Pipeline and evidence policy diagrams](../../README.md#ai-and-data) · [Source registry](../research/data-sources.md)
+
+The project Master Plan identifies M1–M8 and rule R1. M1 is a geospatial data-preparation component. M2 and M5 include statistical or learned candidates. M3 calibrates model probabilities and estimates where predictions may fail. M4 is a decision policy, M7 is a financial scenario method and M8 is a template design. R1 is a deterministic review rule.
+
+| Module | Inputs and dependencies | Proposed method and output | Limit and evaluation criterion |
+| --- | --- | --- | --- |
+| **M1 · Plot series builder** | Plot geometry, Sentinel-1 VV/VH, Sentinel-2 surface reflectance and scene-quality flags | Aggregate in the plot interior, retain observation counts and sample coverage, mask cloud and group observations in time. Output dated radar and vegetation features with gap flags. | Small plots and contaminated edge pixels are difficult. Check scene-to-plot alignment, missingness and sensitivity to the aggregation window. |
+| **M2 · Season and cultivation detector** | M1 features, weak crop labels and corroborated field observations | Compare Random Forest or LightGBM with a 1D temporal CNN or TCN. Classify cultivated/fallow and Boro/Aman; estimate transplant or harvest windows where evidence suffices. | Mixed pixels, labels from other years and crop-calendar changes can shift results. Report per-class precision, recall, F1 and date error. |
+| **M3 · Calibration and uncertainty** | M2 estimates and validation labels, plot size, edge fraction, gaps, sensor disagreement | Assess temperature scaling, split-conformal prediction sets and a plot-quality error-risk model. Output calibrated confidence, evidence quality and prediction set. | Coverage may degrade under shift. Report Brier score, calibration error, reliability curves, coverage and set size by location and plot size. |
+| **M4 · Adaptive Evidence Selection** | M3 outputs, available records, verification costs, time to planting, officer-defined mandatory checks | Rank photo, confirmation, attestation or visit by expected information value relative to cost and time. Recommend a next step with reason, never override mandatory verification. | Costs and information gain require pilot evidence. At equal budgets compare FIFO, random and confidence-only policies using errors, unresolved cases, visits and cost. |
+| **M5 · Productivity band** | Seasonal vegetation signals, comparable local plots, district yield references and available field yield labels | Compare seasonal signals with similar plots and calibrate low/expected/high productivity bands. | District statistics are contextual, not plot yield labels. Test band accuracy and error by crop, district and plot size. |
+| **M6 · Flood and stress detector with exposure** | Sentinel-1 water indicators, vegetation history, reference events, financed plots and balances | Compare water masks and changes against normal season patterns, investigate persistence, intersect affected footprints and aggregate authorized balances. | Paddy inundation and cloud or acquisition gaps can cause error. Measure event precision and recall against reference extents and audit intersection and balance totals. |
+| **M7 · Tenant-share scenario and scorecard** | M5 ranges, crop price assumptions, tenant share, rent, costs and harvest dates | Build transparent scenarios and draft instalment schedules for officer review. Any model experiment on synthetic labels is illustrative. | Missing terms and real default outcomes limit validation. Check arithmetic later against independently calculated examples, sensitivity to costs and treatment across eligible groups. |
+| **M8 · Bangla explanations** | Verified case facts, rule flags, uncertain signals and scenario assumptions | Start with fact-bound Bangla templates. Consider constrained rephrasing only if it preserves meaning and is disclosed. | Review factual consistency, omissions, readability and accuracy of reasons with bilingual staff. |
+| **R1 · Overlapping plot claim check** | Plot geometry, season and active applications or financed plots in the institution | Use a deterministic intersection-and-season rule. Return a warning, geometry context and review reason. | Survey boundaries and legitimate shared cultivation can overlap. Evaluate confirmed conflicts, topological mistakes and false flags. |
+
+## Proposed evaluation
+
+- Reserve whole districts or spatial groups and at least one later season where available. Related plots, re-observations and repeated loans stay in the same split. Keep both a final evaluation set and a separate calibration set.
+- Fit preprocessing and calibration on their assigned splits. Audit weak labels for geography, date and derivation so that reference maps cannot re-enter as leakage. Track data and model versions.
+- Compare simple date, crop and rule baselines with more complex models. Report results for small plots, cloudy periods and different districts. Retain abstentions, requested verification work, false rejections and gaps in ground truth in the denominator or report them separately.
+- Simulated evidence outcomes can test policy behavior and resource use. They do not validate real lending outcomes. Real defaults, farmer-reported production and operating-cost estimates need consent, data quality review and a clear evaluation protocol.
+
+The sample dashboard model cards and percentage labels illustrate the interface. They are not measured accuracy, conformal coverage or achieved pilot outcomes.

@@ -1,242 +1,321 @@
 # TerraProof AI
 
-**Satellite-verified farm credit evidence for Bangladesh's sharecroppers.**
+**Satellite-supported agricultural credit assessment for Bangladesh’s tenant farmers.**
 
-TerraProof helps bank and MFI loan officers check a farmer's plot from free satellite data, so lending to tenant farmers without land deeds becomes practical. When the model is unsure, the officer is asked for the cheapest extra proof instead of a guess.
+**Vibe_Developers · AM26-0112** · Aethermind 2026 National Innovation Challenge · Agriculture and Agritech, with a focus on financial inclusion.
 
-> Entry for **Aethermind 2026: The National Innovation Challenge** (BRAC University Computer Club)
-> **Category:** 2.1 Agriculture (Agro / Agritech) · **UN SDG target:** 2.3 (indicator 2.3.2)
+[Open the live prototype](https://terraproof-aethermind-2026.vercel.app/) · [Choose a demo role](https://terraproof-aethermind-2026.vercel.app/signin.html) · [Follow the judge walkthrough](docs/product/demo-guide.md) · [Browse all 23 screens](#live-route-directory)
 
-| | |
-|---|---|
-| Pitch deck | _link added at submission_ |
-| Video pitch | _link added at submission_ |
-| Live mockup | [TerraProof AI on Vercel](https://terraproof-aethermind-2026.vercel.app/) |
-| Current phase | Round 1: static frontend mockup and documentation only |
+**Development status — Preliminary Round · Interactive Frontend Prototype.** The bilingual site uses fixed sample records, bundled maps and simulated decisions. The proposed satellite, AI, storage and lending services are design documentation.
 
-## Try the mockup
+## Contents
 
-- Open the [live mockup](https://terraproof-aethermind-2026.vercel.app/) and choose **Explore Demo**. The demo guide follows one sample loan, TP-0271, from the application to the supervisor's decision, a flood alert and the audit log.
-- Any of the seven roles can be opened directly from the [sign-in page](https://terraproof-aethermind-2026.vercel.app/signin.html).
-- To run it locally, start `python3 -m http.server 8000` in the repository folder and open `http://localhost:8000/`. All screen links are in [docs/frontend-routes.md](docs/frontend-routes.md).
-- Every record, map and AI result in the mockup is a fixed sample.
+| Start here | Engineering | Submission |
+| --- | --- | --- |
+| [Overview](#overview) | [Current frontend](#current-frontend) | [Market and business model](#market-and-business-model) |
+| [Demo access](#demo-access) | [Proposed system](#proposed-final-round-system) | [SDG alignment](#sdg-alignment) |
+| [Live route directory](#live-route-directory) | [AI and data](#ai-and-data) | [Build roadmap](#proposed-build-roadmap) |
+| [Workflow](#workflow) | [Local development and QA](#local-development-and-qa) | [Competition compliance](#competition-compliance) |
+| [Documentation index](#documentation-index) | [Deployment](#deployment) | [Team and license](#team-and-license) |
 
----
+## Overview
 
-## The problem
+Tenant farmers can cultivate land they do not own or hold under a written lease. Gathering reliable cultivation, tenancy and repayment evidence takes staff time and can delay decisions near planting. IFPRI estimated that about 43% of farmers in its 2018–19 rural survey were sharecroppers. Bangladesh Bank reported a Tk 60,000 crore FY2026–27 agricultural and rural credit disbursement target. [IFPRI research](https://bangladesh.ifpri.info/files/2024/11/IFPRI_Food-Security-in-Bangladesh_Report_November-2024.pdf#page=51) · [Bangladesh Bank monitoring report](https://www.bb.org.bd/pub/monthly/agri_nonfarm/3%20publication%20september%202026.pdf#page=4)
 
-- About **43% of farmers in Bangladesh are sharecroppers** who farm land they do not own ([IFPRI, 2024](https://bangladesh.ifpri.info/2024/12/too-many-landless-6-large-farmers-command-one-fourth-of-total-land/)). Bangladesh Bank rules let banks lend to tenant and landless farmers through simplified individual or group arrangements. In practice, banks still lend mainly against land documents, because proving who cultivates a plot is slow and costly.
-- So farm households borrow elsewhere. NGOs and MFIs make up 76.5% of the farm loan sources they report, and banks 9.3% ([IFPRI analysis of HIES 2022, in The Daily Star](https://www.thedailystar.net/supplements/food-finances/news/the-next-harvest-financing-bangladesh-seed-shelf-4283756)). MFI loans cost around 24% a year; advances from traders (dadon) and moneylenders can cost up to 10% a month.
-- At the same time, Bangladesh Bank has set a record **Tk 60,000 crore** farm-loan target for FY2026-27, with refinance funds that cap farmer interest at 7–8% ([TBS](https://www.tbsnews.net/economy/banking/bangladesh-bank-sets-tk60000cr-farm-loan-target-fy27-1517171)). By September 2026 banks had disbursed **only 18%** of it ([The Daily Star](https://www.thedailystar.net/business/economy/news/agri-machinery-irrigation-receive-less-1-farm-credit-4325631)).
-- The loans banks already hold are going bad: **42% of outstanding farm loans were overdue** at the end of August 2026, up from 29% in June ([Dhaka Tribune](https://www.dhakatribune.com/business/banks/422812/agri-rural-credit-targets-raised-but)).
-- Banks cannot cheaply check **who actually farms a plot, how well it produces, and how risky the season is**. Field visits are slow and costly. As Pubali Bank's managing director put it, *"Banks must distinguish genuine farmers from sharecroppers and identify borrowers properly"* ([bdnews24, Oct 2026](https://bdnews24.com/business/j4j32jupsr)).
+TerraProof proposes combining multi-season satellite observations with tenancy and field evidence. Satellite signals support assessment of cultivation and season. Ownership, cultivator identity and tenure require separate evidence. Staff resolve unclear or overlapping claims, review a harvest-aligned repayment scenario and retain the credit decision.
 
-## What TerraProof does
+| Proposed innovation | What the prototype shows |
+| --- | --- |
+| Sentinel-1 radar and Sentinel-2 optical cultivation history | Bundled plot images and selectable, fixed readings across three years |
+| Calibrated uncertainty and **Adaptive Evidence Selection** | Three cases contrasting a boundary photo request, sufficient existing evidence and an overlapping claim |
+| Same-season overlap review | Illustrative competing claims for staff review |
+| Tenant-share-aware repayment | Low, expected and high harvest examples with fixed values |
+| Flood balance exposure | Historical-style map replay with illustrative affected loan balances |
+| Human oversight and traceability | Simulated decision dialogs and a tab-scoped audit trail |
 
-1. The loan officer registers the farmer, records the landowner's confirmation, marks the plot on a map, and records the tenancy terms (the tenant's share of the harvest and the costs they pay).
-2. TerraProof checks that **no other application has claimed or financed the same plot** for that season. An overlap goes to the officer for review, since joint cultivation can be legitimate.
-3. It builds the plot's three-year history from **Sentinel-2 (optical)** and **Sentinel-1 (radar)** satellite data.
-4. It reports **crop evidence**: whether the plot is cultivated, which seasons (Boro / Aman), transplant and harvest timing, a productivity band, and flood exposure. Each result comes with a calibrated confidence.
-5. If the evidence is uncertain (small plot, mixed pixels, clouds, radar and optical disagree), it **asks for the cheapest extra evidence** that resolves the doubt: a geotagged photo, a landowner call, or, as a last resort, a field visit. Cases close to the planting window get priority.
-6. It drafts a **repayment plan with instalments after harvest**, based on the **tenant's share of the harvest** rather than the whole field, with low, expected and high harvest cases and the reasons in plain Bangla. The officer and supervisor make the decision.
-7. While the loan is active, it **watches the plot and alerts the bank** to floods or crop stress, and shows **how much outstanding loan money lies inside a flooded area**, so loans can be rescheduled before they go bad.
+### System context
 
-```mermaid
-flowchart TD
-    A["Farmer application + landowner confirmation"] --> B["Officer marks the plot and records the tenant's share"]
-    B --> B2{"Plot already claimed this season?"}
-    B2 -- "Yes" --> B3["Officer reviews the overlap"]
-    B3 --> C
-    B2 -- "No" --> C["3-year Sentinel-1 / Sentinel-2 history of the plot"]
-    C --> D["Crop evidence: cultivated? Boro / Aman seasons, dates, productivity, flood exposure"]
-    D --> E{"Confident enough?"}
-    E -- "No" --> F["Request the cheapest extra evidence: photo, landowner call, field visit"]
-    F --> D
-    E -- "Yes" --> G["Repayment plan from the tenant's share, aligned to harvest, with reasons in Bangla"]
-    G --> H["Supervisor approves or rejects"]
-    H --> I["In-season monitoring, flood alerts and flood exposure"]
-```
-
-TerraProof does not make credit decisions, does not establish land rights, and does not identify people from satellite images. It gives loan officers evidence and a recommendation.
-
-## System architecture (planned)
-
-Rule 5.3 of the competition does not allow backend, database or AI code before 11 December 2026, 12:00 PM. This is the planned design. It will be built from 11 to 20 December.
+**Diagram 1 · Product context.** Each actor can explore the mockup. Dashed links show integrations planned for the final-round design.
 
 ```mermaid
 flowchart LR
-    subgraph Users
-        O["Loan officer / supervisor / portfolio manager<br/>web app in Bangla and English"]
-        F["Farmer<br/>SMS in Bangla"]
-    end
-
-    O --> FE["Frontend<br/>static web app: HTML, CSS, JavaScript modules"]
-    FE -->|"REST + JWT"| API["Backend API<br/>FastAPI"]
-    API --> DB[("PostgreSQL + PostGIS<br/>plots, evidence, decisions, audit log")]
-    API --> Q["Job queue<br/>Redis"]
-    Q --> W["Worker<br/>satellite fetch, model inference, daily monitoring"]
-    W --> SAT["Copernicus Data Space<br/>Sentinel-1 and Sentinel-2"]
-    W --> M["Models (ONNX)<br/>season detection, calibration,<br/>evidence policy, flood detection"]
-    W --> DB
-    API --> ST["Object storage<br/>photos, cached time series"]
-    API --> SMS["SMS service<br/>(simulated in the demo)"]
-    SMS --> F
+    F["Farmer"] --> T["TerraProof AI"]
+    L["Landowner"] --> T
+    O["Loan officer"] --> T
+    V["Field verifier"] --> T
+    S["Supervisor"] --> T
+    P["Portfolio and risk manager"] --> T
+    A["Admin"] --> T
+    EO["Satellite data provider — planned"] -.-> T
+    T -.-> SMS["Notification gateway — planned"]
 ```
 
-| Component | Role |
-|---|---|
-| Frontend (static web app) | The Round 1 mockup extended in the build window: application, plot drawing, evidence page, repayment plan, portfolio map. Bangla and English. Works on low-end phones. |
-| Backend API (FastAPI) | Accounts and roles, farmers, consent, plots, evidence requests, repayment plans, decisions, alerts |
-| Database (PostgreSQL + PostGIS) | Plot boundaries, cached satellite series, model results, audit trail |
-| Worker + queue (Redis) | Fetches satellite data, runs the models, checks active loans every day |
-| Satellite data (Copernicus) | Sentinel-2 optical indices (NDVI, EVI, LSWI) and Sentinel-1 radar (VV, VH) per plot |
-| Object storage | Evidence photos, cached series, reports |
+![Plot evidence screen on the deployed TerraProof prototype](docs/assets/screenshots/loan-officer-evidence.webp)
 
-## AI components (planned)
+## Demo access
 
-| Model | What it does | Approach |
-|---|---|---|
-| Plot time series | Clean history for each plot polygon | Sentinel-1 + Sentinel-2 aggregated over the plot, cloud masking, 10-day composites |
-| Season detection | Cultivated or fallow; Boro and Aman seasons; transplant and harvest dates | Temporal CNN on fused radar + optical series; Random Forest / LightGBM baselines |
-| Calibrated uncertainty | How far to trust each result | Temperature scaling, conformal prediction sets, error-risk model using plot size, edge pixels, cloud gaps and radar/optical disagreement |
-| Evidence policy | Which extra proof to ask for, if any | Ranks evidence types by expected reduction in error per taka of cost, with extra priority near the planting deadline |
-| Overlapping-claim check | Flag a plot already claimed or financed for the same season | Polygon and season overlap rules in PostGIS; a flag for review, not a fraud verdict |
-| Productivity band | Low / medium / high yield and an income estimate | Plot greenness compared with neighbouring plots, calibrated to BBS district yields |
-| Flood and crop-stress alerts | Early warning during the loan, and the outstanding balance inside a flooded area | Sentinel-1 water detection + drop in greenness against the plot's normal curve; exposure summed over financed plots in the flood footprint |
-| Repayment plan | Suggested amount and instalments after harvest | Tenant income = area × yield band × price × tenant share − tenant costs, with low / expected / high cases; transparent scorecard with reasons; the officer decides |
+No login credentials are required to explore the preliminary prototype. All seven actor workspaces are publicly accessible through direct demo links. The [demo login](https://terraproof-aethermind-2026.vercel.app/signin.html) demonstrates a form and role selection. Use fictional values only if you try the form. Role selection changes the view and carries no authentication or authorization guarantee.
 
-**Evaluation:** whole districts are held out for testing, and plots reported by the farmers we interviewed form a separate test set. We report results by plot size, plus a model card with limitations.
+| Actor | Access method | Demo email or password | Public sample code | Direct workspace |
+| --- | --- | --- | --- | --- |
+| Farmer | Direct link | None | None | [Application status](https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status) |
+| Landowner | Direct link, then optionally submit tenancy confirmation | None | **246810** or **২৪৬৮১০**, for the confirmation form only | [Tenancy confirmation](https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm) |
+| Loan Officer | Direct link or demo selector | None | None | [Applications](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard) |
+| Field Verifier | Direct link or demo selector | None | None | [Assigned tasks](https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/tasks) |
+| Supervisor | Direct link or demo selector | None | None | [Review queue](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/queue) |
+| Portfolio & Risk Manager | Direct link or demo selector | None | None | [Portfolio overview](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/overview) |
+| Admin | Direct link or demo selector | None | None | [Administration](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/dashboard) |
 
-## Data sources (planned)
+Start with **Explore Demo**, then use **Demo guide** in the same tab. The main sample follows Rahima Begum, application **TP-0271**, plot **P-0456** in Habiganj, a **0.27 ha** plot and a **half-harvest share**. The requested principal is **Tk 20,000**. The [walkthrough](docs/product/demo-guide.md) covers task EV-014, all three supervisor outcomes and how to start a clean session.
 
-| Dataset | Use | Licence |
-|---|---|---|
-| [Sentinel-2 L2A](https://dataspace.copernicus.eu/) | Optical vegetation and water indices | Copernicus free and open |
-| [Sentinel-1](https://dataspace.copernicus.eu/) | Radar backscatter (cloud-free monsoon view, flood detection) | Copernicus free and open |
-| [Singha et al. 2019 paddy rice maps](https://doi.org/10.6084/m9.figshare.7873157.v1) | Training labels for rice seasons (2017) | CC BY 4.0 |
-| [bangladesh-rice-seasons](https://github.com/deluair/bangladesh-rice-seasons) | Rice-season maps for 2017, 2022 and 2023; BBS district figures (used as data only, none of its code) | Code MIT; maps derived from Singha et al. (CC BY 4.0) and Copernicus data, used with credit |
-| [ESA WorldCover](https://esa-worldcover.org/en) | Cropland mask | CC BY 4.0 |
-| [BAMIS crop calendar](https://www.bamis.gov.bd/calendar) | Boro sowing and harvest windows by crop zone | Government of Bangladesh |
-| [BBS Yearbook of Agricultural Statistics](https://bbs.gov.bd/) | District rice yields | Government of Bangladesh |
-| [WFP food prices, Bangladesh](https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh) | Rice prices for income estimates | CC BY-IGO |
-| [Fields of The World](https://source.coop/ftw/global-data-2e) | Optional field boundary suggestions | Open |
-| [geoBoundaries](https://www.geoboundaries.org/) | District and upazila boundaries | CC BY 3.0 IGO |
-| Our farmer interviews | Test set of real plots (anonymised, consent taken) | Not published |
-| Synthetic farmer records (made by us) | Testing the pipeline and the demo. Every row is labelled synthetic and is never reported as a field result | Ours |
+## Live route directory
 
-## Tech stack (planned)
+The two public pages and 21 actor screens open directly on the production domain. Each workspace uses a page-specific hash route. [Route implementation and local links](docs/frontend-routes.md)
 
-- **Frontend:** HTML, CSS and JavaScript modules with no framework, as in the Round 1 mockup; Leaflet for plot maps; canvas charts; built-in Bangla / English text
-- **Backend:** Python, FastAPI, SQLAlchemy, PostgreSQL + PostGIS, Redis
-- **Geospatial:** sentinelhub-py, rasterio, shapely, geopandas
-- **Machine learning:** PyTorch, LightGBM, scikit-learn, MAPIE, SHAP, ONNX Runtime
-- **Hosting:** Vercel (frontend), a container host for the API and worker, managed PostgreSQL
+| Actor | Page | Purpose | Production URL | Access |
+| --- | --- | --- | --- | --- |
+| Public | Landing | Product overview, sample plot timeline and demo entry | [Open screen](https://terraproof-aethermind-2026.vercel.app/) | Public |
+| Public | Demo login | Sample form and seven workspace links | [Open screen](https://terraproof-aethermind-2026.vercel.app/signin.html) | Public |
+| Farmer | Status, payments and alerts | View the case, sample instalments and flood alert | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status) | Public |
+| Landowner | Tenancy confirmation | Review the tenancy and record a response | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm) | Public |
+| Loan Officer | Applications | Browse the Boro application register and deadlines | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard) | Public |
+| Loan Officer | New application | Record sample intake, consent, plot and tenancy terms | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/application) | Public |
+| Loan Officer | Plot evidence | Inspect observations and compare evidence cases | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/evidence) | Public |
+| Loan Officer | Repayment scenarios | Compare three prewritten harvest scenarios | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/repayment) | Public |
+| Loan Officer | Evidence tasks | Review evidence assignments and follow-up | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/tasks) | Public |
+| Field Verifier | Assigned tasks | Identify the priority visit and deadline | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/tasks) | Public |
+| Field Verifier | Verification report | Record a sample finding and attach the bundled reference image | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/report) | Public |
+| Supervisor | Review queue | Find cases by review status | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/queue) | Public |
+| Supervisor | Application details | Review evidence and instalment schedule | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/detail) | Public |
+| Supervisor | Credit decision | Record approval, decline or an evidence return | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/decision) | Public |
+| Portfolio & Risk Manager | Portfolio overview | Inspect district balances and a sample plot map | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/overview) | Public |
+| Portfolio & Risk Manager | Flood replay | Compare three fixed flood frames | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/floods) | Public |
+| Portfolio & Risk Manager | Flood exposure | Inspect sample affected loan balances | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/exposure) | Public |
+| Portfolio & Risk Manager | Lending targets | Compare illustrative targets and disbursement | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/targets) | Public |
+| Portfolio & Risk Manager | Analytics | Compare loan counts and evidence pathways | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/analytics) | Public |
+| Admin | Administration dashboard | Open model review, staff and audit work | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/dashboard) | Public |
+| Admin | Users and roles | Browse the roster and record the sample role change | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/users) | Public |
+| Admin | AI model monitoring | Review illustrative model cards and coverage | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/models) | Public |
+| Admin | Audit logs | Inspect sample and current-tab events | [Open screen](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/audit) | Public |
 
-## Market and alternatives
+## Workflow
 
-| Level | Estimate per year | How it is calculated |
-|---|---|---|
-| Total market | about Tk 127 crore | About 7.3 million farm households rent or sharecrop land (43% of 16.9 million farm holdings in the [2019 Agriculture Census](https://microdata.fao.org/index.php/catalog/2821)) × Tk 175 per plot assessment |
-| Serviceable market | about Tk 20 crore | Households that already take a farm loan in a year (10.6% of marginal farmers in HIES 2022, [IFPRI](http://bangladesh.ifpri.info/files/2024/11/IFPRI_Food-Security-in-Bangladesh_Report_November-2024.pdf)): about 0.77 million × Tk 175, plus monitoring at Tk 12 a month for 7 months |
-| Target by year 3 | about Tk 2 crore | 80,000 assessed loans a year through 3 partner banks or MFIs, about 10% of the serviceable market |
+**Diagram 4 · Proposed business workflow.** An officer reviews overlap and evidence quality, then obtains additional evidence when needed. The prototype rehearses these stages with fixed data.
 
-These are estimates; prices will be checked with bank and MFI officers. The serviceable market grows as banks lend more of their Tk 60,000 crore target to tenant farmers.
-
-| Alternative | What it does | What is missing |
-|---|---|---|
-| Field visit and land deed (current practice) | The officer visits the plot and checks documents | Slow and costly for small loans; leaves out tenants without deeds |
-| MFI group loans | Group guarantee, weekly or monthly instalments | Around 24% a year; instalments are not tied to the harvest |
-| BRAC tenant-farmer programme (BCUP) | Loans to about 291,000 tenant farmers, 80% of them women, in 46 districts ([BRAC / 3ie](http://3ieimpact.org/sites/default/files/2019-02/impact_assessment_of_credit_programme_for_the_tenant_farmers_in_bangladesh.pdf)) | Confirms cultivation through loan officers and group meetings; a possible first partner rather than a rival |
-| Satellite crop analytics (BDCrops, Farmonaut) | Crop monitoring from satellite images | Not a loan workflow: no tenant share, evidence requests or repayment plan |
-| iFarmer | Farm finance through its own platform | Its own lending channel, not a tool for bank and MFI officers |
-| ICICI Bank, India | Uses satellite data in farm credit checks, taking a few days instead of up to 15 ([ICICI Bank, 2020](https://www.icicibank.com/about-us/article/news-icici-bank-introduces-use-of-satellite-data-to-power-credit-assessment-of-farmers-20202508150716236)) | Shows that banks use this approach; not available in Bangladesh |
-
-## Business model
-
-- **Customers:** banks' agricultural lending teams (every scheduled bank has a Bangladesh Bank farm-loan target), microfinance institutions, crop insurers.
-- **Pricing (to be validated):** about Tk 150–200 per plot assessment, plus Tk 10–15 per active loan per month for monitoring.
-- **Unit cost (estimate):** about Tk 20–35 per assessment for satellite data, computing, SMS and support, which leaves a margin above 80% at Tk 175. The bank avoids at least one field visit, which we estimate at Tk 500–1,000 and will check with bank officers.
-- **Value:** fewer field visits, faster approvals, early warning on flood-hit loans, and a new group of borrowers banks can reach.
-- **First step:** a pilot with one bank branch or MFI, for example BRAC's tenant-farmer programme, for the Boro 2027 season.
-- **Scale:** Sentinel-1 and Sentinel-2 cover every district every few days at no cost, so adding a district needs local crop calendars and test plots, not new hardware.
-
-## Impact (SDG 2.3)
-
-| Target | What we measure |
-|---|---|
-| **2.3**: income of small-scale food producers, including access to financial services (indicator 2.3.2) | Tenant farmers getting their first formal loan; interest saved compared with MFI or trader credit |
-| 1.4 / 5.a: equal access to financial services, including for women | Share of approved borrowers without land title; share of women borrowers |
-| 1.5: resilience to climate shocks | Days of warning before flood losses; loans rescheduled before default |
-
-## Repository structure
-
+```mermaid
+flowchart TD
+    A["Intake and farmer consent"] --> B["Tenancy confirmation and plot identification"]
+    B --> C["Same-season overlap check and officer review"]
+    C --> D["Satellite cultivation evidence and uncertainty"]
+    D --> E{"Evidence sufficient for review?"}
+    E -- "More evidence needed" --> F["Select and request additional evidence"]
+    F --> G["Landowner response or field verification"]
+    G --> D
+    E -- "Sufficient" --> H["Tenant-share repayment scenario and officer recommendation"]
+    H --> I["Supervisor decision"]
+    I -- "Return for evidence" --> F
+    I -- "Approve" --> J["Loan and portfolio monitoring"]
+    I -- "Decline" --> K["Record reasons"]
+    J --> K
+    K --> L["Administrative audit"]
 ```
+
+See the [actor permissions](docs/product/actor-roles.md), [loan sequence and demo states](docs/architecture/workflows.md) and [scenario and flood workflows](docs/architecture/workflows.md#tenant-share-repayment).
+
+## Current frontend
+
+**Diagram 2 · Implemented frontend.** Vercel serves static files. The browser renders the page and holds sample state for the tab.
+
+```mermaid
+flowchart LR
+    H["Vercel static hosting"] --> B["Browser"]
+    B --> P["index.html and signin.html"]
+    B --> S["portal.html"]
+    S --> R["main.js and routes.js"]
+    R --> A["Actor page modules"]
+    R <--> ST["session.js and browser sessionStorage"]
+    A --> U["Shared UI and fixed sample records"]
+    P --> D["Bundled CSS, maps, charts and Anek Bangla"]
+    U --> D
+```
+
+| Layer | Implemented |
+| --- | --- |
+| Presentation | HTML, custom CSS and locally bundled Anek Bangla |
+| Behavior | Vanilla JavaScript ES modules, hash navigation, browser forms, Canvas 2D timeline on the landing page, CSS bars and static WebP maps |
+| State | Tab-scoped session state with an in-memory fallback |
+| Hosting | Vercel static output, packaged by a dependency-free Node.js script |
+
+The prototype supports bilingual navigation, sample intake and tenancy confirmation, multiple evidence paths, scenario switching, supervisor decisions and flood replay. There is no account verification, server persistence, trained model or live satellite feed in this stage. [Frontend architecture](docs/architecture/frontend.md) · [Limitations](docs/engineering/limitations.md)
+
+## Proposed final-round system
+
+> **Proposed architecture — implementation reserved for the authorized final-round development period.**
+
+**Diagram 3 · System containers.** The API would own access and application workflows. An asynchronous worker would handle geospatial processing and evidence outputs.
+
+```mermaid
+flowchart LR
+    UI["Frontend and staff workspace"] --> API["FastAPI service and authorization"]
+    API --> PG[("PostgreSQL and PostGIS")]
+    API --> Q["Redis task queue"]
+    API --> OBJ[("Private object storage")]
+    Q --> W["Satellite and evidence worker"]
+    EO["Copernicus satellite products"] --> W
+    W --> INF["Model inference and uncertainty"]
+    INF --> PG
+    W --> OBJ
+    API --> N["Notification gateway"]
+    API --> AUD["Audit and monitoring"]
+```
+
+Proposed stack includes Python and FastAPI for services, PostgreSQL/PostGIS for cases and geometry, Redis and workers for asynchronous jobs, private object storage for evidence, and versioned model outputs. See [container responsibilities and technology choices](docs/architecture/proposed-system.md), [conceptual domain relationships](docs/architecture/domain-model.md) and [security, privacy and human oversight](docs/architecture/security-and-privacy.md).
+
+## AI and data
+
+### Satellite and AI processing pipeline
+
+**Diagram 7 · Proposed evidence pipeline.** Radar and optical observations would be prepared per plot, checked for quality and reviewed with uncertainty.
+
+```mermaid
+flowchart LR
+    S1["Sentinel-1 radar"] --> TS["Prepare plot time series"]
+    S2["Sentinel-2 optical"] --> TS
+    G["Plot geometry"] --> TS
+    TS --> Q["Quality checks and features"]
+    Q --> C["Cultivation and season classification"]
+    Q --> P["Productivity and flood indicators"]
+    C --> U["Calibration and uncertainty"]
+    U --> E["Evidence assessment"]
+    P --> E
+    E --> R["Human review"]
+```
+
+### Adaptive Evidence Selection
+
+**Diagram 8 · Proposed decision flow.** Staff review the recommended next check and reassess the case with the resulting evidence. Uncertainty can trigger further review.
+
+```mermaid
+flowchart TD
+    A["Cultivation observations and model confidence"] --> B["Assess uncertainty and plot quality"]
+    B --> C{"Sufficient evidence?"}
+    C -- "Yes" --> D["Officer reviews evidence"]
+    C -- "No" --> E["Rank evidence by information value, cost and planting urgency"]
+    E --> F["Photo, tenancy confirmation, attestation or field visit"]
+    F --> G["Officer reviews and records new evidence"]
+    G --> B
+```
+
+The [AI architecture](docs/architecture/ai-architecture.md) defines M1–M8 and R1, the expected dependencies and a proposed evaluation strategy. The [data source registry](docs/research/data-sources.md) distinguishes bundled examples from research references and proposed integrations, including access and licensing terms.
+
+## Local development and QA
+
+Clone the official repository with an authorized GitHub account while it remains private. From its root, use a static server.
+
+```sh
+git clone https://github.com/arifshekhk8/aethermind-2026.git
+cd aethermind-2026
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [localhost:8000](http://localhost:8000/) and follow the [local route directory](docs/frontend-routes.md). Run `node scripts/build-static.mjs` to package the static output. Preview `dist` with the same server's `--directory dist` option. No package installation is required for the frontend. Browser verification covers all signed-out routes, bilingual layouts, the evidence-to-decision journey and route-specific rendering. [Local development](docs/engineering/local-development.md) · [Test evidence and scope](docs/engineering/testing.md)
+
+## Deployment
+
+### Current static deployment
+
+**Diagram 14a · Current deployment.** The tracked build script packages the three documents and bundled assets. The public origin serves those files to the browser.
+
+```mermaid
+flowchart LR
+    M["Verified main checkout"] --> S["Static packaging to dist"]
+    S --> V["Vercel static deployment"]
+    V --> B["Signed-out browser"]
+```
+
+### Proposed service deployment
+
+**Diagram 14b · Proposed deployment.** Future services and restricted storage would run behind a separate application boundary.
+
+```mermaid
+flowchart LR
+    B["Browser and frontend hosting"] --> A["Application service"]
+    A --> W["Worker service and queue"]
+    A --> G[("Geospatial storage")]
+    A --> O[("Private evidence storage")]
+    W --> G
+    W --> O
+    A --> M["Monitoring"]
+    W --> M
+```
+
+Production is on the existing [Vercel domain](https://terraproof-aethermind-2026.vercel.app/). The verified release used the CLI from a clean `main` checkout. [Release process and production comparison](docs/architecture/deployment.md)
+
+## Market and business model
+
+Banks and MFIs are the proposed buyers. Branch teams would operate the workflow. Tenant and small farmers are the intended beneficiaries. The planning model projects **about Tk 98 crore TAM**, **Tk 41 crore SAM** and an **illustrative Tk 2 crore year-three SOM** under stated volume and usage assumptions. [Market assumptions and alternatives](docs/research/market-research.md)
+
+The proposed price is **Tk 150–200 per assessment** plus **Tk 10–15 per active loan per month** for monitoring. The proposed Boro 2027 pilot would evaluate verification effort, costs and willingness to pay at one bank or MFI branch. [Pricing, pilot and scaling](docs/research/business-model.md)
+
+## SDG alignment
+
+The primary target is **2.3**, including the income of small-scale food producers. **2.3.2** is the official income indicator. Supporting targets **1.4**, **5.a**, **8.10** and **1.5** address economic and financial access, women’s economic rights, banking access and resilience to shocks. [UN Sustainable Development Goals](https://sdgs.un.org/goals) · [Pilot measures and limitations](docs/research/sdg-alignment.md)
+
+## Proposed build roadmap
+
+**Diagram 16 · Authorized final-round plan.** The published build window is **11 December 2026 at 12:00 PM to 20 December at 11:59 PM**, Bangladesh time.
+
+```mermaid
+flowchart LR
+    A["Days 1–2: Service and data foundations"] --> B["Days 3–4: Satellite evidence and classification"]
+    B --> C["Days 5–6: Uncertainty and evidence selection"]
+    C --> D["Days 7–8: Verification, scenarios and flood review"]
+    D --> E["Days 9–10: Integration, tests, deployment and rehearsal"]
+```
+
+[Milestones, dependencies and fallbacks](docs/engineering/implementation-roadmap.md)
+
+## Competition compliance
+
+The Round 1 repository contains a static frontend, sample data and documentation. Future services and data structures are conceptual. The [official rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf) sets the Round 1 artifacts, build window, public repository and AI disclosure requirements. The [submission checklist](docs/competition/submission-checklist.md) tracks signed-out repository access and pitch artifacts.
+
+Claude through Claude Code and OpenAI Codex supported research, planning, code, documentation and QA. The frontend uses locally bundled Anek Bangla and no external runtime data API. Mermaid is used for documentation diagrams, Edge for previews and screenshots, Node.js for static packaging and Python for the local preview example. AI-assisted maps are identified in the interface. The [AI disclosure](docs/competition/ai-disclosure.md) records confirmed uses and pitch production details to verify. [Third-party notices](THIRD_PARTY_NOTICES.md) covers asset licensing and referenced resources.
+
+## Documentation index
+
+| Area | Documents |
+| --- | --- |
+| Architecture | [Diagram index](docs/architecture/overview.md) · [Frontend](docs/architecture/frontend.md) · [Proposed system](docs/architecture/proposed-system.md) · [Workflows](docs/architecture/workflows.md) · [AI](docs/architecture/ai-architecture.md) · [Domain model](docs/architecture/domain-model.md) · [Security and privacy](docs/architecture/security-and-privacy.md) · [Deployment](docs/architecture/deployment.md) |
+| Product | [Problem and solution](docs/product/problem-and-solution.md) · [Actor roles](docs/product/actor-roles.md) · [Demo guide](docs/product/demo-guide.md) · [Visual walkthrough](docs/product/visual-walkthrough.md) · [Local route directory](docs/frontend-routes.md) |
+| Research | [Market](docs/research/market-research.md) · [Business model](docs/research/business-model.md) · [Data sources](docs/research/data-sources.md) · [SDG alignment](docs/research/sdg-alignment.md) |
+| Engineering | [Local setup](docs/engineering/local-development.md) · [Testing](docs/engineering/testing.md) · [Limitations](docs/engineering/limitations.md) · [Roadmap](docs/engineering/implementation-roadmap.md) |
+| Competition | [Rulebook compliance](docs/competition/rulebook-compliance.md) · [Submission checklist](docs/competition/submission-checklist.md) · [AI disclosure](docs/competition/ai-disclosure.md) |
+| Repository | [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) |
+
+### Repository structure
+
+```text
 aethermind-2026/
-├── README.md     this file
-├── LICENSE       MIT
-├── index.html    public landing page
-├── signin.html   demo login and role links
-├── portal.html   seven actor workspaces
-├── assets/       styles, scripts, local fonts, and illustrative maps
-├── docs/         screen routes and demo walkthrough
-└── scripts/      static packaging for Vercel
+├── index.html, signin.html, portal.html   Static entry points
+├── assets/
+│   ├── css/                              Shared and page styles
+│   ├── fonts/                            Anek Bangla and its license
+│   ├── js/                               Public scripts and portal modules
+│   └── maps/                             Illustrative map frames
+├── docs/                                 Architecture, product, research and submission
+├── scripts/build-static.mjs               Copies runtime files to dist/
+├── vercel.json                           Static build settings
+├── CONTRIBUTING.md, SECURITY.md           Repository practices
+└── LICENSE, THIRD_PARTY_NOTICES.md         Code license and asset notices
 ```
 
-Backend, ML and full frontend folders are added during the build window (11–20 December 2026).
+## Team and license
 
-## Timeline
+| Team member | Program | Institution |
+| --- | --- | --- |
+| Md. Meherab Hossain Talukder · Team Leader | Computer Science and Engineering | International University of Business Agriculture and Technology |
+| Md Arif Shekh | Computer Science and Engineering | International University of Business Agriculture and Technology |
+| Saikat Mondal | Computer Science and Engineering | International University of Business Agriculture and Technology |
+| Irin Khatun | Accounting and Information Systems | Jagannath University |
 
-| Date (2026) | Milestone |
-|---|---|
-| 5 Dec | Round 1 submission: deck, video, this repository, static mockup |
-| 9 Dec | Round 1 results |
-| 11–20 Dec | Build window: backend, data pipeline, models and full app, with commits every day |
-| 21 Dec | Demo Day at BRAC University (code freeze at 2:00 PM) |
-
-## 10-day build plan (11–20 December)
-
-| Day | Machine learning and satellite data | Platform and frontend |
-|---|---|---|
-| 11 | Sampling design; Sentinel-1 and Sentinel-2 series extraction | Repository layout, FastAPI skeleton, PostGIS, sign-in; frontend shell |
-| 12 | Training samples and labels from rice-season maps and crop calendars | Farmer, consent and plot APIs with tenancy terms; claim check; plot drawing map |
-| 13 | Random Forest and LightGBM baselines; temporal CNN; district hold-out tests | Satellite series cache and job queue; application flow end to end |
-| 14 | Calibration, conformal sets, plot error-risk model | Plot evidence page with timeline chart; model inference in the worker |
-| 15 | Evidence policy, tested against simpler review rules | Evidence requests; photo upload with a location check |
-| 16 | Productivity band; Sentinel-1 flood detection | Repayment scenarios from the tenant's share, with reasons in Bangla; supervisor queue |
-| 17 | Test on the plots of farmers we interviewed; fairness check | Portfolio map, flood alerts and exposure; daily monitoring job |
-| 18 | Model card and metrics | Demo data, end-to-end tests, staging deployment |
-| 19 | Fix model issues; flood replay data | Production deployment and offline fallback; README update |
-| 20 | Rehearsal and final commits | Rehearsal and final commits |
-
-The core is the plot evidence page and the repayment plan. If time runs short, portfolio monitoring is cut back first. Every member commits every day from their own account.
-
-## Team
-
-| Name | Role | GitHub |
-|---|---|---|
-| Md Arif Shekh | Machine learning and satellite data | [@arifshekhk8](https://github.com/arifshekhk8) |
-| Md. Meherab Hossain Talukder | Backend, frontend and deployment | [@meherabmehu](https://github.com/meherabmehu) |
-| Irin Khatun | Field research: farmer and landowner interviews, test plots, Bangla text | — |
-
-BRAC University
-
-## AI tools, APIs and open-source tools used
-
-Rule 7.2 of the competition asks every team to list here all AI tools used to write code, create data or make audio, and all external APIs and open-source tools. This list is updated as the project grows.
-
-**AI tools**
-
-| Tool | Used for |
-|---|---|
-| Claude (Anthropic), through Claude Code | Research support, planning, documentation drafts, code review, small frontend fixes and a labelled synthetic test dataset |
-| Codex (OpenAI) | Preliminary frontend code, illustrative records, chart and map assets, and browser checks |
-
-**External APIs and data services:** the preliminary frontend uses bundled fixed sample records and map assets. The planned services are listed under Data sources.
-
-**Open-source assets:** Anek Bangla, served locally under the [SIL Open Font License](assets/fonts/OFL.txt). The planned stack is listed under Tech stack.
-
-Any image or video in our submission made fully by AI will be labelled as AI-generated.
-
-## License
-
-[MIT](LICENSE)
+The repository is licensed under the [MIT License](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) identifies separately licensed resources.

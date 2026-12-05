@@ -1,0 +1,13 @@
+# SDG alignment and pilot measures
+
+[Project README](../../README.md) · [United Nations SDG targets](https://sdgs.un.org/goals)
+
+**Primary target 2.3.** The official indicator **2.3.2** is the average income of small-scale food producers, disaggregated by sex and indigenous status. The pilot measures below are project-defined. They do not substitute for UN indicators or establish an achieved impact. [UN indicator 2.3.2 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-02-03-02.pdf)
+
+| Target and official scope | Relevant proposed feature and expected contribution | Proposed pilot KPI and method | Limitation |
+| --- | --- | --- | --- |
+| [2.3](https://sdgs.un.org/goals/goal2), productivity and income of small-scale producers | Cultivation and tenancy evidence for access to seasonal credit. Better evidence could help lenders assess eligible farmers. | Measure median credit review time and approved eligible tenant applications. Track producer income at baseline and after harvest if consent and coverage allow. | Income depends on yield, price and weather. A small pilot cannot establish causal impact or represent the UN indicator. |
+| [1.4](https://sdgs.un.org/goals/goal1), equal access to economic resources and services including microfinance | Review tenant cases with cultivation and tenure evidence. | Share of eligible tenant applicants able to complete the evidence process. Use verified case records and an explicit denominator. | Completion is not approval, ownership or equal access across the population. |
+| [5.a](https://sdgs.un.org/goals/goal5), equal rights to economic resources including financial services | Comparable routes for gathering evidence for women applicants. | Compare completion, evidence request and approval rates by voluntarily disclosed gender, controlling for sample size. | Missing entries, selection differences and privacy thresholds can limit comparisons. |
+| [8.10](https://sdgs.un.org/goals/goal8), broaden access to banking, insurance and financial services | Support a bank/MFI workflow for underserved tenant cases. | Count first formal agricultural credit approvals per eligible group, verify prior access by consented survey or lender records. | Pilot findings do not measure national bank reach or insurance access. |
+| [1.5](https://sdgs.un.org/goals/goal1), resilience to climate-related events and shocks | Flood exposure register and human-approved follow-up. | Measure time from reference event to alert, plus time to documented portfolio review. Compare with the institution’s baseline. | A timely alert does not prove reduced loss. Coverage and response depend on observations and operations. |
