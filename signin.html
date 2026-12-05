@@ -3,18 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the TerraProof sign-in mockup and demo workspaces.">
-  <title>Sign in | TerraProof AI</title>
+  <meta name="description" content="Choose a TerraProof AI workspace. This academic prototype uses simulated records and workflows.">
+  <title>Workspace access | TerraProof AI</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/signin.css">
   <script type="module" src="assets/js/public-language.js"></script>
-  <script src="assets/js/signin.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-bn="মূল বিষয়বস্তুতে যান">Skip to content</a>
-  <p class="demo-banner on-dark"><strong data-bn="প্রথম পর্বের মকআপ।">Round 1 mockup.</strong> <span data-bn="উদাহরণ প্লট, ঋণ ও স্যাটেলাইট ডেটা।">Illustrative plot, loan and satellite data.</span></p>
+  <p class="demo-banner on-dark"><strong data-bn="একাডেমিক প্রোটোটাইপ।">Academic prototype.</strong> <span data-bn="কোনও বাস্তব ঋণ বা আর্থিক লেনদেন হয় না।">No real loans or financial transactions are processed.</span></p>
   <header class="site-header on-dark">
     <div class="container">
       <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>TerraProof</a>
@@ -28,27 +27,15 @@
   <main class="auth" id="main">
     <div class="auth-stack">
       <section class="auth-form-panel" aria-labelledby="signin-title">
-        <h1 id="signin-title" data-bn="ঋণদাতার সাইন ইন">Lender sign-in</h1>
-        <p class="auth-intro" id="demo-form-note" data-bn="ফর্মটি দেখতে নমুনা ইমেইল বা ফোন নম্বর ও পাসওয়ার্ড দিন।">Use a sample email or phone number and password to try the form.</p>
-        <form id="signin-form" autocomplete="off" aria-describedby="demo-form-note">
-          <div class="form-field">
-            <label for="staff-id" data-bn="অফিসের ইমেইল বা ফোন নম্বর">Work email or phone number</label>
-            <input class="form-control" id="staff-id" type="text" placeholder="officer@example.com" autocapitalize="none" spellcheck="false">
-          </div>
-          <div class="form-field">
-            <label for="staff-password" data-bn="পাসওয়ার্ড">Password</label>
-            <input class="form-control" id="staff-password" type="password">
-          </div>
-          <button type="submit" class="button auth-submit" data-bn="ডেমো সাইন ইন" disabled>Try demo sign-in</button>
-          <p class="auth-feedback" id="signin-feedback" role="status"></p>
-          <noscript><p class="auth-feedback">Enable JavaScript to try the demo controls.</p></noscript>
-        </form>
-        <p class="auth-fast-link"><a href="#demo-roles" data-bn="সরাসরি ডেমো পোর্টাল খুলুন">Open a workspace directly</a></p>
+        <h1 id="signin-title" data-bn="ওয়ার্কস্পেস অ্যাক্সেস">Workspace access</h1>
+        <p class="auth-intro" id="demo-form-note" data-bn="ভূমিকা বেছে নিয়ে সরাসরি সিমুলেটেড ওয়ার্কস্পেস খুলুন। কোনও ইমেইল, ফোন নম্বর বা পাসওয়ার্ড দেবেন না।">Select a role to open a simulated workspace directly. Do not enter an email, phone number or password.</p>
+        <p class="auth-feedback" role="note" data-bn="TerraProof AI একটি একাডেমিক প্রোটোটাইপ। সব রেকর্ড ও আর্থিক ধাপ সিমুলেটেড।">TerraProof AI is an academic prototype. All records and financial workflows are simulated. No real loans or financial transactions are processed.</p>
+        <p class="auth-fast-link"><a href="#demo-roles" data-bn="ওয়ার্কস্পেস বেছে নিন">Choose a workspace</a></p>
       </section>
 
       <section class="auth-role-panel" id="demo-roles" aria-labelledby="roles-title" tabindex="-1">
-        <h2 id="roles-title" data-bn="ডেমো পোর্টাল">Demo workspaces</h2>
-        <p class="auth-intro" data-bn="সাইন ইন ছাড়াই যেকোনো পোর্টাল সরাসরি খুলে দেখতে পারেন।">Choose a role to open its workspace without signing in.</p>
+        <h2 id="roles-title" data-bn="ওয়ার্কস্পেস বেছে নিন">Select your workspace</h2>
+        <p class="auth-intro" data-bn="সাইন ইন ছাড়াই যেকোনো ওয়ার্কস্পেস খুলে দেখতে পারেন।">Open any workspace without signing in.</p>
         <div class="role-options" role="group" aria-label="Select a demo staff role" data-bn-aria-label="ডেমো স্টাফ রোল বাছুন">
           <a class="role-option" href="./portal.html#/officer/dashboard">
             <span><strong data-bn="ঋণ কর্মকর্তা">Loan officer</strong><small data-bn="আবেদন, প্লটের প্রমাণ ও পরিশোধ পরিকল্পনা">Applications, plot evidence and repayment plans</small></span>
@@ -67,7 +54,7 @@
           </a>
         </div>
         <div class="sms-note">
-          <h3 data-bn="কৃষক ও জমির মালিকের অ্যাক্সেস">Farmer and landowner access</h3>
+        <h3 data-bn="কৃষক ও জমির মালিকের ওয়ার্কস্পেস">Farmer and landowner workspaces</h3>
           <p data-bn="কৃষক SMS-এ আবেদন ও কিস্তির খবর পান। জমির মালিক SMS লিংক ও একবারের কোড দিয়ে বর্গা নিশ্চিত করেন।">Farmers receive application and repayment updates by SMS. Landowners use an SMS link and one-time code to confirm tenancy.</p>
           <div class="sms-links">
             <a href="./portal.html#/farmer/status" data-bn="কৃষকের SMS ডেমো">Farmer SMS demo</a>

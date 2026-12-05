@@ -23,8 +23,8 @@ function render(focusSelector = "") {
   document.documentElement.lang = currentLanguage();
   document.title = `${heading} | TerraProof AI`;
   skip.textContent = t("Skip to content", "মূল বিষয়বস্তুতে যান");
-  app.innerHTML = `<p class="demo-banner on-dark"><strong>${t("Round 1 mockup.", "প্রথম পর্বের মকআপ।")}</strong>
-    ${t("Sample records and outcomes.", "নমুনা রেকর্ড ও ফলাফল।")}</p>
+  app.innerHTML = `<p class="demo-banner on-dark"><strong>${t("Academic prototype.", "একাডেমিক প্রোটোটাইপ।")}</strong>
+    ${t("Illustrative records and simulated workflows. No real loans or transactions.", "উদাহরণ রেকর্ড ও সিমুলেটেড ধাপ। কোনও বাস্তব ঋণ বা লেনদেন নয়।")}</p>
     <div class="app-layout workspace${group.sms ? " sms-workspace" : ""}">
       <aside class="sidebar on-dark" id="workspace-nav">
         <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>TerraProof</a>
@@ -52,7 +52,7 @@ function render(focusSelector = "") {
           <p class="portal-notice callout callout--ok" role="status">${escape(notice)}</p>
           ${screen.render(context)}
         </main>
-        <footer class="portal-footer">TerraProof AI · ${t("Aethermind 2026 preliminary prototype", "এথারমাইন্ড ২০২৬ প্রাথমিক প্রোটোটাইপ")}</footer>
+        <footer class="portal-footer">TerraProof AI · ${t("Academic prototype. Do not enter personal or banking information.", "একাডেমিক প্রোটোটাইপ। ব্যক্তিগত বা ব্যাংকিং তথ্য দেবেন না।")}</footer>
       </div>
     </div><dialog id="workspace-action" class="portal-dialog" aria-labelledby="dialog-title"></dialog>${demoGuide(screen.route, groups)}`;
   if (focusSelector) app.querySelector(focusSelector)?.focus({ preventScroll: true });

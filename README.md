@@ -6,7 +6,7 @@ TerraProof AI is a proposed satellite-supported, uncertainty-aware agricultural 
 
 **Adaptive Evidence Selection** recommends the next check when evidence is incomplete. It weighs current uncertainty, the expected information value and cost of each check, and the time left before planting.
 
-**Preliminary round.** The bilingual prototype runs as a static website with fixed sample records, bundled maps and simulated decisions. The satellite processing, AI services and lending infrastructure are proposed.
+**Academic prototype.** The bilingual website uses fixed sample records, bundled maps and simulated decisions. No real loans or financial transactions are processed. Satellite processing, AI services and lending infrastructure remain proposed.
 
 ## Live Demo
 
