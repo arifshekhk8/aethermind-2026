@@ -10,7 +10,7 @@ cd aethermind-2026
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local preview](http://localhost:8000/). Choose **Explore Demo**, use the [direct local routes](../frontend-routes.md), or open the demo login. An authorized GitHub account is needed to clone while the repository is private.
+Open [the local preview](http://localhost:8000/). Choose **Explore Demo**, use the [direct local routes](../frontend-routes.md), or open the demo login.
 
 To preview the generated static bundle, stop the existing server, then run:
 
