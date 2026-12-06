@@ -280,7 +280,16 @@ flowchart TD
 | Productivity and flood | Yield band and flood or crop-stress alerts | Greenness against neighbouring plots; Sentinel-1 water detection |
 | Repayment plan | Instalments after harvest | Tenant income = area × yield band × price × tenant share − tenant costs |
 
-**Testing:** whole districts are held out, and plots from our farmer interviews form a separate real-world test set. Design: [docs/architecture/ai-architecture.md](docs/architecture/ai-architecture.md)
+**How we will evaluate the models**
+
+| Question | Metric | Compared with |
+|---|---|---|
+| Does it detect cultivated plots and Boro / Aman seasons correctly? | Macro-F1; planting and harvest date error in days | Random Forest and LightGBM baselines; whole districts held out |
+| Can officers trust its confidence? | Expected calibration error; conformal coverage | Uncalibrated model |
+| Does Adaptive Evidence Selection save money? | Wrong decisions and field visits at the same checking budget | No checks, random checks, confidence threshold only |
+| Does it work on real plots? | Accuracy on plots from our farmer interviews, by plot size | Farmer-reported crop history |
+
+Design: [docs/architecture/ai-architecture.md](docs/architecture/ai-architecture.md)
 
 ### Data (planned)
 
