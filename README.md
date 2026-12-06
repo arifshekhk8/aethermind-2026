@@ -17,6 +17,7 @@ TerraProof helps bank and MFI loan officers check a tenant farmer's plot from fr
 | Item | Link |
 |---|---|
 | Live mockup | <https://terraproof-aethermind-2026.vercel.app/> |
+| Pitch deck (PDF, 7 pages) | [TerraProof_AI_Pitch_Deck_V4.pdf on Google Drive](https://drive.google.com/file/d/1H-IlWMOsXxxZMvUFFPzbyK42NrtOT22b/view) |
 | Video pitch (2:59) | <https://youtu.be/8Au0ISNLAP4> |
 | Code repository | <https://github.com/arifshekhk8/aethermind-2026> (public, MIT licence) |
 
@@ -368,7 +369,7 @@ flowchart LR
 
 | Rule | How we comply |
 |---|---|
-| 3.2: four public links | Live mockup, YouTube video (2:59), this public repository, and the pitch deck on Google Drive |
+| 3.2: four public links | Live mockup, YouTube video (2:59), this public repository, and the 7-page pitch deck PDF on Google Drive, all viewable signed out |
 | 3.2 / 5.3: before 11 Dec only a static mockup and documentation | This repository has only HTML, CSS, JavaScript for the mockup, images and docs. No backend, database schema, API integration or AI code |
 | 5.3: repository created on or after 25 Nov 2026 | Created after 25 Nov 2026; no old projects or pre-written code |
 | 5.2: commits on at least 8 of 10 build days | Daily commits from each member's own account, 11–20 Dec |
