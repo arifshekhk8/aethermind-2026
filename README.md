@@ -16,8 +16,8 @@ TerraProof helps bank and MFI loan officers check a tenant farmer's plot from fr
 
 | Item | Link |
 |---|---|
-| Live mockup | <https://terraproof-aethermind-2026.vercel.app/> |
-| Backup copy of the mockup | <https://arifshekhk8.github.io/aethermind-2026/> (same files, served by GitHub Pages) |
+| Live mockup | <https://arifshekhk8.github.io/aethermind-2026/> |
+| Same mockup on Vercel | <https://terraproof-aethermind-2026.vercel.app/> |
 | Pitch deck (PDF, 7 pages) | [TerraProof_AI_Pitch_Deck_V4.pdf on Google Drive](https://drive.google.com/file/d/1H-IlWMOsXxxZMvUFFPzbyK42NrtOT22b/view) |
 | Video pitch (2:59) | <https://youtu.be/8Au0ISNLAP4> |
 | Code repository | <https://github.com/arifshekhk8/aethermind-2026> (public, MIT licence) |
@@ -41,19 +41,19 @@ TerraProof helps bank and MFI loan officers check a tenant farmer's plot from fr
 
 No account or password is needed. Every record, map and AI result is a fixed sample.
 
-1. Open the [live mockup](https://terraproof-aethermind-2026.vercel.app/) and choose **Explore Demo**.
+1. Open the [live mockup](https://arifshekhk8.github.io/aethermind-2026/) and choose **Explore Demo**.
 2. The **Demo guide** in the top bar follows one sample loan: farmer **Rahima Begum**, application **TP-0271**, plot **P-0456** (0.27 ha, Habiganj), tenant share **50%**, loan **Tk 20,000**.
 3. Follow it from the loan officer's application → landowner confirmation (code **246810**) → satellite plot evidence → a field photo request → repayment plan → supervisor decision → flood alert → audit log.
 
 | Role | Opens at |
 |---|---|
-| Loan officer | [Dashboard](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard) |
-| Supervisor | [Review queue](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/queue) |
-| Portfolio and risk manager | [Loan map and flood replay](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/overview) |
-| Field verifier | [Assigned checks](https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/tasks) |
-| Farmer (SMS view) | [Application status](https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status) |
-| Landowner (SMS view) | [Tenancy confirmation](https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm) |
-| Admin | [Users, models and audit](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/dashboard) |
+| Loan officer | [Dashboard](https://arifshekhk8.github.io/aethermind-2026/portal.html#/officer/dashboard) |
+| Supervisor | [Review queue](https://arifshekhk8.github.io/aethermind-2026/portal.html#/supervisor/queue) |
+| Portfolio and risk manager | [Loan map and flood replay](https://arifshekhk8.github.io/aethermind-2026/portal.html#/portfolio/overview) |
+| Field verifier | [Assigned checks](https://arifshekhk8.github.io/aethermind-2026/portal.html#/verifier/tasks) |
+| Farmer (SMS view) | [Application status](https://arifshekhk8.github.io/aethermind-2026/portal.html#/farmer/status) |
+| Landowner (SMS view) | [Tenancy confirmation](https://arifshekhk8.github.io/aethermind-2026/portal.html#/landowner/confirm) |
+| Admin | [Users, models and audit](https://arifshekhk8.github.io/aethermind-2026/portal.html#/admin/dashboard) |
 
 Step-by-step guide: [docs/product/demo-guide.md](docs/product/demo-guide.md) · all 23 screens: [docs/frontend-routes.md](docs/frontend-routes.md)
 
@@ -225,13 +225,13 @@ flowchart LR
     API --> AUD["Audit and monitoring"]
 ```
 
-The current mockup is plain HTML, CSS and JavaScript modules served as static files from Vercel, with no backend and no external API calls.
+The current mockup is plain HTML, CSS and JavaScript modules served as static files from GitHub Pages (a copy also runs on Vercel), with no backend and no external API calls.
 
-**The mockup today.** Vercel serves static files; the browser renders each screen and keeps the sample state for the tab.
+**The mockup today.** GitHub Pages serves static files; the browser renders each screen and keeps the sample state for the tab.
 
 ```mermaid
 flowchart LR
-    H["Vercel static hosting"] --> B["Browser"]
+    H["GitHub Pages static hosting"] --> B["Browser"]
     B --> P["index.html and workspaces.html"]
     B --> S["portal.html"]
     S --> R["main.js and routes.js"]
@@ -310,13 +310,15 @@ Licences and caveats: [docs/research/data-sources.md](docs/research/data-sources
 
 ### Deployment
 
-**Now:** static files on Vercel.
+**Now:** GitHub Pages serves the files straight from the `main` branch; the same files are also deployed on Vercel.
 
 ```mermaid
 flowchart LR
-    M["Verified main checkout"] --> S["Static packaging to dist"]
-    S --> V["Vercel static deployment"]
-    V --> B["Signed-out browser"]
+    M["main branch"] --> G["GitHub Pages: live mockup"]
+    M --> S["Static packaging to dist"]
+    S --> V["Vercel: same mockup"]
+    G --> B["Signed-out browser"]
+    V --> B
 ```
 
 **Planned:** the backend, worker and private storage run behind the web app.
