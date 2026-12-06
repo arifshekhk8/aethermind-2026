@@ -164,6 +164,8 @@ Based on **3,741,386** borrowers of bank agricultural and rural credit in FY2023
 | Serviceable market (SAM) | 42%, the private banks' share of disbursement ([Bangladesh Bank](https://www.bb.org.bd/pub/monthly/agri_nonfarm/3%20publication%20september%202026.pdf#page=5)) | **about Tk 41 crore** |
 | Obtainable by year 3 (SOM) | 80,000 borrowers a year × Tk 259 | **about Tk 2 crore** |
 
+**Why 42% and 80,000.** Private and foreign banks are the first customers: they carry Tk 39,505 crore of the FY27 target and must lend at least half through their own networks, so they need cheap plot checks most. Their share of disbursement (42%) is used as the reachable part of the market. The year-3 target of 80,000 borrowers is 3 partner lenders with about 27,000 farm borrowers each, about 2% of all bank farm borrowers.
+
 These cover banks only. MFIs make up most farm lending, so they are a further market. All figures need pilot validation. Details: [docs/research/market-research.md](docs/research/market-research.md)
 
 ### Existing alternatives
