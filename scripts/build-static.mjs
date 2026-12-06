@@ -2,7 +2,7 @@ import { copyFile, cp, mkdir } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
 const output = new URL("dist/", root);
-const pages = ["index.html", "signin.html", "portal.html", "google21b6ce432f10d15d.html"];
+const pages = ["index.html", "workspaces.html", "portal.html", "google21b6ce432f10d15d.html"];
 
 await mkdir(output, { recursive: true });
 await Promise.all([

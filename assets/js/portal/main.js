@@ -35,7 +35,7 @@ function render(focusSelector = "") {
         <div class="sidebar-group sidebar-end">${select(t("Switch demo role", "ডেমো পোর্টাল বদলান"), "role",
           groups.map((item) => [item.screens[0].route, inLanguage(item.name)]), primaryScreen.route)}
           <nav aria-label="${t("Public pages", "সবার পেজ")}">
-          <a href="./index.html">${t("Public website", "মূল ওয়েবসাইট")}</a><a href="./signin.html">${t("Demo login", "ডেমো লগইন")}</a>
+          <a href="./index.html">${t("Public website", "মূল ওয়েবসাইট")}</a><a href="./workspaces.html">${t("Demo login", "ডেমো লগইন")}</a>
         </nav></div>
       </aside>
       <div class="app-main">
