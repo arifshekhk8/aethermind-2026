@@ -2,7 +2,7 @@
 
 **Satellite-checked farm loans for Bangladesh's sharecroppers.**
 
-TerraProof helps bank and MFI loan officers check a tenant farmer's plot from free satellite data, so they can lend to farmers who have no land deed. When the evidence is unclear, it tells the officer the cheapest extra check to ask for. The officer and supervisor always make the decision.
+TerraProof helps bank and MFI loan officers check a tenant farmer's plot from free satellite data, so they can lend to farmers who have no land deed. When the evidence is unclear, it recommends the extra check that removes the most doubt for its cost, with priority for cases close to the planting window. The officer and supervisor always make the decision.
 
 | | |
 |---|---|
@@ -124,7 +124,7 @@ flowchart TD
     C -- "No" --> D["3-year Sentinel-1 radar + Sentinel-2 optical history of the plot"]
     D --> E["Crop evidence: cultivated? Boro / Aman seasons, dates, productivity, flood exposure, with confidence"]
     E --> F{"Confident enough?"}
-    F -- "No" --> G["Ask for the cheapest extra check: photo, landowner call or field visit"]
+    F -- "No" --> G["Recommend the check with the best information per taka: photo, landowner call or field visit"]
     G --> E
     F -- "Yes" --> H["Repayment plan from the tenant's share, due after harvest, reasons in Bangla"]
     H --> I{"Supervisor decision"}
