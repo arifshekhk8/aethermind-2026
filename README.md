@@ -231,7 +231,7 @@ The current mockup is plain HTML, CSS and JavaScript modules served as static fi
 ```mermaid
 flowchart LR
     H["Vercel static hosting"] --> B["Browser"]
-    B --> P["index.html and signin.html"]
+    B --> P["index.html and workspaces.html"]
     B --> S["portal.html"]
     S --> R["main.js and routes.js"]
     R --> A["Actor page modules"]

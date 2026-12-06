@@ -9,7 +9,7 @@ Open any of the 23 screens directly in a signed-out browser. The two public page
 | Actor | Page | Purpose | Production URL |
 | --- | --- | --- | --- |
 | Public | Landing | Product overview, sample plot timeline and demo entry | <https://terraproof-aethermind-2026.vercel.app/> |
-| Public | Demo login | Sample form and seven workspace links | <https://terraproof-aethermind-2026.vercel.app/signin.html> |
+| Public | Demo workspaces | Links to the seven workspaces | <https://terraproof-aethermind-2026.vercel.app/workspaces.html> |
 | Farmer | Status, payments and alerts | View the case, sample instalments and flood alert | <https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status> |
 | Landowner | Tenancy confirmation | Review the tenancy and record a response | <https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm> |
 | Loan Officer | Applications | Browse the Boro application register and deadlines | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard> |
@@ -38,7 +38,7 @@ The 21 workspace links share the static portal shell. The browser uses the fragm
 
 | Role | Screens |
 | --- | --- |
-| Public | [Landing](../index.html), [sign-in and role selection](../signin.html) |
+| Public | [Landing](../index.html), [workspace selection](../workspaces.html) |
 | Farmer | [Application status, repayment and alerts](../portal.html#/farmer/status) |
 | Landowner | [Tenancy confirmation](../portal.html#/landowner/confirm) |
 | Loan officer | [Dashboard](../portal.html#/officer/dashboard), [new application](../portal.html#/officer/application), [plot evidence](../portal.html#/officer/evidence), [repayment scenario](../portal.html#/officer/repayment), [evidence tasks](../portal.html#/officer/tasks) |

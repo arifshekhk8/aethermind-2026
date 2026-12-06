@@ -2,12 +2,12 @@
 
 [Architecture index](overview.md) · [Frontend routes](../frontend-routes.md) · [Testing](../engineering/testing.md)
 
-Vercel serves three static documents. `index.html` contains the product story and interactive sample timeline. `signin.html` contains the simulated lender form and direct workspace links. `portal.html` loads the portal shell and module entry point. The [frontend diagram](../../README.md#current-frontend) shows all runtime boundaries.
+Vercel serves three static documents. `index.html` contains the product story and interactive sample timeline. `workspaces.html` lists direct links to the seven demo workspaces. `portal.html` loads the portal shell and module entry point. The [frontend diagram](../../README.md#current-frontend) shows all runtime boundaries.
 
 | Area | Source | Responsibility |
 | --- | --- | --- |
 | Styles and identity | [Stylesheets](../../assets/css) and [local fonts](../../assets/fonts) | Shared theme tokens, responsive layout, component styling and Anek Bangla. |
-| Public pages | [Landing timeline](../../assets/js/evidence.js), [public language](../../assets/js/public-language.js), [login form](../../assets/js/signin.js) | Canvas chart and map-frame controls, public language preference and simulated sign-in feedback. |
+| Public pages | [Landing timeline](../../assets/js/evidence.js), [public language](../../assets/js/public-language.js) | Canvas chart and map-frame controls, public language preference. |
 | Workspace routing | [main.js](../../assets/js/portal/main.js), [routes.js](../../assets/js/portal/routes.js) | Read `#/actor/page`, find its screen, render the shell and delegate input handlers. Unknown fragments fall back to the officer dashboard. |
 | Page modules | [screens](../../assets/js/portal/screens) | Twenty-one view modules organized by seven actors. Routes point to page render functions and interactive views. |
 | Common presentation | [ui.js](../../assets/js/portal/ui.js), [dialogs](../../assets/js/portal/dialogs.js), [guide](../../assets/js/portal/guide.js) | Tables, labels, actions, accessible tabs, fixed chart and map views, decisions and a guided walkthrough. |
