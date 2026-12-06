@@ -1,6 +1,6 @@
 # AI tools and external resources disclosure
 
-[Project README](../../README.md#competition-compliance) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [Rulebook section 7.2](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf#page=17)
+[Project README](../../README.md#competition-rules-how-we-comply) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [Rulebook section 7.2](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf#page=17)
 
 | Tool or resource | Confirmed scope |
 | --- | --- |

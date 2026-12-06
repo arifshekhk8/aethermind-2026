@@ -2,7 +2,7 @@
 
 > Proposed architecture — implementation reserved for the authorized final-round development period.
 
-[Architecture index](overview.md) · [Container diagram](../../README.md#proposed-final-round-system) · [Domain model](domain-model.md) · [Trust boundaries](security-and-privacy.md)
+[Architecture index](overview.md) · [Container diagram](../../README.md#architecture-planned) · [Domain model](domain-model.md) · [Trust boundaries](security-and-privacy.md)
 
 | Container or capability | Proposed responsibility | Candidate technology and rationale |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Judge walkthrough
 
-[Live prototype](https://arifshekhk8.github.io/aethermind-2026/) · [Actor workspaces](../../README.md#live-demo) · [All 23 routes](../frontend-routes.md#production-routes) · [Visual walkthrough](visual-walkthrough.md)
+[Live prototype](https://arifshekhk8.github.io/aethermind-2026/) · [Actor workspaces](../../README.md#try-the-mockup-in-2-minutes) · [All 23 routes](../frontend-routes.md#production-routes) · [Visual walkthrough](visual-walkthrough.md)
 
 Use the same browser tab to preserve the sample story. Open the **Demo guide** from the workspace header for role shortcuts. No account is required. Rahima Begum’s illustrative case is **TP-0271**, plot **P-0456**, **0.27 ha** in Kagapasha, Baniachong, Habiganj. The stated tenant share is **half the harvest** and the requested principal is **Tk 20,000**.
 

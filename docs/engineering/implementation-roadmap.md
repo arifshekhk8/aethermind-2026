@@ -1,6 +1,6 @@
 # Proposed ten-day implementation plan
 
-[Roadmap diagram](../../README.md#proposed-build-roadmap) · [Proposed system](../architecture/proposed-system.md) · [Rulebook](../competition/rulebook-compliance.md)
+[Roadmap diagram](../../README.md#10-day-build-plan-1120-december) · [Proposed system](../architecture/proposed-system.md) · [Rulebook](../competition/rulebook-compliance.md)
 
 The official window is **11 December 2026, 12:00 PM through 20 December 2026, 11:59 PM**, Bangladesh time. This plan is conditional on finalist confirmation and the organizer’s current instructions. The preliminary repository contains the static demonstration.
 

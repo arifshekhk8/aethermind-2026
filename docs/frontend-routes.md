@@ -1,6 +1,6 @@
 # Frontend routes
 
-[Live Demo](../README.md#live-demo) · [Local development](engineering/local-development.md) · [Judge walkthrough](product/demo-guide.md)
+[Live Demo](../README.md#try-the-mockup-in-2-minutes) · [Local development](engineering/local-development.md) · [Judge walkthrough](product/demo-guide.md)
 
 ## Production routes
 

@@ -1,6 +1,6 @@
 # Workflows
 
-[Architecture index](overview.md) · [Business workflow](../../README.md#workflow) · [Judge walkthrough](../product/demo-guide.md)
+[Architecture index](overview.md) · [Business workflow](../../README.md#our-solution) · [Judge walkthrough](../product/demo-guide.md)
 
 ## Loan application sequence
 

@@ -2,7 +2,7 @@
 
 > Planning only. The preliminary frontend shows fixed observations, evidence outcomes and scenario values.
 
-[Architecture index](overview.md) · [Pipeline and evidence policy diagrams](../../README.md#ai-and-data) · [Source registry](../research/data-sources.md)
+[Architecture index](overview.md) · [Pipeline and evidence policy diagrams](../../README.md#ai-components-planned) · [Source registry](../research/data-sources.md)
 
 The project Master Plan identifies M1–M8 and rule R1. M1 is a geospatial data-preparation component. M2 and M5 include statistical or learned candidates. M3 calibrates model probabilities and estimates where predictions may fail. M4 is a decision policy, M7 is a financial scenario method and M8 is a template design. R1 is a deterministic review rule.
 
