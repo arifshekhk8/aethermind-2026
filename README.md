@@ -18,7 +18,7 @@ TerraProof helps bank and MFI loan officers check a tenant farmer's plot from fr
 |---|---|
 | Live mockup | <https://arifshekhk8.github.io/aethermind-2026/> |
 | Same mockup on Vercel | <https://terraproof-aethermind-2026.vercel.app/> |
-| Pitch deck (PDF, 7 pages) | [TerraProof_AI_Pitch_Deck_V4.pdf on Google Drive](https://drive.google.com/file/d/1H-IlWMOsXxxZMvUFFPzbyK42NrtOT22b/view) |
+| Pitch deck (7 pages, PDF and PPTX) | [TerraProof AI pitch deck on Google Drive](https://drive.google.com/drive/folders/1wAm_oRJx44OnNLpAjg8zm8RzOddnakNw) |
 | Video pitch (2:59) | <https://youtu.be/8Au0ISNLAP4> |
 | Code repository | <https://github.com/arifshekhk8/aethermind-2026> (public, MIT licence) |
 
