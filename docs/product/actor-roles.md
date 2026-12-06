@@ -30,13 +30,13 @@ flowchart LR
 
 | Actor | Evidence or data needed | Available demo action | Proposed access scope |
 | --- | --- | --- | --- |
-| [Farmer](https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status) | Application reference, status, instalments and flood alerts | View case tabs and open related demo journeys | Own application and borrower-facing messages |
-| [Landowner](https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm) | Plot identity, tenancy and share | Confirm with sample code or record mismatch | Only the invited tenancy request and necessary details |
-| [Loan Officer](https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard) | Farmer consent, plot, records and uncertain evidence | Record intake, select scenario, assign evidence task | Institution- and branch-scoped assigned cases |
-| [Field Verifier](https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/tasks) | Assigned request, location, due date and reference image | Submit bundled image with a verified or follow-up result | Assigned task and the minimum case details required |
-| [Supervisor](https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/queue) | Evidence trail, costs, proposed instalments and review reason | Record approve, decline or return | Assigned institutional review queue and decision rights |
-| [Portfolio & Risk Manager](https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/overview) | Area loan totals, outstanding balance, overlays and alerts | Replay flood frames and compare sample loan figures | Institution portfolio and authorized case drill-downs |
-| [Admin](https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/dashboard) | Staff roster, model references and event history | Try sample role change and search the audit | Scoped administration, with access and exports audited |
+| [Farmer](https://arifshekhk8.github.io/aethermind-2026/portal.html#/farmer/status) | Application reference, status, instalments and flood alerts | View case tabs and open related demo journeys | Own application and borrower-facing messages |
+| [Landowner](https://arifshekhk8.github.io/aethermind-2026/portal.html#/landowner/confirm) | Plot identity, tenancy and share | Confirm with sample code or record mismatch | Only the invited tenancy request and necessary details |
+| [Loan Officer](https://arifshekhk8.github.io/aethermind-2026/portal.html#/officer/dashboard) | Farmer consent, plot, records and uncertain evidence | Record intake, select scenario, assign evidence task | Institution- and branch-scoped assigned cases |
+| [Field Verifier](https://arifshekhk8.github.io/aethermind-2026/portal.html#/verifier/tasks) | Assigned request, location, due date and reference image | Submit bundled image with a verified or follow-up result | Assigned task and the minimum case details required |
+| [Supervisor](https://arifshekhk8.github.io/aethermind-2026/portal.html#/supervisor/queue) | Evidence trail, costs, proposed instalments and review reason | Record approve, decline or return | Assigned institutional review queue and decision rights |
+| [Portfolio & Risk Manager](https://arifshekhk8.github.io/aethermind-2026/portal.html#/portfolio/overview) | Area loan totals, outstanding balance, overlays and alerts | Replay flood frames and compare sample loan figures | Institution portfolio and authorized case drill-downs |
+| [Admin](https://arifshekhk8.github.io/aethermind-2026/portal.html#/admin/dashboard) | Staff roster, model references and event history | Try sample role change and search the audit | Scoped administration, with access and exports audited |
 
 ## Proposed authorization matrix
 

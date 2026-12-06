@@ -4,33 +4,33 @@
 
 ## Production routes
 
-Open any of the 23 screens directly in a signed-out browser. The two public pages and seven workspaces use the same Vercel deployment.
+Open any of the 23 screens directly in a signed-out browser. The two public pages and seven workspaces are served by GitHub Pages; the same files also run on Vercel.
 
 | Actor | Page | Purpose | Production URL |
 | --- | --- | --- | --- |
-| Public | Landing | Product overview, sample plot timeline and demo entry | <https://terraproof-aethermind-2026.vercel.app/> |
-| Public | Demo workspaces | Links to the seven workspaces | <https://terraproof-aethermind-2026.vercel.app/workspaces.html> |
-| Farmer | Status, payments and alerts | View the case, sample instalments and flood alert | <https://terraproof-aethermind-2026.vercel.app/portal.html#/farmer/status> |
-| Landowner | Tenancy confirmation | Review the tenancy and record a response | <https://terraproof-aethermind-2026.vercel.app/portal.html#/landowner/confirm> |
-| Loan Officer | Applications | Browse the Boro application register and deadlines | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/dashboard> |
-| Loan Officer | New application | Record sample intake, consent, plot and tenancy terms | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/application> |
-| Loan Officer | Plot evidence | Inspect observations and compare evidence cases | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/evidence> |
-| Loan Officer | Repayment scenarios | Compare three prewritten harvest scenarios | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/repayment> |
-| Loan Officer | Evidence tasks | Review evidence assignments and follow-up | <https://terraproof-aethermind-2026.vercel.app/portal.html#/officer/tasks> |
-| Field Verifier | Assigned tasks | Identify the priority visit and deadline | <https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/tasks> |
-| Field Verifier | Verification report | Record a sample finding and attach the bundled reference image | <https://terraproof-aethermind-2026.vercel.app/portal.html#/verifier/report> |
-| Supervisor | Review queue | Find cases by review status | <https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/queue> |
-| Supervisor | Application details | Review evidence and instalment schedule | <https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/detail> |
-| Supervisor | Credit decision | Record approval, decline or an evidence return | <https://terraproof-aethermind-2026.vercel.app/portal.html#/supervisor/decision> |
-| Portfolio & Risk Manager | Portfolio overview | Inspect district balances and a sample plot map | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/overview> |
-| Portfolio & Risk Manager | Flood replay | Compare three fixed flood frames | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/floods> |
-| Portfolio & Risk Manager | Flood exposure | Inspect sample affected loan balances | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/exposure> |
-| Portfolio & Risk Manager | Lending targets | Compare illustrative targets and disbursement | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/targets> |
-| Portfolio & Risk Manager | Analytics | Compare loan counts and evidence pathways | <https://terraproof-aethermind-2026.vercel.app/portal.html#/portfolio/analytics> |
-| Admin | Administration dashboard | Open model review, staff and audit work | <https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/dashboard> |
-| Admin | Users and roles | Browse the roster and record the sample role change | <https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/users> |
-| Admin | AI model monitoring | Review illustrative model cards and coverage | <https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/models> |
-| Admin | Audit logs | Inspect sample and current-tab events | <https://terraproof-aethermind-2026.vercel.app/portal.html#/admin/audit> |
+| Public | Landing | Product overview, sample plot timeline and demo entry | <https://arifshekhk8.github.io/aethermind-2026/> |
+| Public | Demo workspaces | Links to the seven workspaces | <https://arifshekhk8.github.io/aethermind-2026/workspaces.html> |
+| Farmer | Status, payments and alerts | View the case, sample instalments and flood alert | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/farmer/status> |
+| Landowner | Tenancy confirmation | Review the tenancy and record a response | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/landowner/confirm> |
+| Loan Officer | Applications | Browse the Boro application register and deadlines | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/officer/dashboard> |
+| Loan Officer | New application | Record sample intake, consent, plot and tenancy terms | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/officer/application> |
+| Loan Officer | Plot evidence | Inspect observations and compare evidence cases | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/officer/evidence> |
+| Loan Officer | Repayment scenarios | Compare three prewritten harvest scenarios | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/officer/repayment> |
+| Loan Officer | Evidence tasks | Review evidence assignments and follow-up | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/officer/tasks> |
+| Field Verifier | Assigned tasks | Identify the priority visit and deadline | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/verifier/tasks> |
+| Field Verifier | Verification report | Record a sample finding and attach the bundled reference image | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/verifier/report> |
+| Supervisor | Review queue | Find cases by review status | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/supervisor/queue> |
+| Supervisor | Application details | Review evidence and instalment schedule | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/supervisor/detail> |
+| Supervisor | Credit decision | Record approval, decline or an evidence return | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/supervisor/decision> |
+| Portfolio & Risk Manager | Portfolio overview | Inspect district balances and a sample plot map | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/portfolio/overview> |
+| Portfolio & Risk Manager | Flood replay | Compare three fixed flood frames | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/portfolio/floods> |
+| Portfolio & Risk Manager | Flood exposure | Inspect sample affected loan balances | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/portfolio/exposure> |
+| Portfolio & Risk Manager | Lending targets | Compare illustrative targets and disbursement | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/portfolio/targets> |
+| Portfolio & Risk Manager | Analytics | Compare loan counts and evidence pathways | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/portfolio/analytics> |
+| Admin | Administration dashboard | Open model review, staff and audit work | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/admin/dashboard> |
+| Admin | Users and roles | Browse the roster and record the sample role change | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/admin/users> |
+| Admin | AI model monitoring | Review illustrative model cards and coverage | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/admin/models> |
+| Admin | Audit logs | Inspect sample and current-tab events | <https://arifshekhk8.github.io/aethermind-2026/portal.html#/admin/audit> |
 
 ## Local routes
 

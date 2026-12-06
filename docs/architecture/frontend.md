@@ -2,7 +2,7 @@
 
 [Architecture index](overview.md) · [Frontend routes](../frontend-routes.md) · [Testing](../engineering/testing.md)
 
-Vercel serves three static documents. `index.html` contains the product story and interactive sample timeline. `workspaces.html` lists direct links to the seven demo workspaces. `portal.html` loads the portal shell and module entry point. The [frontend diagram](../../README.md#current-frontend) shows all runtime boundaries.
+GitHub Pages serves three static documents (the same files also run on Vercel). `index.html` contains the product story and interactive sample timeline. `workspaces.html` lists direct links to the seven demo workspaces. `portal.html` loads the portal shell and module entry point. The [frontend diagram](../../README.md#current-frontend) shows all runtime boundaries.
 
 | Area | Source | Responsibility |
 | --- | --- | --- |

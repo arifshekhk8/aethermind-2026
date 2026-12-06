@@ -2,10 +2,10 @@
 
 [Architecture index](overview.md) · [Deployment diagrams](../../README.md#deployment) · [Local setup](../engineering/local-development.md)
 
-The existing [production site](https://terraproof-aethermind-2026.vercel.app/) serves standalone HTML, CSS, JavaScript, fonts and illustrative maps. The [Vercel configuration](../../vercel.json) specifies no framework, an empty install command, `node scripts/build-static.mjs` and output directory `dist`. The packaging script copies the runtime files and excludes repository documentation from the static bundle.
+The [live mockup](https://arifshekhk8.github.io/aethermind-2026/) is served by **GitHub Pages** straight from the `main` branch of this repository. An empty `.nojekyll` file makes GitHub serve the HTML, CSS, JavaScript, fonts and illustrative maps exactly as committed, so every push to `main` updates the site within about a minute.
 
-The existing TerraProof Vercel project serves production from `main` commit `9c49685a752ca3adf9e9dbdae1ba540b29fa9d27`. The README polish changes Markdown only. Its static build produces the same runtime files as this deployment. [Production deployment](https://vercel.com/meherabmehus-projects/terraproof-aethermind-2026/Gf5RjppxCYjGvAYU4MMzvM1F8cpk) · [QA scope](../engineering/testing.md)
+The same files also run on [Vercel](https://terraproof-aethermind-2026.vercel.app/). The [Vercel configuration](../../vercel.json) specifies no framework, an empty install command, `node scripts/build-static.mjs` and output directory `dist`, and redirects the old `/signin.html` address to `/workspaces.html`. The Vercel project is not connected to Git yet, so a maintainer redeploys it from the project dashboard after changes.
 
-For a future authorized frontend release, verify the target project and branch, build from a clean checkout and deploy to the existing linked Vercel project. An authorized maintainer can deploy with `vercel deploy --prod` after confirming the Vercel scope. Sign out before checking the public alias and render the actor routes in a browser. Git auto-deployment has not been established by the verified release history. A documentation-only change does not alter the static deploy output.
+Before a release, build with `node scripts/build-static.mjs`, open both addresses in a signed-out browser and check the seven actor routes.
 
 For proposed services, Diagram 14b describes a possible hosting layout with an application service, worker, managed geospatial storage, private object storage and monitoring. Service placement, identity, credentials, retention and deployment controls are decisions for the authorized build period.
