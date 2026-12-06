@@ -400,8 +400,8 @@ flowchart LR
 |---|---|---|
 | **Md. Meherab Hossain Talukder** (team leader) | CSE, International University of Business Agriculture and Technology | Backend, frontend and deployment · [@meherabmehu](https://github.com/meherabmehu) |
 | Md Arif Shekh | CSE, International University of Business Agriculture and Technology | Machine learning and satellite data · [@arifshekhk8](https://github.com/arifshekhk8) |
-| Saikat Mondal | CSE, International University of Business Agriculture and Technology | Market and business research, pitch deck, mockup testing and QA |
-| Irin Khatun | Accounting and Information Systems, Jagannath University | Field research: farmer interviews, test plots, Bangla text |
+| Saikat Mondal | CSE, International University of Business Agriculture and Technology | Market research, documentation and QA |
+| Irin Khatun | Accounting and Information Systems, Jagannath University | Field research: farmer interviews, test plots and Bangla text |
 
 ## More documentation
 
