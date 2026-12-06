@@ -68,7 +68,19 @@ Step-by-step guide: [docs/product/demo-guide.md](docs/product/demo-guide.md) · 
 - Banks have money to lend. Bangladesh Bank set a record **Tk 60,000 crore** farm credit target for FY2026-27 ([Bangladesh Bank](https://www.bb.org.bd/pub/monthly/agri_nonfarm/3%20publication%20september%202026.pdf#page=4)), yet only **11.4%** was disbursed in July–August ([Dhaka Tribune](https://www.dhakatribune.com/business/banks/422812/agri-rural-credit-targets-raised-but)).
 - The loans banks already hold are risky: **42% of outstanding farm loans were overdue** at the end of August 2026 ([Dhaka Tribune](https://www.dhakatribune.com/business/banks/422812/agri-rural-credit-targets-raised-but)).
 
-**From our field interviews** (Rajbari, 30 Nov – 2 Dec 2026, anonymised): one farmer cultivates 2.5 bigha, 1.5 of it on a half-share (adhi) agreement. A bank refused him because he has no deed for the rented land, so he borrows from an NGO at 24% a year with monthly instalments, which he has repaid late.
+### What we learned in the field
+
+Irin Khatun interviewed **20 tenant farmers and 2 landowners** in Rajbari from 30 November to 2 December 2026 (with consent; names and plot locations are kept private). One interview is fully coded so far; the others are being entered and will be summarised here.
+
+| Interview | What we heard | What it means for TerraProof |
+|---|---|---|
+| Farmer, Rajbari Sadar | Farms 2.5 bigha: 1.5 on a half-share (adhi), 1 own. Keeps half the crop; costs partly shared with the landowner | Repayment must be based on the tenant's share, not the whole field |
+| | Refused by a bank: no deed for the rented land | Confirms the core problem |
+| | Borrows from an NGO at 24% a year in monthly instalments; repaid late | Instalments should fall after harvest |
+| | Boro (Jan–May) 20–25 maund per bigha, Aman (Aug–Nov) 12–16; no flood in 5 years, but heavy rain cost about 10% and drought about 20% | Seasons and losses that satellite history must detect |
+| | Landowner **would not** confirm the tenancy by SMS | Landowner SMS cannot be the only check; a photo, call or field visit must be available |
+
+**Questions the full set will answer:** how many farmers were refused by a bank and why; loan sources and interest; late repayment and its cause; flood and drought losses; how many landowners would confirm by SMS and on what terms.
 
 ### Root causes
 
